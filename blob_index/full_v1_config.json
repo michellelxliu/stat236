@@ -1,0 +1,31 @@
+{
+ "commit": "3b68b402e8ef2933d043ccff991b01facdad44f7",
+ "code_hash": "8fd2caf3168066ae8cd5ab253a4e36898c6f6924a478b6e7065711c997fec5f3",
+ "k": 5000,
+ "harvest_flags": "--k 5000 --block-size 64 --part-blocks 4 --crosscheck-max-tokens 512 --top-logprobs 20 --objective logp --dtype bfloat16",
+ "model": {
+  "repo": "meta-llama/Llama-3.1-8B",
+  "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "mirror": "NousResearch/Meta-Llama-3.1-8B@1f47e50cdbe801ad8a5174156ec3a0655108fb9f (byte-identical)"
+ },
+ "inputs": "full_v1/inputs.json",
+ "created": "2026-11-24T21:15Z",
+ "run": "full_v1",
+ "chunk_parts": 32,
+ "splits": [
+  {
+   "name": "train",
+   "n_prompts": 979047,
+   "n_parts": 3825,
+   "manifest": "world_v1/train/full",
+   "tokens": "world_v1/train/tokens"
+  },
+  {
+   "name": "heldout",
+   "n_prompts": 977991,
+   "n_parts": 3821,
+   "manifest": "world_v1/heldout/full",
+   "tokens": "world_v1/heldout/tokens"
+  }
+ ]
+}

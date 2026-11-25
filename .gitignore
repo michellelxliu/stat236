@@ -1,0 +1,9 @@
+# Code lives in its own repo (michellelxliu/neuron-communities, fork of goodfire-ai)
+/neuron-communities/
+# Upstream clone (goodfire-ai/arithmetic-wild)
+/external/
+# Staged data for the H100 box; the copy of record is in Azure Blob (see blob_index/)
+/h100_stage/
+# Secrets
+*.env
+sas*
