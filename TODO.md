@@ -12,7 +12,7 @@ Running to-do list (newest first within each section). Detail lives in the linke
   `subset` stages; commits 6883e67, 0d4c792). DONE corpus job 63405315 (test, 35 min): world_v1 = 1.5M docs / 1.37B
   tokens; train 979k usable, held-out 978k; pilot 50/25/25k of train. Blob `stat236/world_v1/` (index
   `blob_index/world_v1_corpus_63405315.json`). RUNNING pilot 63410848 (gpu_test, 4 MIG slices, ~3.4 h; user chose
-  gpu_test over the H100 box). Then `gate2.sh` on test. `fas` watcher frozen since 11-14 (user to rerun `fas watch`).
+  gpu_test over the H100 box). Then `gate2.sh` on test. `fas` watcher fixed 11-25.
 - 2026-11-24 — Arithmetic slice (user: run concurrently with the pilot). All 5 Table 7 templates per task; discovery
   16,575 / held-out 10,732 prompts, disjoint templates and value pairs; ground truth incl. period clusters (commit
   5d76948). DONE job 63429453 (gpu_test, 1 slice, 9.5 min; harvest 243 s + 169 s): Blob `stat236/arith_v1/` (4.8 GB,
@@ -22,15 +22,8 @@ Running to-do list (newest first within each section). Detail lives in the linke
 - 2026-11-24 — Exploratory slices (user: concurrently). Agreement (a/an, there, subject–verb, fr/es/de), delimiters
   (code, HTML, LaTeX), copying: 22,244 prompts, 50/50 split, answer + competing form (commit ba47d7d). Job 63436847
   (gpu_test, 1 slice) → Blob `stat236/explore_v1/`.
-- 2026-11-24 — Full harvest (step 5) on gpu_test, shared with a collaborator through a Blob work queue
-  (`full_v1/`: atomic chunk claims, create-only uploads; `docs/FULL_RUN.md`, `scripts/full/`, commits 5262320..).
-  Run = all dedup-kept prompts: train 979,047 + held-out 977,991 (manifests `world_v1/{train,heldout}/full`), 240
-  chunks of 32 parts. Smoke job 63486976 (k=5000) OK: 944 KB/prompt, 5.90 B/entry, top-1000 identical to the pilot
-  on 1,536 rows, ~8,000 prompts/h/slice → 1.96M ≈ 225 slice-h ≈ 28 h on 8 slices (~14 h with a 2nd person's 8),
-  ~1.85 TB (~$38/month Hot). Queue test 63491716 PASSED (4 chunks, 2 workers, no overlap). Config PUBLISHED 21:15Z (commit 3b68b40).
-  RUNNING: Michelle's jobs 63493887 + 63493924 (gpu_test, 4 slices each, 12 h; resubmit until done). Collaborator
-  prompt given to user. Gate 2 PASSED (job 63444431).
-  Open: crosscheck outlier, a/an ids vs Goodfire demo; slices (arith, explore) at k=5000 not yet rerun.
+- 2026-11-24 — Open from the harvest work: crosscheck outlier; a/an ids vs Goodfire demo; arith and explore slices at
+  k=5000 not yet rerun. Gate 2 PASSED (job 63444431).
 - 2026-11-24 — Storage rule CHANGED (user): store the top 5,000 per layer (`wide.py --k 5000`). Est. ~935 KB/prompt
   (pilot: 5.82 B/entry), ~2.0 TB for 2.1M prompts (up to 2.7 TB if lower ranks compress worse), ~$41/month Hot,
   $30 Cool, $7 Cold (eastus list prices). Top-5000 holds 85% of Σ|s| (gate 3). Superseded rule below.
@@ -49,12 +42,21 @@ Running to-do list (newest first within each section). Detail lives in the linke
 ## Next
 - Union-of-communities baseline in the causal-test code (Llama and toy), matched size budgets, per-behavior
   sufficiency as the primary metric.
-- Step 5: full harvest (≈1M + 1M general + arithmetic + exploratory slices) and the toy sweep (~10 models).
+- Step 5 rest: arithmetic + exploratory slices at k=5000, and the toy sweep (~10 models).
 
 ## Paused
 - (none)
 
 ## Done
+- 2026-11-26 — Full harvest (step 5) `full_v1` DONE 06:05Z: 240/240 chunks, train 3,825 + held-out 3,821 parts
+  (979,047 + 977,991 prompts, top 5,000/layer), 1.86 TB in Blob `stat236/full_v1/`. Michelle 195 chunks on gpu_test
+  (jobs 63493887, 63493924, 63608085, 63631119, 63631125, 63729453), collaborator `serena` 45 on 5 GPUs off Cannon.
+  Verified: every part present, non-empty, Content-MD5, done marker + run_meta per chunk (`scripts/verify_full_v1.py`;
+  index `blob_index/full_v1_index.json`, re-listed 11-26: VERIFY_OK, 8,609 blobs incl. job_logs); per-part reads were checked at upload, not re-read after. Catalog rebuilt
+  (10,134 files). Job logs: Blob `full_v1/job_logs/`. Queue bug fixed mid-run (72a0787; 6 double-run train chunks all
+  validated). 63631125 cancelled 11-25 20:59Z by interventionawareserving (gpu_test priority). Cannon staging deleted.
+  Recipe `run_configs/README.md`; collaborator prompt `prompts/full_v1_collaborator_agent_prompt.md`. fas watcher
+  fixed 11-25 (Slurm RPC rate limit + non-UTF-8 logs; backup ~/bin/fas-watch.bak-20261125).
 - 2026-11-22 — Step 2, gate 1 PASSED (job 62782891, gpu_test, 4m48s): top-40 recovery addition 19/28 (ref 17),
   hours 20/26 (20), months 14/16 (13), weekdays 14/15 (14); harvest path = direct score. Probe: 7,476 corpus
   prompts/h per MIG slice, peak 17.6 GiB; 2.1M prompts ≈ 281 slice-h. Outputs in Blob `stat236/gate1_probe_62782891/`
