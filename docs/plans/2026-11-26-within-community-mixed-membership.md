@@ -181,6 +181,40 @@ fitting step or the biology is at fault.
   by construction). The degree-preserving null can hardly rewire it, so real and null give the same fit. Method 2 needs
   the edge weights (z) or a within-parent threshold; decision pending (user).
 
+
+## Increment 4 fixes (2026-11-30 / 12-01, Oscar's session; for Michelle's review)
+
+Both methods were rebuilt after the 11-29 pilot. Code on branch `mm-fix-hpf-bkn` of neuron-communities (commit 39b0c86);
+unit tests on planted data in `tests/test_mm_fix.py` (10 pass) and `tests/test_shared.py`.
+
+- **Method 1 = hierarchical Poisson factorization** (`mm/hpf.py`; Gopalan et al. priors a = c = 0.3, coordinate-ascent
+  VI). K is chosen on **held-out prompts**: 20% of the train rows (up to 20,000) are set aside, beta is fit on the rest,
+  each validation prompt's theta is inferred from a random half of its columns and the other half is scored, zeros
+  included, averaged over both directions; one-SE rule over 5 seeds per K, grid 1..20 with early stopping. Entries are
+  attribution shares scaled per parent so the mean nonzero entry is 1 (at the plan's "percent of layer" scale a nonzero
+  counts as ~0.15 of an observation; run `pilot2_s100` reports the sensitivity). Final fits at the chosen K use up to
+  50,000 rows and 20 seeds. Pilot: parent 507 (41 neurons) real K = 8 but no stable component (near-hard, seed-dependent
+  partitions), shuffle null K = 1; parent 615 (a/an) K = 4 with two stable components (23 neurons holding 4 of the 5 a/an
+  neurons, and 3), 0 shared; parent 7 (236 neurons, the arithmetic parent) K = 2..8 with 2-4 stable components and
+  29-32 shared neurons, the ten Feucht layer-18 neurons together in one component.
+- **Method 2 = Poisson overlapping block model on the census counts** (`mm/bkn.py`, Ball, Karrer & Newman 2011), with
+  the curveball null mean of each pair as exposure and a fitted between-block leakage rate:
+  c_ab ~ Poisson(mu_ab [sum_k theta_ak theta_bk + eps s_a s_b]), s_a = sum_k theta_ak, membership share pi_ak =
+  theta_ak / s_a. This replaces the binary MMSB, whose input had no information inside a parent (97-98% of pairs are
+  edges). K = 1 is the margins-only (degree-corrected) null; held-out pairs choose K; the shuffle null is a Poisson
+  bootstrap from the K = 1 fit. Without the leakage term every neuron loads on every block (26 of 35 "shared"); with the
+  K = 1 strengths fixed as background the blocks are a hard partition (0 shared); the fitted eps sits in between.
+  Pilot: 615 (a/an) K = 1 (stays one block, eps 0.51); 507 K = 4, all stable, eps 0.05, 33 of 41 shared (diffuse);
+  both nulls K = 1. **Deviation from the plan** ("MMSB on the graph"): the model family is the Poisson form of the
+  degree-corrected a-MMSB, fit on counts instead of edges. Needs sign-off.
+- **Causal test as explicit rows** (`eval/shared.py`, stage `shared`): `only` rows keep A \ S + hubs in A's involved layers
+  inside its certified window; `ablate` rows zero S or a random same-layer control. `scripts/mm/causal_candidates.py`
+  builds the stage-1 candidate file (sub-communities, private-only, random covers, parent, nested Leiden);
+  `causal_prep.py` builds the rows from stage-1 results; `causal_aggregate.py` sweeps the pass-share levels with
+  bootstrap intervals and the random-cover / random-ablation controls. GPU steps not yet run (no GPU in this session).
+- Increment 6 run: `scripts/mm/fit_parents.py --all` on all 4,299 parents (local, 14 workers; `fit_all_v1`), then
+  `collect.py` (candidates_mm, pairs_mm, summary) and `baselines.py` (held-out prompts assigned, CPU proxy of coverage).
+
 ## Increments (each one reviewed before the next)
 
 | # | What | Where | Output |

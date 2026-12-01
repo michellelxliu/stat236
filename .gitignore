@@ -7,3 +7,5 @@
 # Secrets
 *.env
 sas*
+# Local copies of Blob data (the record is in Blob)
+/data/
