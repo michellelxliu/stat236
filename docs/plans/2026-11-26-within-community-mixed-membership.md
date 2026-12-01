@@ -192,7 +192,7 @@ unit tests on planted data in `tests/test_mm_fix.py` (10 pass) and `tests/test_s
   each validation prompt's theta is inferred from a random half of its columns and the other half is scored, zeros
   included, averaged over both directions; one-SE rule over 5 seeds per K, grid 1..20 with early stopping. Entries are
   attribution shares scaled per parent so the mean nonzero entry is 1 (at the plan's "percent of layer" scale a nonzero
-  counts as ~0.15 of an observation; run `pilot2_s100` reports the sensitivity). Final fits at the chosen K use up to
+  counts as ~0.15 of an observation). Sensitivity run `pilot2_s100` (scale 100, parents 507 and 615): the shuffle nulls pick K = 12 and K = 10 with one stable component each, i.e. the null splits; at the per-parent scale both nulls pick K = 1. The per-parent scale is therefore the one used. Final fits at the chosen K use up to
   50,000 rows and 20 seeds. Pilot: parent 507 (41 neurons) real K = 8 but no stable component (near-hard, seed-dependent
   partitions), shuffle null K = 1; parent 615 (a/an) K = 4 with two stable components (23 neurons holding 4 of the 5 a/an
   neurons, and 3), 0 shared; parent 7 (236 neurons, the arithmetic parent) K = 2..8 with 2-4 stable components and
