@@ -1,0 +1,91 @@
+{
+ "run": "relp_pilot_64496534",
+ "container_url": "https://infinigenexploration.blob.core.windows.net/stat236",
+ "uploaded": "2026-11-28",
+ "verified": "size + Content-MD5 read back by scripts/full/blobq.py put",
+ "job": 64496534,
+ "what": "RelP vs act x grad faithfulness pilot; see README.md in the folder",
+ "blobs": [
+  {
+   "path": "outputs/relp_pilot_64496534/README.md",
+   "bytes": 3878,
+   "md5_b64": "72o7mpSlyu+4630Jt0nriQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code/base_commit.txt",
+   "bytes": 41,
+   "md5_b64": "wb32sBENmxnCYv0zyyfxrg=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code/code_diff.patch",
+   "bytes": 10860,
+   "md5_b64": "KrBZd23PvRPoqwnGk+yd4Q=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code/relp_pilot.py",
+   "bytes": 17208,
+   "md5_b64": "nV9Up/t6zy3dDo+dhd44qQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code/relp_pilot.sh",
+   "bytes": 1183,
+   "md5_b64": "cbgUadux48haic4xnjfFsQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code/test_relp.py",
+   "bytes": 10128,
+   "md5_b64": "tmL3sekZMIPNlwDxumBpsA=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/code_commit.txt",
+   "bytes": 56,
+   "md5_b64": "pQyoTDcqlT+kbyy72Vl5UQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/gpu.txt",
+   "bytes": 58,
+   "md5_b64": "myH3KUOzHaUVcAeUEXSZCQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/job.log",
+   "bytes": 9646,
+   "md5_b64": "C3EyjLBVHssbjADD9NgaJQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/job_record.json",
+   "bytes": 3454,
+   "md5_b64": "p0cDRvORAeMoH5kZ7tdgjw=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/shard_0.npz",
+   "bytes": 63302364,
+   "md5_b64": "ENXvVVEqLWZqpKdHpQJLwg=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/smoke/shard_0.npz",
+   "bytes": 1434815,
+   "md5_b64": "exoUtleaXBArUITqfV2DIA=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/smoke/summary.json",
+   "bytes": 8099,
+   "md5_b64": "yWu+KMG6vcjTA+9OK69OoQ=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/smoke/summary.md",
+   "bytes": 2485,
+   "md5_b64": "WhdoFA/kK5Grtn9hd4o8fw=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/summary.json",
+   "bytes": 8091,
+   "md5_b64": "oPZwqDvnjQr/e6fxHRxqOA=="
+  },
+  {
+   "path": "outputs/relp_pilot_64496534/summary.md",
+   "bytes": 2498,
+   "md5_b64": "Ym9hR+IhVoN+YqsaNVf5gw=="
+  }
+ ],
+ "total_bytes": 64814864
+}
