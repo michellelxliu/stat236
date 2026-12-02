@@ -1,0 +1,806 @@
+From ae1f9d8f16cb9b8d16662dd09566854dfbb18dee Mon Sep 17 00:00:00 2001
+From: Qualia <noreply@quadrillion.io>
+Date: Wed, 2 Dec 2026 13:05:51 +0000
+Subject: [PATCH] Add exploratory mixed-membership estimators and validation
+
+Co-authored-by: Qualia <noreply@quadrillion.io>
+---
+ neuron_communities/mm/hpf.py   | 400 +++++++++++++++++++++++++++++++++
+ neuron_communities/mm/wmmsb.py | 239 ++++++++++++++++++++
+ scripts/mm/fit_parents.py      |  50 ++++-
+ tests/test_mm_revised.py       |  43 ++++
+ 4 files changed, 725 insertions(+), 7 deletions(-)
+ create mode 100644 neuron_communities/mm/hpf.py
+ create mode 100644 neuron_communities/mm/wmmsb.py
+ create mode 100644 tests/test_mm_revised.py
+
+diff --git a/neuron_communities/mm/hpf.py b/neuron_communities/mm/hpf.py
+new file mode 100644
+index 0000000..dc090bb
+--- /dev/null
++++ b/neuron_communities/mm/hpf.py
+@@ -0,0 +1,400 @@
++"""Method 1 (fixed): Hierarchical Poisson Factorization (HPF, Gopalan, Hofman & Blei 2015) with Gamma priors and
++unbiased held-out prompt fold-in scoring for choosing K.
++
++Why HPF instead of unregularized KL-NMF (``pf.py``):
++  Real parent matrices X_P have only ~2.5-10 nonzero entries per prompt row. Unregularized KL-NMF overfits each row's
++  theta_p and drives unused components to zero, so held-out log-likelihood degrades monotonically with K and always
++  selects K = 1. HPF places sparse Gamma priors with hierarchical per-prompt and per-neuron rates on theta and beta,
++  and selects K by 2-fold unbiased column fold-in on held-out validation prompts (never touching the test split).
++
++Model:
++  xi_p ~ Gamma(ap_theta, bp_theta),      theta_pk ~ Gamma(a_theta, xi_p)
++  eta_n ~ Gamma(ap_beta, bp_beta),       beta_nk  ~ Gamma(a_beta, eta_n)
++  x_pn ~ Poisson(sum_k theta_pk * beta_nk)
++
++Coordinate-ascent variational inference (CAVI) runs in O(nnz * K) per iteration with zero dense (n x m) allocations.
++"""
++from __future__ import annotations
++
++import numpy as np
++from scipy import sparse
++from scipy.special import digamma, gammaln
++
++EPS = 1e-12
++CHUNK = 1 << 19  # nonzeros per vectorized chunk
++
++
++def _csr(X) -> sparse.csr_matrix:
++    X = sparse.csr_matrix(X, dtype=np.float64)
++    X.sum_duplicates()
++    X.eliminate_zeros()
++    if X.nnz and X.data.min() < 0:
++        raise ValueError("X must be nonnegative")
++    return X
++
++
++def _softmax_chunk(logits: np.ndarray) -> np.ndarray:
++    m = logits.max(axis=1, keepdims=True)
++    e = np.exp(logits - m)
++    return e / np.maximum(e.sum(axis=1, keepdims=True), EPS)
++
++
++def _elbo_hpf(
++    r: np.ndarray,
++    c: np.ndarray,
++    x: np.ndarray,
++    g_shp: np.ndarray,
++    g_rte: np.ndarray,
++    l_shp: np.ndarray,
++    l_rte: np.ndarray,
++    k_shp: np.ndarray,
++    k_rte: np.ndarray,
++    t_shp: np.ndarray,
++    t_rte: np.ndarray,
++    E_th: np.ndarray,
++    E_be: np.ndarray,
++    E_log_th: np.ndarray,
++    E_log_be: np.ndarray,
++    E_xi: np.ndarray,
++    E_eta: np.ndarray,
++    a_theta: float,
++    ap_theta: float,
++    bp_theta: float,
++    a_beta: float,
++    ap_beta: float,
++    bp_beta: float,
++) -> float:
++    """Exact mean-field ELBO (up to the constant -sum gammaln(x+1), which is included for comparability)."""
++    # Data term: sum_{pn>0} x_pn * logsumexp_k(E_log_th[p,k] + E_log_be[n,k]) - sum_k (sum_p E_th) (sum_n E_be)
++    lse_sum = 0.0
++    for s in range(0, len(r), CHUNK):
++        e = s + CHUNK
++        z = E_log_th[r[s:e]] + E_log_be[c[s:e]]
++        mx = z.max(axis=1, keepdims=True)
++        lse = mx[:, 0] + np.log(np.exp(z - mx).sum(axis=1) + EPS)
++        lse_sum += float(np.dot(x[s:e], lse))
++    data_term = lse_sum - float(E_th.sum(0) @ E_be.sum(0)) - float(gammaln(x + 1.0).sum())
++
++    E_log_xi = digamma(k_shp) - np.log(k_rte)
++    E_log_eta = digamma(t_shp) - np.log(t_rte)
++
++    # E[log p(theta | xi)] - E[log q(theta)]
++    kl_th = float(
++        np.sum(
++            (a_theta - g_shp) * E_log_th
++            - (E_xi[:, None] - g_rte) * E_th
++            + a_theta * E_log_xi[:, None]
++            - g_shp * np.log(g_rte)
++            + gammaln(g_shp)
++            - gammaln(a_theta)
++        )
++    )
++    # E[log p(beta | eta)] - E[log q(beta)]
++    kl_be = float(
++        np.sum(
++            (a_beta - l_shp) * E_log_be
++            - (E_eta[:, None] - l_rte) * E_be
++            + a_beta * E_log_eta[:, None]
++            - l_shp * np.log(l_rte)
++            + gammaln(l_shp)
++            - gammaln(a_beta)
++        )
++    )
++    # E[log p(xi)] - E[log q(xi)]
++    kl_xi = float(
++        np.sum(
++            (ap_theta - k_shp) * E_log_xi
++            - (bp_theta - k_rte) * E_xi
++            + ap_theta * np.log(bp_theta)
++            - k_shp * np.log(k_rte)
++            + gammaln(k_shp)
++            - gammaln(ap_theta)
++        )
++    )
++    # E[log p(eta)] - E[log q(eta)]
++    kl_eta = float(
++        np.sum(
++            (ap_beta - t_shp) * E_log_eta
++            - (bp_beta - t_rte) * E_eta
++            + ap_beta * np.log(bp_beta)
++            - t_shp * np.log(t_rte)
++            + gammaln(t_shp)
++            - gammaln(ap_beta)
++        )
++    )
++    return data_term + kl_th + kl_be + kl_xi + kl_eta
++
++
++def fit_hpf(
++    X,
++    K: int,
++    *,
++    a_theta: float = 0.3,
++    ap_theta: float = 0.3,
++    bp_theta: float = 1.0,
++    a_beta: float = 0.3,
++    ap_beta: float = 0.3,
++    bp_beta: float = 1.0,
++    n_iter: int = 250,
++    tol: float = 1e-5,
++    seed: int = 0,
++    check_every: int = 5,
++) -> dict:
++    """Fit Hierarchical Poisson Factorization (Gopalan et al. 2015) by coordinate-ascent VI.
++
++    Returns normalized ``beta`` (columns sum to 1) and corresponding ``theta`` for membership extraction, plus raw
++    variational parameters ``E_beta_raw`` and ``E_log_beta`` for exact fold-in on held-out prompts.
++    """
++    X = _csr(X)
++    n, m = X.shape
++    coo = X.tocoo()
++    r, c, x = coo.row.astype(np.int64), coo.col.astype(np.int64), coo.data.astype(np.float64)
++
++    rng = np.random.default_rng(seed)
++    mean_cell = max(float(x.sum()) / max(n * m, 1), EPS)
++    s0 = np.sqrt(mean_cell / max(K, 1))
++
++    # Initialize variational Gamma shape/rate parameters with mild random symmetry breaking
++    g_shp = np.full((n, K), a_theta, dtype=np.float64) + rng.gamma(1.0, max(s0 * m * 0.2, 0.1), size=(n, K))
++    g_rte = np.full((n, K), 1.0, dtype=np.float64)
++    l_shp = np.full((m, K), a_beta, dtype=np.float64) + rng.gamma(1.0, max(s0 * n * 0.2, 0.1), size=(m, K))
++    l_rte = np.full((m, K), 1.0, dtype=np.float64)
++
++    # Match initial scale to data
++    E_th = g_shp / g_rte
++    E_be = l_shp / l_rte
++    cur_tot = float(E_th.sum(0) @ E_be.sum(0))
++    if cur_tot > 0 and x.sum() > 0:
++        fac = np.sqrt(float(x.sum()) / cur_tot)
++        g_rte /= fac
++        l_rte /= fac
++        E_th = g_shp / g_rte
++        E_be = l_shp / l_rte
++
++    k_shp = np.full(n, ap_theta + K * a_theta, dtype=np.float64)
++    t_shp = np.full(m, ap_beta + K * a_beta, dtype=np.float64)
++    k_rte = bp_theta + E_th.sum(1)
++    t_rte = bp_beta + E_be.sum(1)
++    E_xi = k_shp / k_rte
++    E_eta = t_shp / t_rte
++
++    E_log_th = digamma(g_shp) - np.log(g_rte)
++    E_log_be = digamma(l_shp) - np.log(l_rte)
++
++    trace, prev, converged, it = [], None, False, 0
++    for it in range(1, n_iter + 1):
++        # E-step: accumulate S_th (n x K) and S_be (m x K) over nonzeros
++        S_th = np.zeros((n, K), dtype=np.float64)
++        S_be = np.zeros((m, K), dtype=np.float64)
++        if K == 1:
++            S_th[:, 0] = np.bincount(r, weights=x, minlength=n)
++            S_be[:, 0] = np.bincount(c, weights=x, minlength=m)
++        else:
++            for s in range(0, len(r), CHUNK):
++                e = s + CHUNK
++                rs, cs, xs = r[s:e], c[s:e], x[s:e]
++                phi = _softmax_chunk(E_log_th[rs] + E_log_be[cs])
++                w = xs[:, None] * phi
++                for k in range(K):
++                    S_th[:, k] += np.bincount(rs, weights=w[:, k], minlength=n)
++                    S_be[:, k] += np.bincount(cs, weights=w[:, k], minlength=m)
++
++        # M-step (CAVI): update theta & xi, then beta & eta
++        g_shp = a_theta + S_th
++        g_rte = E_xi[:, None] + E_be.sum(0)[None, :]
++        E_th = g_shp / g_rte
++        k_rte = bp_theta + E_th.sum(1)
++        E_xi = k_shp / k_rte
++
++        l_shp = a_beta + S_be
++        l_rte = E_eta[:, None] + E_th.sum(0)[None, :]
++        E_be = l_shp / l_rte
++        t_rte = bp_beta + E_be.sum(1)
++        E_eta = t_shp / t_rte
++
++        E_log_th = digamma(g_shp) - np.log(g_rte)
++        E_log_be = digamma(l_shp) - np.log(l_rte)
++
++        if it % check_every == 0 or it == n_iter:
++            elbo = _elbo_hpf(
++                r, c, x, g_shp, g_rte, l_shp, l_rte, k_shp, k_rte, t_shp, t_rte,
++                E_th, E_be, E_log_th, E_log_be, E_xi, E_eta,
++                a_theta, ap_theta, bp_theta, a_beta, ap_beta, bp_beta,
++            )
++            trace.append(elbo)
++            if prev is not None and abs(elbo - prev) <= tol * max(abs(prev), 1.0):
++                converged = True
++                break
++            prev = elbo
++
++    col_sum = E_be.sum(0)
++    col_sum_safe = np.where(col_sum > 0, col_sum, 1.0)
++    beta_norm = E_be / col_sum_safe[None, :]
++    theta_scaled = E_th * col_sum_safe[None, :]
++    return {
++        "theta": theta_scaled,
++        "beta": beta_norm,
++        "E_theta_raw": E_th,
++        "E_beta_raw": E_be,
++        "E_log_beta": E_log_be,
++        "a_theta": a_theta,
++        "ap_theta": ap_theta,
++        "bp_theta": bp_theta,
++        "loglik": trace[-1],
++        "elbo": trace[-1],
++        "trace": np.array(trace),
++        "n_iter": it,
++        "converged": converged,
++        "K": K,
++        "seed": seed,
++    }
++
++
++def _fold_in_half(
++    X_val: sparse.csr_matrix,
++    col_mask_in: np.ndarray,
++    E_be: np.ndarray,
++    E_log_be: np.ndarray,
++    a_theta: float,
++    ap_theta: float,
++    bp_theta: float,
++    n_iter: int = 80,
++    tol: float = 1e-5,
++) -> tuple[np.ndarray, float]:
++    """Infer theta_val using only columns where col_mask_in[p, n] is True, and score exact Poisson predictive
++    log-likelihood over all columns where col_mask_in[p, n] is False."""
++    n, m = X_val.shape
++    K = E_be.shape[1]
++    coo = X_val.tocoo()
++    r, c, x = coo.row.astype(np.int64), coo.col.astype(np.int64), coo.data.astype(np.float64)
++
++    in_nz = col_mask_in[r, c]
++    r_in, c_in, x_in = r[in_nz], c[in_nz], x[in_nz]
++    r_ev, c_ev, x_ev = r[~in_nz], c[~in_nz], x[~in_nz]
++
++    # Exact per-prompt column sums of E_beta on fold-in and eval halves
++    beta_sum_in = col_mask_in.astype(np.float64) @ E_be        # (n, K)
++    beta_sum_ev = (~col_mask_in).astype(np.float64) @ E_be     # (n, K)
++
++    k_shp = ap_theta + K * a_theta
++    # Initialize at prior / mean activity
++    g_shp = np.full((n, K), a_theta + 0.5, dtype=np.float64)
++    E_xi = np.full(n, k_shp / (bp_theta + K * a_theta), dtype=np.float64)
++    g_rte = E_xi[:, None] + beta_sum_in
++    E_th = g_shp / g_rte
++    E_log_th = digamma(g_shp) - np.log(g_rte)
++
++    for _ in range(n_iter):
++        S_th = np.zeros((n, K), dtype=np.float64)
++        if K == 1:
++            S_th[:, 0] = np.bincount(r_in, weights=x_in, minlength=n)
++        else:
++            for s in range(0, len(r_in), CHUNK):
++                e = s + CHUNK
++                rs, cs, xs = r_in[s:e], c_in[s:e], x_in[s:e]
++                phi = _softmax_chunk(E_log_th[rs] + E_log_be[cs])
++                w = xs[:, None] * phi
++                for k in range(K):
++                    S_th[:, k] += np.bincount(rs, weights=w[:, k], minlength=n)
++        g_shp = a_theta + S_th
++        g_rte = E_xi[:, None] + beta_sum_in
++        E_th_new = g_shp / g_rte
++        E_xi = k_shp / (bp_theta + E_th_new.sum(1))
++        diff = float(np.max(np.abs(E_th_new - E_th)))
++        E_th = E_th_new
++        E_log_th = digamma(g_shp) - np.log(g_rte)
++        if diff <= tol * max(float(np.max(E_th)), 1.0):
++            break
++
++    # Predictive Poisson log-likelihood on all eval columns (nonzeros + zeros)
++    ll_nz = 0.0
++    for s in range(0, len(r_ev), CHUNK):
++        e = s + CHUNK
++        mu = np.einsum("ik,ik->i", E_th[r_ev[s:e]], E_be[c_ev[s:e]])
++        ll_nz += float(np.sum(x_ev[s:e] * np.log(mu + EPS) - gammaln(x_ev[s:e] + 1.0)))
++    tot_mu_ev = float(np.sum(E_th * beta_sum_ev))
++    n_cells_ev = int((~col_mask_in).sum())
++    return E_th, (ll_nz - tot_mu_ev) / max(n_cells_ev, 1)
++
++
++def make_column_split(n: int, m: int, seed: int = 7) -> np.ndarray:
++    """Unbiased per-prompt 50/50 split of the m columns (independent of X)."""
++    rng = np.random.default_rng(seed)
++    half = m // 2
++    mask = np.zeros((n, m), dtype=bool)
++    # Vectorized random permutation per row via argsort of uniform noise
++    idx = np.argpartition(rng.random((n, m)), half, axis=1)[:, :half]
++    mask[np.arange(n)[:, None], idx] = True
++    return mask
++
++
++def heldout_prompt_loglik(
++    fit: dict,
++    X_val,
++    *,
++    col_mask: np.ndarray | None = None,
++    seed: int = 7,
++    n_iter: int = 80,
++) -> float:
++    """2-fold symmetric unbiased column fold-in log-likelihood per cell on held-out validation prompts."""
++    X_val = _csr(X_val)
++    n, m = X_val.shape
++    if n == 0 or m < 2:
++        return 0.0
++    if col_mask is None:
++        col_mask = make_column_split(n, m, seed=seed)
++    _, ll1 = _fold_in_half(
++        X_val, col_mask, fit["E_beta_raw"], fit["E_log_beta"],
++        fit["a_theta"], fit["ap_theta"], fit["bp_theta"], n_iter=n_iter,
++    )
++    _, ll2 = _fold_in_half(
++        X_val, ~col_mask, fit["E_beta_raw"], fit["E_log_beta"],
++        fit["a_theta"], fit["ap_theta"], fit["bp_theta"], n_iter=n_iter,
++    )
++    return 0.5 * (ll1 + ll2)
++
++
++def transform_hpf(X_new, fit: dict, *, n_iter: int = 100, tol: float = 1e-5) -> np.ndarray:
++    """Infer normalized prompt memberships theta for new prompts (all columns observed, beta fixed)."""
++    X_new = _csr(X_new)
++    n, m = X_new.shape
++    E_be = fit["E_beta_raw"]
++    E_log_be = fit["E_log_beta"]
++    K = E_be.shape[1]
++    a_theta, ap_theta, bp_theta = fit["a_theta"], fit["ap_theta"], fit["bp_theta"]
++    coo = X_new.tocoo()
++    r, c, x = coo.row.astype(np.int64), coo.col.astype(np.int64), coo.data.astype(np.float64)
++
++    beta_sum = E_be.sum(0)[None, :]
++    k_shp = ap_theta + K * a_theta
++    g_shp = np.full((n, K), a_theta + 0.5, dtype=np.float64)
++    E_xi = np.full(n, k_shp / (bp_theta + K * a_theta), dtype=np.float64)
++    g_rte = E_xi[:, None] + beta_sum
++    E_th = g_shp / g_rte
++    E_log_th = digamma(g_shp) - np.log(g_rte)
++
++    for _ in range(n_iter):
++        S_th = np.zeros((n, K), dtype=np.float64)
++        if K == 1:
++            S_th[:, 0] = np.bincount(r, weights=x, minlength=n)
++        else:
++            for s in range(0, len(r), CHUNK):
++                e = s + CHUNK
++                rs, cs, xs = r[s:e], c[s:e], x[s:e]
++                phi = _softmax_chunk(E_log_th[rs] + E_log_be[cs])
++                w = xs[:, None] * phi
++                for k in range(K):
++                    S_th[:, k] += np.bincount(rs, weights=w[:, k], minlength=n)
++        g_shp = a_theta + S_th
++        g_rte = E_xi[:, None] + beta_sum
++        E_th_new = g_shp / g_rte
++        E_xi = k_shp / (bp_theta + E_th_new.sum(1))
++        diff = float(np.max(np.abs(E_th_new - E_th)))
++        E_th = E_th_new
++        E_log_th = digamma(g_shp) - np.log(g_rte)
++        if diff <= tol * max(float(np.max(E_th)), 1.0):
++            break
++
++    col_sum = E_be.sum(0)
++    col_sum_safe = np.where(col_sum > 0, col_sum, 1.0)
++    return E_th * col_sum_safe[None, :]
+diff --git a/neuron_communities/mm/wmmsb.py b/neuron_communities/mm/wmmsb.py
+new file mode 100644
+index 0000000..740dbfb
+--- /dev/null
++++ b/neuron_communities/mm/wmmsb.py
+@@ -0,0 +1,239 @@
++"""Method 2 (fixed): Degree-Corrected Weighted Poisson Mixed-Membership Blockmodel (w-MMSB) on the parent's
++z-weighted co-occurrence subgraph, plus top-quantile edge thresholding helper for binary a-MMSB ablation.
++
++Why w-MMSB instead of binary z >= 6 a-MMSB (``mmsb.py``):
++  Inside gamma = 32 Leiden parents, 94-100% of neuron pairs have z >= 6 (and z >= 8), making the binary subgraph
++  nearly a complete graph where neither a-MMSB nor degree-preserving rewiring has signal. Meanwhile continuous z-scores
++  span a 17-36x dynamic range (z ~ 17 to 774) within each parent.
++
++Model (symmetric Hierarchical Poisson Blockmodel / Ball-Karrer-Newman 2011 with Gamma priors):
++  xi_a ~ Gamma(ap, bp),   theta_ak ~ Gamma(a, xi_a)
++  W_ab ~ Poisson(sum_k theta_ak * theta_bk)   for unordered pairs a < b
++
++Properties:
++  - K = 1 reduces exactly to the degree-corrected weighted configuration model (Chung-Lu, mu_ab = theta_a * theta_b).
++  - Strictly assortative and degree-corrected: a high-strength neuron in one block gets large theta_ak in that block
++    rather than appearing mixed-membership.
++  - Normalized mixed-membership distribution: pi_ak = E[theta_ak] / sum_{k'} E[theta_ak'].
++  - Held-out pair masking excludes held-out pairs from both sufficient statistics and rate denominators cleanly.
++"""
++from __future__ import annotations
++
++import numpy as np
++from scipy.special import digamma, gammaln
++
++EPS = 1e-12
++
++
++def transform_weights(z: np.ndarray, mode: str = "log1p_excess", z_floor: float = 6.0) -> np.ndarray:
++    """Map census z-scores to nonnegative Poisson-scale weights."""
++    z = np.asarray(z, dtype=np.float64)
++    if mode == "log1p_excess":
++        return np.log1p(np.maximum(z - z_floor, 0.0))
++    if mode == "excess_norm":
++        ex = np.maximum(z - z_floor, 0.0)
++        m = float(ex.mean()) if len(ex) else 1.0
++        return ex / max(m, EPS)
++    if mode == "raw":
++        return np.maximum(z, 0.0)
++    raise ValueError(f"Unknown weight mode: {mode}")
++
++
++def dense_weight_matrix(m: int, i: np.ndarray, j: np.ndarray, w: np.ndarray) -> np.ndarray:
++    """Build symmetric m x m weight matrix with zero diagonal from undirected edge list."""
++    W = np.zeros((m, m), dtype=np.float64)
++    i = np.asarray(i, dtype=np.int64)
++    j = np.asarray(j, dtype=np.int64)
++    w = np.asarray(w, dtype=np.float64)
++    keep = (i != j) & (w > 0)
++    i, j, w = i[keep], j[keep], w[keep]
++    W[i, j] = w
++    W[j, i] = w
++    return W
++
++
++def _obs_mask(m: int, heldout) -> np.ndarray:
++    """Symmetric boolean mask O[a, b] = True iff a != b and (a, b) is observed (not held out)."""
++    O = np.ones((m, m), dtype=bool)
++    np.fill_diagonal(O, False)
++    if heldout is not None:
++        ha, hb = (np.asarray(x, dtype=np.int64) for x in heldout)
++        O[ha, hb] = False
++        O[hb, ha] = False
++    return O
++
++
++def fit_wmmsb(
++    m: int,
++    i: np.ndarray,
++    j: np.ndarray,
++    w: np.ndarray,
++    K: int,
++    *,
++    a: float = 0.3,
++    ap: float = 0.3,
++    bp: float = 1.0,
++    heldout=None,
++    n_iter: int = 400,
++    tol: float = 1e-5,
++    seed: int = 0,
++    check_every: int = 5,
++) -> dict:
++    """Fit symmetric degree-corrected weighted Poisson MMSB by coordinate-ascent VI.
++
++    Parameters
++    ----------
++    m : number of neurons in parent
++    i, j : undirected edge endpoint arrays (0..m-1)
++    w : nonnegative edge weights (already transformed via ``transform_weights``)
++    K : number of blocks
++    heldout : optional (ha, hb) pair arrays excluded from fitting
++    """
++    W = dense_weight_matrix(m, i, j, w)
++    O = _obs_mask(m, heldout)
++    W_obs = W * O
++
++    # Upper-triangular observed positive pairs
++    ui, uj = np.triu_indices(m, 1)
++    keep = O[ui, uj] & (W[ui, uj] > 0)
++    pa, pb, pw = ui[keep], uj[keep], W[ui, uj][keep]
++
++    rng = np.random.default_rng(seed)
++    n_obs_pairs = max(int(O.sum()) // 2, 1)
++    mean_w = max(float(pw.sum()) / n_obs_pairs, EPS)
++    s0 = np.sqrt(mean_w / max(K, 1))
++
++    # Spectral / NMF-like mild symmetry-breaking initialization on node strengths
++    strength = W_obs.sum(1)
++    g_shp = a + np.maximum(strength[:, None] / max(K, 1), 0.1) * rng.gamma(2.0, 0.5, size=(m, K))
++    g_rte = np.full((m, K), 1.0, dtype=np.float64)
++    E_th = g_shp / g_rte
++    cur_tot = float(0.5 * np.sum((O.astype(np.float64) @ E_th) * E_th))
++    if cur_tot > 0 and pw.sum() > 0:
++        fac = np.sqrt(float(pw.sum()) / cur_tot)
++        g_rte /= fac
++        E_th = g_shp / g_rte
++
++    k_shp = np.full(m, ap + K * a, dtype=np.float64)
++    k_rte = bp + E_th.sum(1)
++    E_xi = k_shp / k_rte
++    E_log_th = digamma(g_shp) - np.log(g_rte)
++    O_f = O.astype(np.float64)
++
++    trace, prev, converged, it = [], None, False, 0
++    for it in range(1, n_iter + 1):
++        S = np.zeros((m, K), dtype=np.float64)
++        if K == 1:
++            S[:, 0] = W_obs.sum(1)
++        elif len(pa):
++            logits = E_log_th[pa] + E_log_th[pb]
++            mx = logits.max(axis=1, keepdims=True)
++            e = np.exp(logits - mx)
++            phi = e / np.maximum(e.sum(axis=1, keepdims=True), EPS)
++            wp = pw[:, None] * phi
++            for k in range(K):
++                S[:, k] = np.bincount(pa, weights=wp[:, k], minlength=m) + np.bincount(pb, weights=wp[:, k], minlength=m)
++
++        # Coordinate update (damped slightly for symmetric stability when K > 1)
++        den = E_xi[:, None] + O_f @ E_th
++        g_shp_new = a + S
++        g_rte_new = np.maximum(den, EPS)
++        if K > 1:
++            g_shp = 0.5 * g_shp + 0.5 * g_shp_new
++            g_rte = 0.5 * g_rte + 0.5 * g_rte_new
++        else:
++            g_shp, g_rte = g_shp_new, g_rte_new
++        E_th = g_shp / g_rte
++        k_rte = bp + E_th.sum(1)
++        E_xi = k_shp / k_rte
++        E_log_th = digamma(g_shp) - np.log(g_rte)
++
++        if it % check_every == 0 or it == n_iter:
++            # Observed Poisson log-likelihood (plug-in E[theta])
++            mu_pos = np.einsum("ik,ik->i", E_th[pa], E_th[pb]) if len(pa) else np.zeros(0)
++            tot_mu = 0.5 * float(np.sum((O_f @ E_th) * E_th))
++            ll = float(np.sum(pw * np.log(mu_pos + EPS) - gammaln(pw + 1.0)) - tot_mu)
++            trace.append(ll)
++            if prev is not None and abs(ll - prev) <= tol * max(abs(prev), 1.0):
++                converged = True
++                break
++            prev = ll
++
++    pi = E_th / np.maximum(E_th.sum(1, keepdims=True), EPS)
++    return {
++        "theta": E_th,
++        "pi": pi,
++        "g_shp": g_shp,
++        "g_rte": g_rte,
++        "loglik": trace[-1],
++        "trace": np.array(trace),
++        "n_iter": it,
++        "converged": converged,
++        "K": K,
++        "seed": seed,
++    }
++
++
++def heldout_loglik_wmmsb(fit: dict, m: int, i: np.ndarray, j: np.ndarray, w: np.ndarray, pairs) -> float:
++    """Mean Poisson log-likelihood per held-out pair (pairs = (ha, hb) arrays, a < b)."""
++    W = dense_weight_matrix(m, i, j, w)
++    ha, hb = (np.asarray(x, dtype=np.int64) for x in pairs)
++    lo, hi = np.minimum(ha, hb), np.maximum(ha, hb)
++    keep = lo != hi
++    lin = np.unique(lo[keep] * m + hi[keep])
++    a, b = lin // m, lin % m
++    y = W[a, b]
++    th = fit["theta"]
++    mu = np.einsum("ik,ik->i", th[a], th[b])
++    ll = y * np.log(mu + EPS) - mu - gammaln(y + 1.0)
++    return float(ll.mean())
++
++
++def shuffle_weighted_graph(m: int, i: np.ndarray, j: np.ndarray, w: np.ndarray, seed: int = 0, sinkhorn_iters: int = 20):
++    """Strength-preserving residual-permutation null for a weighted undirected graph.
++
++    Fits the rank-1 Chung-Lu expected weight E_ab = theta_a * theta_b (exact node strengths), computes multiplicative
++    residuals r_ab = W_ab / E_ab over all unordered pairs a < b, randomly permutes residuals across pairs, multiplies
++    by E_ab, and runs symmetric Sinkhorn scaling so every neuron keeps its exact total weight while all block
++    correlations are destroyed.
++    """
++    W = dense_weight_matrix(m, i, j, w)
++    if W.sum() <= 0:
++        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.float64)
++    strength = W.sum(1)
++    # Fit rank-1 Poisson expected weights E_ab = th_a * th_b (a != b)
++    r1 = fit_wmmsb(m, i, j, w, K=1, a=1e-6, ap=1e-6, bp=1e-6, n_iter=200, tol=1e-7, seed=0)
++    th = r1["theta"][:, 0]
++    E = np.outer(th, th)
++    np.fill_diagonal(E, 0.0)
++    ui, uj = np.triu_indices(m, 1)
++    e_u = np.maximum(E[ui, uj], 1e-6)
++    res = W[ui, uj] / e_u
++    rng = np.random.default_rng(seed)
++    res_perm = rng.permutation(res)
++    Wn = np.zeros((m, m), dtype=np.float64)
++    wn_u = res_perm * e_u
++    Wn[ui, uj] = wn_u
++    Wn[uj, ui] = wn_u
++    # Symmetric iterative scaling (Sinkhorn) to preserve exact node strengths
++    for _ in range(sinkhorn_iters):
++        cur = Wn.sum(1)
++        scale = np.where(cur > EPS, np.sqrt(strength / np.maximum(cur, EPS)), 0.0)
++        Wn *= scale[:, None] * scale[None, :]
++        np.fill_diagonal(Wn, 0.0)
++    out_w = Wn[ui, uj]
++    nz = out_w > 1e-9
++    return ui[nz], uj[nz], out_w[nz]
++
++
++def threshold_edges(m: int, i: np.ndarray, j: np.ndarray, z: np.ndarray, *, quantile: float = 0.75):
++    """Keep only pairs above the q-th quantile across all m(m-1)/2 pairs (so target density ~ 1 - quantile)."""
++    i = np.asarray(i, dtype=np.int64)
++    j = np.asarray(j, dtype=np.int64)
++    z = np.asarray(z, dtype=np.float64)
++    total = m * (m - 1) // 2
++    target = max(int(round((1.0 - quantile) * total)), 1)
++    if len(z) <= target:
++        return i, j
++    order = np.argsort(z)[::-1][:target]
++    return i[order], j[order]
+diff --git a/scripts/mm/fit_parents.py b/scripts/mm/fit_parents.py
+index 065f51d..700270e 100644
+--- a/scripts/mm/fit_parents.py
++++ b/scripts/mm/fit_parents.py
+@@ -36,7 +36,20 @@ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+ from neuron_communities import config                                    # noqa: E402
+-from neuron_communities.mm import data, mmsb, null, pf, select           # noqa: E402
++from neuron_communities.mm import data, hpf, mmsb, null, pf, select, wmmsb  # noqa: E402
++
++
++def hpf_selection(X, ks, args, seed):
++    """Select rank on discovery-only validation prompts."""
++    order = np.random.default_rng(seed).permutation(X.shape[0])
++    cut = int(0.8 * len(order))
++    train, val = X[order[:cut]], X[order[cut:]]
++    mask = hpf.make_column_split(*val.shape, seed=7)
++    return {
++        k: [hpf.heldout_prompt_loglik(
++            hpf.fit_hpf(train, k, seed=s, n_iter=args['n_iter']), val, col_mask=mask
++        ) for s in range(args['k_seeds'])] for k in ks
++    }
+ 
+ K_GRID = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20)
+ 
+@@ -80,23 +93,46 @@ def run_task(t: dict) -> dict:
+     rng = np.random.default_rng(1000 + p)
+     info = {"parent": p, "method": method, "variant": variant, "m": m, "members": members.tolist()}
+     ks = [k for k in K_GRID if k <= max(1, m // 2)]
+-    if method == "pf":
++    if method in ("pf", "hpf"):
+         X, rows, _ = data.load_parent(Path(a["x_dir"]) / "X" / "train" / f"p_{p:05d}.npz", entry="share", top=50)
+         info["n_rows"] = int(X.shape[0])
+         if X.shape[0] > a["max_rows"]:
+             sel = np.sort(rng.choice(X.shape[0], a["max_rows"], replace=False))
+             X, rows = X[sel], rows[sel]
+         X = X * a["scale"]
++        if method == "hpf":
++            X.data = np.log1p(X.data)
+         if variant == "null":
+             X = null.shuffle_matrix(X, seed=p)
+         info["rows_used"] = int(X.shape[0]); info["nnz"] = int(X.nnz)
+-        cells = select.sample_cells(X.shape, 0.1, max_cells=a["max_cells"], seed=7)
+-        scores = {K: [pf.heldout_loglik(pf.fit_pf(X, K, heldout=cells, seed=s, n_iter=a["n_iter"]), X, cells)
+-                      for s in range(a["k_seeds"])] for K in ks}
++        if method == "hpf":
++            scores = hpf_selection(X, ks, a, 1000 + p)
++        else:
++            cells = select.sample_cells(X.shape, 0.1, max_cells=a["max_cells"], seed=7)
++            scores = {K: [pf.heldout_loglik(pf.fit_pf(X, K, heldout=cells, seed=s, n_iter=a["n_iter"]), X, cells)
++                          for s in range(a["k_seeds"])] for K in ks}
+ 
+         def fit_fn(s, K=None):
+-            f = pf.fit_pf(X, K, seed=s, n_iter=a["n_iter"])
++            fit = hpf.fit_hpf if method == "hpf" else pf.fit_pf
++            f = fit(X, K, seed=s, n_iter=a["n_iter"])
+             return f["beta"], f["loglik"], {"beta": f["beta"], "n_iter": f["n_iter"]}
++    elif method == "wmmsb":
++        e = t["edges"]
++        i, j = (np.asarray(e[key], dtype=np.int64) for key in ("i", "j"))
++        w = wmmsb.transform_weights(e["z"], z_floor=a["z_min"])
++        if variant == "null":
++            i, j, w = wmmsb.shuffle_weighted_graph(m, i, j, w, seed=p)
++        pairs = select.sample_pairs(m, 0.15, seed=7)
++
++        def graph_fit(k, s, heldout=None):
++            return wmmsb.fit_wmmsb(m, i, j, w, k, seed=s, heldout=heldout, n_iter=a["n_iter"])
++
++        scores = {k: [wmmsb.heldout_loglik_wmmsb(graph_fit(k, s, pairs), m, i, j, w, pairs)
++                      for s in range(a["k_seeds"])] for k in ks}
++
++        def fit_fn(s, K=None):
++            f = graph_fit(K, s)
++            return f["pi"], f["loglik"], {"pi": f["pi"], "n_iter": f["n_iter"]}
+     else:
+         e = t["edges"]
+         i, j = np.asarray(e["i"], dtype=np.int64), np.asarray(e["j"], dtype=np.int64)
+@@ -181,7 +217,7 @@ def main() -> int:
+         edges = parent_edges(a.census, members, a.z_min)
+         print(f"subgraphs of {len(ids)} parents in {time.monotonic() - t0:.0f} s: "
+               + ", ".join(f"{p}:{len(edges[p]['i'])}" for p in ids), flush=True)
+-    margs = {k: getattr(a, k) for k in ("seeds", "k_seeds", "max_rows", "max_cells", "n_iter", "scale")}
++    margs = {k: getattr(a, k) for k in ("seeds", "k_seeds", "max_rows", "max_cells", "n_iter", "scale", "z_min")}
+     margs["x_dir"] = str(a.x_dir)
+     tasks = []
+     for p in ids:
+diff --git a/tests/test_mm_revised.py b/tests/test_mm_revised.py
+new file mode 100644
+index 0000000..ed0c7a7
+--- /dev/null
++++ b/tests/test_mm_revised.py
+@@ -0,0 +1,43 @@
++import numpy as np
++
++from neuron_communities.mm import hpf, planted, select, wmmsb
++
++
++def test_hpf_sparse_planted_rank_and_elbo():
++    groups = [np.arange(12), np.arange(8, 20), np.arange(20, 30)]
++    X, _, _ = planted.bipartite(3000, 30, groups, rate=0.35, seed=1)
++    fits = {k: hpf.fit_hpf(X[:2400], k, n_iter=100, tol=0) for k in (1, 2, 3, 4)}
++    assert np.min(np.diff(fits[3]['trace'])) >= -1e-6
++    scores = {k: [hpf.heldout_prompt_loglik(f, X[2400:])] for k, f in fits.items()}
++    assert select.choose_k(scores)[0] == 3
++
++
++def test_hpf_scored_cells_do_not_change_fold_in():
++    groups = [np.arange(4), np.arange(2, 6)]
++    X, _, _ = planted.bipartite(100, 6, groups)
++    f = hpf.fit_hpf(X[:80], 2, n_iter=20)
++    val = X[80:]
++    mask = hpf.make_column_split(*val.shape)
++    r, c = np.where(~mask)
++    changed = val.tolil()
++    changed[r, c] = 9.0
++    args = (mask, f['E_beta_raw'], f['E_log_beta'], f['a_theta'], f['ap_theta'], f['bp_theta'])
++    theta, score = hpf._fold_in_half(val, *args)
++    theta_changed, score_changed = hpf._fold_in_half(changed.tocsr(), *args)
++    np.testing.assert_allclose(theta, theta_changed)
++    assert score != score_changed
++
++
++def test_weighted_pair_mask_and_mixed_membership():
++    pi = np.repeat([[1., 0.], [.5, .5], [0., 1.]], [15, 6, 15], axis=0)
++    i, j = np.triu_indices(len(pi), 1)
++    w = 20 * (pi[i] * pi[j]).sum(axis=1)
++    pairs = select.sample_pairs(len(pi), 0.1)
++    kw = dict(heldout=pairs, n_iter=200)
++    f = wmmsb.fit_wmmsb(len(pi), i, j, w, 2, **kw)
++    changed = w.copy()
++    changed[np.isin(i * len(pi) + j, pairs[0] * len(pi) + pairs[1])] += 100
++    g = wmmsb.fit_wmmsb(len(pi), i, j, changed, 2, **kw)
++    np.testing.assert_allclose(f['pi'], g['pi'])
++    shared = select.summarize(select.membership_sets(f['pi']), len(pi))['shared']
++    assert shared == list(range(15, 21))
+-- 
+2.39.5
+
