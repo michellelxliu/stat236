@@ -13,3 +13,10 @@ Project root: the running to-do list and the Azure Blob indexes. Other parts liv
 New collaborators: start with [`docs/ORIENTATION.md`](docs/ORIENTATION.md) (design choices, work so far, what is open).
 
 To set up a checkout, clone this repo, then clone the two code repos into the paths above.
+
+## Overlapping-communities paper branch
+
+- [Discovery pilot and shared-neuron causal protocol](docs/plans/overlap-estimator-checkpoint.md): commands, controls, and interpretation limits. The [discovery audit](results/mm_pilot_v2_audit.csv) contains compact per-parent results. The [companion patch](patches/overlap-estimators.patch) applies the estimator changes in `neuron-communities` without requiring write access to that fork.
+- [GPU baseline checkpoint](scripts/baseline_leiden_gpu/BASELINE_GPU_CHECKPOINT.md): zero-versus-mean ablation code, replay parity checks, geometry summary, and reproduction commands. The checkpoint does not include validated final ablation or rescue results.
+
+Keep raw prompt, activation, and intervention arrays outside Git. The discovery audit measures candidate overlap; causal validation of the learned overlaps is a separate experiment.
