@@ -30,6 +30,10 @@ python scripts/run_shared_pilot.py --cases "$CASES/cases.json" \
 
 The CLI accepts an optional `--mean` archive. Use a mean estimated on disjoint prompts. The arithmetic reference run checks the evaluation protocol on known reference memberships; it does not validate newly discovered sets. In a nested pair the smaller set can have no private members, in which case its private-only condition equals the layer-off condition.
 
+## Learned overlap pilot
+
+Run `prepare_learned_cases.py --fit-dir "$FIT" --x-dir "$DATA/full_v1_mm/x_v1" --world "$HELDOUT_WORLD" --out "$LEARNED_CASES"` with `PYTHONPATH=neuron-communities`. Supply the full held-out world used to create `x_v1`; if its token paths are relative, supply `--dataset-root`. The script freezes one pair per specified parent by lowest Jaccard among non-nested pairs, using discovery fits only. It requires enough sample support on both sides. Cohorts are enriched for one set's private neurons by held-out top-five attribution and are not independent behavior labels. Each direction tests the focal community's full layer set; failure there does not rule out a narrower sufficient subspan. Use the same runner on these cases separately from the labeled arithmetic control.
+
 ## Gate before causal evaluation
 
 A selected rank above one can still yield nearly identical thresholded neuron sets. Report seed recurrence, private sizes, shared size, Jaccard similarity and unique candidates at the predefined membership thresholds. Exclude pairs lacking private members on either side from the distinct-behavior test, and report these exclusions. Use multiple null draws for inferential comparisons. Match interventions to the same frozen layer span when comparing shared-only drop, private-only keep, and full-community keep. Compare effects on independently defined behavior cohorts and use layer-matched controls. Geometry is descriptive and does not certify a directed causal chain.
