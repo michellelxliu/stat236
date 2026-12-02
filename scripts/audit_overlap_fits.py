@@ -32,7 +32,7 @@ async def main():
     if not records:
         raise SystemExit('No completed fits')
     with (args.fit_dir / 'overlap_audit.csv').open('w', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=records[0])
+        writer = csv.DictWriter(handle, fieldnames=records[0], lineterminator='\n')
         writer.writeheader()
         writer.writerows(records)
     if args.capture:
