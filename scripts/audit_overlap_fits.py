@@ -40,7 +40,13 @@ async def main():
 
         table = qualia.table(args.capture, title='Discovery pilot overlap and rank selection', replace_own=True)
         print(await table.write(records, row_ids=[f"{r['parent']}:{r['method']}:{r['variant']}" for r in records]))
-        print(await table.read())
+        records = (await table.read())['rows']
+    for method, variant in sorted({(r['method'], r['variant']) for r in records}):
+        rows = [r for r in records if (r['method'], r['variant']) == (method, variant)]
+        print(f'{method:6} {variant:4} n={len(rows):2} '
+              f'split={sum(r["selected_rank"] > 1 for r in rows):2} '
+              f'distinct_overlap_parents={sum(r["distinct_overlap_pairs"] > 0 for r in rows):2} '
+              f'distinct_overlap_pairs={sum(r["distinct_overlap_pairs"] for r in rows):3}')
 
 
 if __name__ == '__main__':

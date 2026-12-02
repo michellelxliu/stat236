@@ -50,3 +50,50 @@ def shared_interventions(a, b, layers, hubs, *, seed, n_controls=10):
                    for n in rng.choice(pools[layer], size=count, replace=False)}
         conditions[f'random_drop_{draw:02d}'] = mask(sampled, 'drop')
     return conditions
+
+
+def evaluate_conditions(model, tokens, conditions, mean_h=None):
+    """Return full-vocabulary KL(clean || intervened) for one unpadded prompt.
+
+    This full-forward reference uses Llama down-projection input hooks. It is
+    intended for correctness checks and small pilots, before cached replay.
+    ``tokens`` is a 1-D tensor on the model device.
+    """
+    import torch
+
+    if tokens.ndim != 1 or not tokens.numel():
+        raise ValueError('Expected one nonempty, unpadded token sequence')
+    if model.training:
+        raise ValueError('Call model.eval() before intervention replay')
+
+    def hook_for(kind, indices, baseline):
+        def hook(_, args):
+            activations, *rest = args
+            mask = torch.full((activations.shape[-1],), kind == 'keep',
+                              device=activations.device, dtype=torch.bool)
+            mask[list(indices)] = kind == 'drop'
+            changed = activations.clone()
+            changed[:, -1, mask] = 0 if baseline is None else baseline.to(activations)[mask]
+            return (changed, *rest)
+        return hook
+
+    with torch.inference_mode():
+        def log_probs():
+            logits = model(input_ids=tokens[None], use_cache=False, logits_to_keep=1).logits
+            return logits[0, -1].float().log_softmax(-1)
+
+        clean = log_probs()
+        clean_p = clean.exp()
+        result = {}
+        for name, layers in conditions.items():
+            hooks = []
+            try:
+                for layer, (kind, ids) in layers.items():
+                    proj = model.model.layers[layer].mlp.down_proj
+                    baseline = None if mean_h is None else mean_h[layer]
+                    hooks.append(proj.register_forward_pre_hook(hook_for(kind, ids, baseline)))
+                result[name] = float((clean_p * (clean - log_probs())).sum())
+            finally:
+                for handle in hooks:
+                    handle.remove()
+    return result
