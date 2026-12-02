@@ -453,7 +453,7 @@ async def write_qualia_table(records: list[dict], task_id: str) -> dict:
     return receipt
 
 
-def run_summarize(task_id: str, publish: bool = True) -> None:
+def run_summarize(task_id: str, publish: bool = True, rescue_only: bool = False) -> None:
     plan = np.load(PLAN_PATH)
     cands = load_candidates(CANDS_PATH)
     pairs = np.load(OUT_DIR / "exp_a_pairs.npz")
@@ -773,7 +773,10 @@ def run_summarize(task_id: str, publish: bool = True) -> None:
     }, indent=2), flush=True)
 
     if publish:
-        receipt = asyncio.run(write_qualia_table(qualia_records, task_id))
+        records_to_publish = exp_b_records if rescue_only else qualia_records
+        if not records_to_publish:
+            raise ValueError("No completed results to publish")
+        receipt = asyncio.run(write_qualia_table(records_to_publish, task_id))
         print("QUALIA_TABLE_RECEIPT:", json.dumps(receipt, default=str), flush=True)
 
 
@@ -791,13 +794,14 @@ def main() -> None:
     ap.add_argument("--precision", choices=("fp32", "tf32", "bf16"), default="fp32")
     ap.add_argument("--out", type=Path, default=OUT_DIR)
     ap.add_argument("--no-publish", action="store_true")
+    ap.add_argument("--publish-rescue-only", action="store_true")
     a = ap.parse_args()
 
     OUT_DIR = a.out
     PLAN_PATH = OUT_DIR / "eval_sample_plan.npz"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if a.mode == "summarize":
-        run_summarize(a.task_id, publish=not a.no_publish)
+        run_summarize(a.task_id, publish=not a.no_publish, rescue_only=a.publish_rescue_only)
         return
 
     plan = dict(np.load(PLAN_PATH))

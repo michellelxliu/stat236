@@ -1,0 +1,343 @@
+{
+  "population_note": "Sample-specific held-out population: 320 uniformly sampled blocks (seed=1) from 15,282 held-out blocks5, strictly excluding all 10,000 mean_h prompts (seed=0), then uniform subsample of N prompts (seed=42).",
+  "exp_a_meta": {
+    "n_uniform_evaluated": 4000,
+    "n_pilot_extra_evaluated": 350,
+    "n_total_prompts_evaluated": 4350,
+    "n_pairs_evaluated": 166181,
+    "n_subspans_evaluated": 453844,
+    "tau_screen": 0.3,
+    "screen_note": "Subspans tested only if whole-community KL >= 0.3 in either mode and member layer count <= 24; missed subspan-only effects are outside reported coverage.",
+    "precision": "tf32",
+    "wall_seconds": 4627.37
+  },
+  "coverage_by_span": {
+    "L>=1": {
+      "zero_prompts": 377,
+      "zero_pct": 9.425,
+      "mean_prompts": 330,
+      "mean_pct": 8.25,
+      "delta_pp": -1.175
+    },
+    "L>=4": {
+      "zero_prompts": 320,
+      "zero_pct": 8.0,
+      "mean_prompts": 274,
+      "mean_pct": 6.85,
+      "delta_pp": -1.15
+    },
+    "L>=8": {
+      "zero_prompts": 246,
+      "zero_pct": 6.15,
+      "mean_prompts": 183,
+      "mean_pct": 4.575,
+      "delta_pp": -1.575
+    },
+    "L>=12": {
+      "zero_prompts": 153,
+      "zero_pct": 3.825,
+      "mean_prompts": 99,
+      "mean_pct": 2.475,
+      "delta_pp": -1.35
+    }
+  },
+  "coverage_by_gamma": {
+    "32": {
+      "zero_prompts": 178,
+      "zero_pct": 4.45,
+      "mean_prompts": 181,
+      "mean_pct": 4.525
+    },
+    "64": {
+      "zero_prompts": 204,
+      "zero_pct": 5.1,
+      "mean_prompts": 204,
+      "mean_pct": 5.1
+    },
+    "128": {
+      "zero_prompts": 174,
+      "zero_pct": 4.35,
+      "mean_prompts": 170,
+      "mean_pct": 4.25
+    },
+    "256": {
+      "zero_prompts": 160,
+      "zero_pct": 4.0,
+      "mean_prompts": 122,
+      "mean_pct": 3.05
+    },
+    "512": {
+      "zero_prompts": 43,
+      "zero_pct": 1.075,
+      "mean_prompts": 12,
+      "mean_pct": 0.3
+    }
+  },
+  "confusion_subspan_row": {
+    "both_pass": 2511,
+    "zero_only": 2101,
+    "mean_only": 1588,
+    "both_fail": 405403
+  },
+  "confusion_pair": {
+    "total_pairs": 152360,
+    "both_pass": 572,
+    "zero_only": 194,
+    "mean_only": 123,
+    "neither_certified_in_tested_spans": 151471
+  },
+  "confusion_prompt": {
+    "total_prompts": 4000,
+    "both_pass": 282,
+    "zero_only": 95,
+    "mean_only": 48,
+    "both_fail": 3575
+  },
+  "kl_shifts": {
+    "n_screened_subspan_rows": 411603,
+    "median_kl_nec_zero": 0.03202926367521286,
+    "median_kl_nec_mean": 0.03193885087966919,
+    "median_delta_nec_mean_minus_zero": -1.0048097465187311e-08,
+    "median_kl_suff_zero": 0.24399885535240173,
+    "median_kl_suff_mean": 0.24668976664543152,
+    "median_delta_suff_mean_minus_zero": -0.00033135712146759033,
+    "median_kl_off_zero": 0.3832361102104187,
+    "median_kl_off_mean": 0.42707347869873047,
+    "median_delta_off_mean_minus_zero": 0.0007145926356315613,
+    "corr_nec_spearman": 0.9960541480363272,
+    "corr_suff_spearman": 0.9425855177368017,
+    "corr_off_spearman": 0.94452455177717
+  },
+  "threshold_grid": [
+    {
+      "tau_N": 0.3,
+      "tau_S": 0.1,
+      "tau_L": 0.3,
+      "zero_cov_pct": 15.45,
+      "mean_cov_pct": 14.55,
+      "zero_passing_rows": 6692,
+      "mean_passing_rows": 6497
+    },
+    {
+      "tau_N": 0.3,
+      "tau_S": 0.2,
+      "tau_L": 0.3,
+      "zero_cov_pct": 20.175,
+      "mean_cov_pct": 19.575,
+      "zero_passing_rows": 11699,
+      "mean_passing_rows": 11692
+    },
+    {
+      "tau_N": 0.3,
+      "tau_S": 0.3,
+      "tau_L": 0.3,
+      "zero_cov_pct": 23.825,
+      "mean_cov_pct": 22.825,
+      "zero_passing_rows": 16220,
+      "mean_passing_rows": 16440
+    },
+    {
+      "tau_N": 0.3,
+      "tau_S": 0.5,
+      "tau_L": 0.3,
+      "zero_cov_pct": 26.7,
+      "mean_cov_pct": 25.85,
+      "zero_passing_rows": 23790,
+      "mean_passing_rows": 24159
+    },
+    {
+      "tau_N": 0.5,
+      "tau_S": 0.1,
+      "tau_L": 0.5,
+      "zero_cov_pct": 10.0,
+      "mean_cov_pct": 8.7,
+      "zero_passing_rows": 4032,
+      "mean_passing_rows": 3511
+    },
+    {
+      "tau_N": 0.5,
+      "tau_S": 0.2,
+      "tau_L": 0.5,
+      "zero_cov_pct": 13.425,
+      "mean_cov_pct": 12.05,
+      "zero_passing_rows": 6494,
+      "mean_passing_rows": 5975
+    },
+    {
+      "tau_N": 0.5,
+      "tau_S": 0.3,
+      "tau_L": 0.5,
+      "zero_cov_pct": 15.825,
+      "mean_cov_pct": 14.225,
+      "zero_passing_rows": 8553,
+      "mean_passing_rows": 8201
+    },
+    {
+      "tau_N": 0.5,
+      "tau_S": 0.5,
+      "tau_L": 0.5,
+      "zero_cov_pct": 18.175,
+      "mean_cov_pct": 17.1,
+      "zero_passing_rows": 11963,
+      "mean_passing_rows": 11767
+    },
+    {
+      "tau_N": 0.7,
+      "tau_S": 0.1,
+      "tau_L": 0.7,
+      "zero_cov_pct": 7.3,
+      "mean_cov_pct": 5.85,
+      "zero_passing_rows": 3035,
+      "mean_passing_rows": 2509
+    },
+    {
+      "tau_N": 0.7,
+      "tau_S": 0.2,
+      "tau_L": 0.7,
+      "zero_cov_pct": 9.425,
+      "mean_cov_pct": 8.25,
+      "zero_passing_rows": 4612,
+      "mean_passing_rows": 4099
+    },
+    {
+      "tau_N": 0.7,
+      "tau_S": 0.3,
+      "tau_L": 0.7,
+      "zero_cov_pct": 11.175,
+      "mean_cov_pct": 9.65,
+      "zero_passing_rows": 5874,
+      "mean_passing_rows": 5474
+    },
+    {
+      "tau_N": 0.7,
+      "tau_S": 0.5,
+      "tau_L": 0.7,
+      "zero_cov_pct": 13.1,
+      "mean_cov_pct": 11.575,
+      "zero_passing_rows": 7896,
+      "mean_passing_rows": 7438
+    },
+    {
+      "tau_N": 1.0,
+      "tau_S": 0.1,
+      "tau_L": 1.0,
+      "zero_cov_pct": 5.275,
+      "mean_cov_pct": 4.375,
+      "zero_passing_rows": 2308,
+      "mean_passing_rows": 1826
+    },
+    {
+      "tau_N": 1.0,
+      "tau_S": 0.2,
+      "tau_L": 1.0,
+      "zero_cov_pct": 6.8,
+      "mean_cov_pct": 5.775,
+      "zero_passing_rows": 3251,
+      "mean_passing_rows": 2783
+    },
+    {
+      "tau_N": 1.0,
+      "tau_S": 0.3,
+      "tau_L": 1.0,
+      "zero_cov_pct": 7.8,
+      "mean_cov_pct": 6.45,
+      "zero_passing_rows": 4004,
+      "mean_passing_rows": 3564
+    },
+    {
+      "tau_N": 1.0,
+      "tau_S": 0.5,
+      "tau_L": 1.0,
+      "zero_cov_pct": 8.75,
+      "mean_cov_pct": 7.625,
+      "zero_passing_rows": 5145,
+      "mean_passing_rows": 4689
+    }
+  ],
+  "pilot25_nested_leiden": {
+    "n_matched_prompts": 848,
+    "n_matched_pairs": 1968,
+    "zero_certified_prompts": 13,
+    "mean_certified_prompts": 14,
+    "zero_certified_pairs": 43,
+    "mean_certified_pairs": 49,
+    "zero_pair_pass_rate": 0.02184959349593496,
+    "mean_pair_pass_rate": 0.024898373983739838,
+    "median_kl_nec_zero": 0.30958041548728943,
+    "median_kl_suff_zero": 0.21908578276634216,
+    "median_kl_off_zero": 0.44455668330192566,
+    "median_kl_nec_mean": 0.3539252281188965,
+    "median_kl_suff_mean": 0.1848103404045105,
+    "median_kl_off_mean": 0.5175002813339233
+  },
+  "exp_b_rescue": {},
+  "exp_b_meta": null,
+  "qualia_records": [
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "zero_ablation_L1",
+      "n_prompts": 4000,
+      "n_pairs": 152360,
+      "coverage_pct": 9.425,
+      "pass_rate": 0.00503,
+      "median_kl_nec": 0.03203,
+      "median_kl_suff": 0.244,
+      "median_kl_off": 0.38324
+    },
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "mean_ablation_L1",
+      "n_prompts": 4000,
+      "n_pairs": 152360,
+      "coverage_pct": 8.25,
+      "pass_rate": 0.00456,
+      "median_kl_nec": 0.03194,
+      "median_kl_suff": 0.24669,
+      "median_kl_off": 0.42707
+    },
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "zero_ablation_L4",
+      "n_prompts": 4000,
+      "n_pairs": 152360,
+      "coverage_pct": 8.0,
+      "pass_rate": 0.00387,
+      "median_kl_nec": 0.11671,
+      "median_kl_suff": 0.50213,
+      "median_kl_off": 0.79752
+    },
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "mean_ablation_L4",
+      "n_prompts": 4000,
+      "n_pairs": 152360,
+      "coverage_pct": 6.85,
+      "pass_rate": 0.00335,
+      "median_kl_nec": 0.11799,
+      "median_kl_suff": 0.52293,
+      "median_kl_off": 0.90015
+    },
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "zero_ablation_pilot25",
+      "n_prompts": 848,
+      "n_pairs": 1968,
+      "coverage_pct": 1.533,
+      "pass_rate": 0.02185,
+      "median_kl_nec": 0.30958,
+      "median_kl_suff": 0.21909,
+      "median_kl_off": 0.44456
+    },
+    {
+      "experiment": "exp_a_leiden_eval",
+      "condition": "mean_ablation_pilot25",
+      "n_prompts": 848,
+      "n_pairs": 1968,
+      "coverage_pct": 1.651,
+      "pass_rate": 0.0249,
+      "median_kl_nec": 0.35393,
+      "median_kl_suff": 0.18481,
+      "median_kl_off": 0.5175
+    }
+  ]
+}
