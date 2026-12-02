@@ -1,0 +1,112 @@
+{
+  "n_checks": 15,
+  "max_abs_kl_diff": 0.00020486116409301758,
+  "passed": true,
+  "details": [
+    {
+      "prompt": 0,
+      "kind": "drop",
+      "kl_cached": 1e-06,
+      "kl_full": 2e-06,
+      "abs_diff": 9e-07
+    },
+    {
+      "prompt": 0,
+      "kind": "only",
+      "kl_cached": 0.070623,
+      "kl_full": 0.070583,
+      "abs_diff": 3.95e-05
+    },
+    {
+      "prompt": 0,
+      "kind": "off",
+      "kl_cached": 0.070267,
+      "kl_full": 0.070297,
+      "abs_diff": 3.05e-05
+    },
+    {
+      "prompt": 1,
+      "kind": "drop",
+      "kl_cached": 1e-06,
+      "kl_full": 2e-06,
+      "abs_diff": 1e-07
+    },
+    {
+      "prompt": 1,
+      "kind": "only",
+      "kl_cached": 0.008017,
+      "kl_full": 0.008021,
+      "abs_diff": 4.6e-06
+    },
+    {
+      "prompt": 1,
+      "kind": "off",
+      "kl_cached": 0.00796,
+      "kl_full": 0.007951,
+      "abs_diff": 9.1e-06
+    },
+    {
+      "prompt": 2,
+      "kind": "drop",
+      "kl_cached": 0.0,
+      "kl_full": 0.0,
+      "abs_diff": 2e-07
+    },
+    {
+      "prompt": 2,
+      "kind": "only",
+      "kl_cached": 0.009143,
+      "kl_full": 0.009169,
+      "abs_diff": 2.56e-05
+    },
+    {
+      "prompt": 2,
+      "kind": "off",
+      "kl_cached": 0.009107,
+      "kl_full": 0.009118,
+      "abs_diff": 1.04e-05
+    },
+    {
+      "prompt": 3,
+      "kind": "drop",
+      "kl_cached": 8e-06,
+      "kl_full": 8e-06,
+      "abs_diff": 9e-07
+    },
+    {
+      "prompt": 3,
+      "kind": "only",
+      "kl_cached": 0.015987,
+      "kl_full": 0.016036,
+      "abs_diff": 4.91e-05
+    },
+    {
+      "prompt": 3,
+      "kind": "off",
+      "kl_cached": 0.016279,
+      "kl_full": 0.016385,
+      "abs_diff": 0.0001059
+    },
+    {
+      "prompt": 4,
+      "kind": "drop",
+      "kl_cached": 4e-06,
+      "kl_full": 9e-06,
+      "abs_diff": 4.9e-06
+    },
+    {
+      "prompt": 4,
+      "kind": "only",
+      "kl_cached": 0.261666,
+      "kl_full": 0.261813,
+      "abs_diff": 0.0001465
+    },
+    {
+      "prompt": 4,
+      "kind": "off",
+      "kl_cached": 0.263322,
+      "kl_full": 0.263527,
+      "abs_diff": 0.0002049
+    }
+  ]
+}

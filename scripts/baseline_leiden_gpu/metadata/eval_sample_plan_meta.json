@@ -1,0 +1,50 @@
+{
+  "sampling_frame": "320 uniformly sampled blocks (seed=1) from 15,282 held-out blocks5, excluding all 10,000 mean_h prompts (seed=0)",
+  "n_blocks_total": 15282,
+  "n_blocks_sampled": 320,
+  "block_seed": 1,
+  "prompt_seed": 42,
+  "pool_size_after_mean_h_exclusion": 20262,
+  "n_excluded_mean_h_overlap": 218,
+  "n_uniform_prompts_planned": 6000,
+  "n_pilot_extra_prompts_planned": 1200,
+  "n_total_pairs_planned": 276321,
+  "uniform_source_counts": {
+    "wiki": 1482,
+    "fineweb": 3026,
+    "finemath": 1492
+  },
+  "pilot_extra_source_counts": {
+    "wiki": 297,
+    "fineweb": 569,
+    "finemath": 334
+  },
+  "n_pilot_nested_candidates": 235,
+  "pilot_parents": [
+    7,
+    1,
+    507,
+    615,
+    107,
+    72,
+    178,
+    325,
+    755,
+    1159,
+    1322,
+    2164,
+    2191,
+    2338,
+    2408,
+    2606,
+    2718,
+    2728,
+    2787,
+    3134,
+    3489,
+    3641,
+    3917,
+    4020,
+    4168
+  ]
+}
