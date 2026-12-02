@@ -1,0 +1,10 @@
+{
+  "n_cases": 2000,
+  "n_prompts": 463,
+  "wall_seconds": 278.51,
+  "precision": "tf32",
+  "selection": "Uniform eligible (prompt, A, subspan) rows from either mode; eligibility requires at least one assigned B adding a neuron within the span.",
+  "ranking": "Co-active B by descending whole-community zero-ablation KL; B necessity strata use same-mode whole-community KL.",
+  "denominator": "Within each mode, A must pass necessity and layer necessity and fail sufficiency; repeated prompts may contribute multiple spans.",
+  "controls": "Uniform random non-hub additions matched to the distinct number of added B neurons per layer, excluding A."
+}
