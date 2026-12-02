@@ -1,0 +1,405 @@
+{
+  "records": [
+    {
+      "group": "arithmetic",
+      "pair": "addition+hours",
+      "side": "addition",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 6,
+      "n_shared_pass": 6,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+hours",
+      "side": "hours",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 3,
+      "n_shared_pass": 3,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+months",
+      "side": "addition",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 6,
+      "n_shared_pass": 3,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+months",
+      "side": "months",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 3,
+      "n_shared_pass": 3,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+weekdays",
+      "side": "addition",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 6,
+      "n_shared_pass": 3,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+weekdays",
+      "side": "weekdays",
+      "replacement": "zero",
+      "n_cases": 16,
+      "n_certified": 6,
+      "n_shared_pass": 6,
+      "mean_random_pass_fraction": 0.0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_107_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_107_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2338_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2338_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2728_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2728_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2787_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2787_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_507_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    },
+    {
+      "group": "learned",
+      "pair": "parent_507_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_cases": 12,
+      "n_certified": 0,
+      "n_shared_pass": 0,
+      "mean_random_pass_fraction": null
+    }
+  ],
+  "details": [
+    {
+      "group": "arithmetic",
+      "pair": "addition+hours",
+      "side": "addition",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 6,
+      "n_certified_private_keep_fail": 6,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+hours",
+      "side": "hours",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 3,
+      "n_certified_private_keep_fail": 3,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+months",
+      "side": "addition",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 3,
+      "n_certified_private_keep_fail": 5,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+months",
+      "side": "months",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 3,
+      "n_certified_private_keep_fail": 3,
+      "n_cases_no_private_members": 16
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+weekdays",
+      "side": "addition",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 3,
+      "n_certified_private_keep_fail": 4,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "arithmetic",
+      "pair": "addition+weekdays",
+      "side": "weekdays",
+      "replacement": "zero",
+      "n_unique_prompts": 16,
+      "n_certified_shared_drop_pass": 6,
+      "n_certified_private_keep_fail": 6,
+      "n_cases_no_private_members": 16
+    },
+    {
+      "group": "learned",
+      "pair": "parent_107_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_107_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2338_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2338_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2728_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2728_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2787_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_2787_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_507_pair_0",
+      "side": "attribution_side_0",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    },
+    {
+      "group": "learned",
+      "pair": "parent_507_pair_0",
+      "side": "attribution_side_1",
+      "replacement": "zero",
+      "n_unique_prompts": 12,
+      "n_certified_shared_drop_pass": 0,
+      "n_certified_private_keep_fail": 0,
+      "n_cases_no_private_members": 0
+    }
+  ],
+  "learned_support": [
+    {
+      "parent": 507,
+      "pair": 0,
+      "side": 0,
+      "eligible": 424,
+      "included": true
+    },
+    {
+      "parent": 507,
+      "pair": 0,
+      "side": 1,
+      "eligible": 442,
+      "included": true
+    },
+    {
+      "parent": 107,
+      "pair": 0,
+      "side": 0,
+      "eligible": 4307,
+      "included": true
+    },
+    {
+      "parent": 107,
+      "pair": 0,
+      "side": 1,
+      "eligible": 5112,
+      "included": true
+    },
+    {
+      "parent": 2338,
+      "pair": 0,
+      "side": 0,
+      "eligible": 338,
+      "included": true
+    },
+    {
+      "parent": 2338,
+      "pair": 0,
+      "side": 1,
+      "eligible": 173,
+      "included": true
+    },
+    {
+      "parent": 2728,
+      "pair": 0,
+      "side": 0,
+      "eligible": 135,
+      "included": true
+    },
+    {
+      "parent": 2728,
+      "pair": 0,
+      "side": 1,
+      "eligible": 240,
+      "included": true
+    },
+    {
+      "parent": 2787,
+      "pair": 0,
+      "side": 0,
+      "eligible": 65,
+      "included": true
+    },
+    {
+      "parent": 2787,
+      "pair": 0,
+      "side": 1,
+      "eligible": 14,
+      "included": true
+    }
+  ],
+  "timing": {
+    "arithmetic_seconds": 98.69,
+    "total_replay_seconds": 313.82,
+    "estimated_replay_cost_usd": 0.2502,
+    "learned_seconds": 214.94
+  },
+  "interpretation": "Arithmetic cohorts are labeled reference controls; learned cohorts are attribution-enriched, not behavior labels. Random controls match shared-drop size and layer only; their pass fraction is computed on certified cases. No private members means private-keep equals layer-off by construction."
+}
