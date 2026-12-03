@@ -10,6 +10,7 @@ Project root: the running to-do list and the Azure Blob indexes. Other parts liv
 | `external/arithmetic-wild/` | Upstream reference code | [goodfire-ai/arithmetic-wild](https://github.com/goodfire-ai/arithmetic-wild) |
 | `h100_stage/` | Data staged for the H100 box | Azure Blob container `stat236` (not in git) |
 
-New collaborators: start with [`docs/ORIENTATION.md`](docs/ORIENTATION.md) (design choices, work so far, what is open).
+New collaborators: start with [`docs/ORIENTATION.md`](docs/ORIENTATION.md) (design choices, work so far, what is open),
+then [`docs/OSCARS_WORK.md`](docs/OSCARS_WORK.md) (the mixed-membership results of 2026-11-30 to 12-03 and what is left).
 
 To set up a checkout, clone this repo, then clone the two code repos into the paths above.
