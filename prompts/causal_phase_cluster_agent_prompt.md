@@ -10,7 +10,7 @@ Read first: `docs/OSCARS_WORK.md` (what exists and what it found), `docs/ORIENTA
 
 ## 0. Setup (30 min)
 
-1. Clone `standaloneosc/stat236` (`main`) and, inside it, `michellelxliu/neuron-communities` at branch
+1. Clone `michellelxliu/stat236` (`main`) and, inside it, `michellelxliu/neuron-communities` at branch
    **`mm-fix-hpf-bkn`** into `neuron-communities/`. Build the Python env with `scripts/cannon/setup.sh` (torch,
    transformers, numpy, scipy, pyarrow, pandas, leidenalg). `source scripts/cannon/env.sh` sets `$WORK`, `$PY`,
    the model repo and revision. Model: Llama-3.1-8B bf16 rev d04e592 (or the byte-identical NousResearch mirror).
