@@ -5,8 +5,9 @@ components as clusters (tight at high z, merging as z falls), and find "at what 
 no longer passes." Oscar built the hierarchy on CPU (`scripts/mm/threshold_hierarchy.py`, inside each γ = 32 Leiden
 parent, z = 8 … 512). This run puts those clusters through the paper's held-out necessity-and-sufficiency screen.
 
-Files: `threshold_causal.md` (all tables), `threshold_causal.json` (same numbers), `COMMANDS.md` (exact commands,
-jobs, settings). Full outputs: Blob `full_v1_mm/causal_thr/` (index `blob_index/full_v1_mm_causal_thr.json`).
+Files: `threshold_causal.md` (all tables, compared with the L24 pilot), `vs_tier1/threshold_causal.{md,json}` (the
+same report rerun with the Tier 1 comparison added, 2026-12-05; Blob `full_v1_mm/causal_thr/results_vs_tier1/`, index
+`blob_index/full_v1_mm_causal_thr_vs_tier1.json`), `COMMANDS.md` (exact commands, jobs, settings). Full outputs: Blob `full_v1_mm/causal_thr/` (index `blob_index/full_v1_mm_causal_thr.json`).
 
 ## What ran
 
@@ -35,9 +36,19 @@ jobs, settings). Full outputs: Blob `full_v1_mm/causal_thr/` (index `blob_index/
 - **Against the other sources** on the 24 parents shared with `causal_pilot_L24` (rates, since caps differ):
   threshold clusters 1.4% [0.3, 3.8], parents 2.0%, Leiden nested 0.7%, Method 1 sub-communities 0.6%, Method 2
   0.2%, random covers 0.1–0.6%. The elementary clusters do at least as well as the mixed-membership sub-communities.
-- **Merged overlaps:** in those 24 parents only 4 overlapping pairs (all Method 2) have a union that is a threshold
-  cluster; the union passed on ≥ 1 prompt in 1 of them. The full comparison (Oscar's 434 Method 1 pairs) needs Tier 1:
-  rerun the report with `--compare tier1=$WORK/full_v1_mm/causal_tier1/world` when it finishes.
+- **Merged overlaps (pilot L24 parents only):** 4 overlapping pairs (all Method 2) have a union that is a threshold
+  cluster; the union passed on ≥ 1 prompt in 1 of them.
+- **Against Tier 1** (all 231 parents, same held-out world; rates, since caps differ): threshold clusters 1.0%
+  [0.6, 1.6], whole parents 0.8%, Method 1 0.7% (private part 0.8%, its random covers 0.2%), Method 2 0.3% (private
+  0.2%, random 0.2%). Nested Leiden is not in the comparison (Tier 1 dropped it from its GPU stages). The threshold
+  clusters do as well as anything tested, at a sixth of Method 1's median size (6 vs 20 neurons).
+- **Merged overlaps (Tier 1):** 34 overlapping pairs have a union that is a tested threshold cluster: 29 Method 2, 5
+  Method 1. Of Tier 1's 187 Method 1 pairs in these parents, only 7 have a union that is any threshold component (2 of
+  them over 128 neurons, so untested); Oscar's 434 counted all 4,299 parents and unions of any size. Method 2: the union
+  passed on at least one prompt in 12 of 29, both halves in 16; the union passed where neither half did in 1. Median
+  certified rate: union 0.0%, halves 0.8% and 0.2%. Method 1: union passed in 3 of 5, never where neither half did;
+  median union 0.5%, halves 0.1%. Merging two overlapping sub-communities into one threshold cluster does not make
+  a set that passes where its parts fail.
 
 ## Reading it
 

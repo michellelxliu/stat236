@@ -24,15 +24,16 @@ Running to-do list (newest first within each section). Detail lives in the linke
   shows real = random (T2 +0.0007 [-0.079, 0.082]). results/causal_pilot_L24/joint_v1/, OSCARS_WORK "Causal results: joint_v1 pilot".
   Tier 1 runs joint_v1 after v2.1 (user, 12-05) via causal_tier1/driver.env; gpu_test resubmitted as 66281371.
   User 12-05: keep Tier 1 joint_v1 as is (no sub-span joint sufficiency).
-- 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) DONE except the Tier 1 comparison.
+- 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) DONE (Tier 1 comparison added 12-05).
   2,283 threshold clusters in 231 of Tier 1's parents, prompt cap 200 (DEVIATION for the deadline; Tier 1 2,000/500),
   444k pairs / 326k prompts, 24 layers; gpu_test 66267963 (4 slices, 7 h 47 min). Certified 3,414 pairs (0.8%) over
   3,208 prompts / 797 clusters. RESULT: no level where the test stops passing; certified rate ~1% at every z (0.7% whole
   parent to 0.8% at z 256); tight high-z clusters are 2-4 neurons and rarely pass; size, not z, drives it. Vs
   causal_pilot_L24 (24 parents): thr 1.4%, parent 2.0%, Leiden 0.7%, mm-hpf 0.6%, mm-bkn 0.2%. `results/causal_thr/`,
   Blob `full_v1_mm/causal_thr/` (VERIFY_OK, index `blob_index/full_v1_mm_causal_thr.json`, supersedes the partial
-  snapshot). NEXT: when Tier 1 finishes, rerun `scripts/mm/threshold_causal_report.py --compare tier1=...` (merged-overlap
-  pairs: union vs halves). Code neuron-communities 1127f08, 7ad3f86, report script on mm-fix-hpf-bkn.
+  snapshot). Vs Tier 1 (231 parents): thr 1.0%, parent 0.8%, mm-hpf 0.7%, mm-bkn 0.3%, random 0.2%; 34 merged-overlap
+  pairs testable, union passed where neither half did in 1 (`results/causal_thr/vs_tier1/`, index
+  `blob_index/full_v1_mm_causal_thr_vs_tier1.json`). Code neuron-communities 1127f08, 7ad3f86, report script on mm-fix-hpf-bkn.
 - 2026-11-24 — Data sharing. HF private dataset `stat236/llama31-8b-neuron-attributions` (arithmetic + exploratory
   pruned; corpus_pilot after the pilot). Azure container `stat236` created by user; 592 blobs / 14.6 GB copied
   server-side from `stage4a/stat236/` and verified (index `blob_index/stat236_container_migration.json`,

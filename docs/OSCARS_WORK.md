@@ -439,6 +439,16 @@ slices, 7 h 47 min. Full tables: `results/causal_thr/threshold_causal.md`; summa
   128 on 0.7%. The tight high-z clusters are too small to be necessary.
 - **Against the other sources** (24 parents shared with `causal_pilot_L24`, certified rates): threshold clusters 1.4%,
   parents 2.0%, nested Leiden 0.7%, Method 1 0.6%, Method 2 0.2%, random covers 0.1 to 0.6%.
-- **Merged overlaps:** only 4 pairs (Method 2) in those parents have a union that is a threshold cluster; the
-  union-versus-halves comparison over Oscar's 434 Method 1 pairs waits for Tier 1.
+- **Against Tier 1** (all 231 parents, same held-out world; rates, since caps differ): threshold clusters 1.0%
+  [0.6, 1.6], whole parents 0.8%, Method 1 0.7% (private part 0.8%, its random covers 0.2%), Method 2 0.3% (private
+  0.2%, random 0.2%). Nested Leiden is not in the comparison (Tier 1 dropped it from its GPU stages). The threshold
+  clusters do as well as anything tested, at a sixth of Method 1's median size (6 vs 20 neurons).
+- **Merged overlaps (Tier 1):** 34 overlapping pairs have a union that is a tested threshold cluster: 29 Method 2, 5
+  Method 1. Of Tier 1's 187 Method 1 pairs in these parents, only 7 have a union that is any threshold component (2 of
+  them over 128 neurons, so untested); Oscar's 434 counted all 4,299 parents and unions of any size. Method 2: the union
+  passed on at least one prompt in 12 of 29, both halves in 16; the union passed where neither half did in 1. Median
+  certified rate: union 0.0%, halves 0.8% and 0.2%. Method 1: union passed in 3 of 5, never where neither half did;
+  median union 0.5%, halves 0.1%. Merging two overlapping sub-communities into one threshold cluster does not make
+  a set that passes where its parts fail.
+  Tables: `results/causal_thr/vs_tier1/threshold_causal.md`.
 

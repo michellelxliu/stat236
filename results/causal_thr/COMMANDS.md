@@ -20,5 +20,10 @@ full_v1_mm/fit_all_v2/threshold/, MD5-verified), held-out world_v1 + top-5 block
 4. Report (Cannon login node, 1 s):
    $PY scripts/mm/threshold_causal_report.py --world $WORK/full_v1_mm/causal_thr/world \
      --compare pilotL24=$WORK/full_v1_mm/causal_pilot_L24/world --out $WORK/full_v1_mm/causal_thr/results
-   (rerun with --compare tier1=$WORK/full_v1_mm/causal_tier1/world once Tier 1 finishes)
+5. Report rerun against Tier 1 (2026-12-05, after Tier 1 finished; overwrote $WORK/.../causal_thr/results on Cannon,
+   copied to results/causal_thr/vs_tier1/ and Blob full_v1_mm/causal_thr/results_vs_tier1/; the first version stays
+   in Blob full_v1_mm/causal_thr/results/ and in git):
+   $PY scripts/mm/threshold_causal_report.py --world $WORK/full_v1_mm/causal_thr/world \
+     --compare tier1=$WORK/full_v1_mm/causal_tier1/world pilotL24=$WORK/full_v1_mm/causal_pilot_L24/world \
+     --out $WORK/full_v1_mm/causal_thr/results
 Thresholds: tau_n 0.7, tau_s 0.2, tau_l 0.7 (neuron_communities/config.py).
