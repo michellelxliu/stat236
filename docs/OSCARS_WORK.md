@@ -366,8 +366,8 @@ Run: gpu_test 66271245, 20 minutes on 2 MIG slices. Files: `results/causal_pilot
 
 **Tier 1:** Michelle said on 2026-12-05 to run all of joint_v1 on Tier 1 after v2.1. Tier 1's queued jobs pick up the
 joint stages from `causal_tier1/driver.env`, and the joint aggregate writes both the gated and the ungated analysis.
-A sub-span version of joint sufficiency (the union restricted to a certified window) would need new rows; that is
-left for Michelle to decide.
+A sub-span version of joint sufficiency (the union restricted to a certified window) would need new rows; Michelle decided (2026-12-05) to keep Tier 1
+as is, without it.
 
 ## What is left
 

@@ -13,9 +13,10 @@ Running to-do list (newest first within each section). Detail lives in the linke
   Code neuron-communities 2a86c00 (causal_joint_prep.py, causal_joint_aggregate.py, joint stages). Pilot on
   causal_pilot_L24 DONE (gpu_test 66271245, 20 min): the gated test had 0 testable pairs (full-span joint sufficiency
   held on ~4% of both prompts). Exploratory ungated T2: mm-bkn share +0.125 [0.069, 0.220] and interaction +0.149
-  [0.072, 0.292] vs random covers. results/causal_pilot_L24/joint_v1/, OSCARS_WORK "Causal results: joint_v1 pilot".
+  [0.072, 0.292] vs random covers (25 testable pairs), but the pooled per-neuron analysis (Michelle, 12-05; all 87 pairs)
+  shows real = random (T2 +0.0007 [-0.079, 0.082]). results/causal_pilot_L24/joint_v1/, OSCARS_WORK "Causal results: joint_v1 pilot".
   Tier 1 runs joint_v1 after v2.1 (user, 12-05) via causal_tier1/driver.env; gpu_test resubmitted as 66281371.
-  Open (user): sub-span joint sufficiency (needs new rows).
+  User 12-05: keep Tier 1 joint_v1 as is (no sub-span joint sufficiency).
 - 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) RUNNING alongside Tier 1.
   Threshold clusters only (src "thr", 2,283 clusters in 231 of Tier 1's 233 parents); the sub-community/Leiden/random
   comparison comes from `causal_tier1`. DEVIATION (deadline): prompt cap 200 per cluster, all sizes (Tier 1: 2,000/500),
