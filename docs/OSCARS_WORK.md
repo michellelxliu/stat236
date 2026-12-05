@@ -308,7 +308,7 @@ Run: gpu_test 66271245, 20 minutes on 2 MIG slices. Files: `results/causal_pilot
   - Damage share per unit of S fraction is 2.33 for real pairs and 1.73 for random covers.
 - **Caveats:**
   - This analysis was chosen after seeing the gated result, so it is exploratory.
-  - The 25 mm-bkn pairs come from 13 parents, and several pairs share a parent (e.g. 219 and 220). The bootstrap
+  - The 25 mm-bkn pairs come from 10 parents, and several pairs share a parent (e.g. 219 and 220). The bootstrap
     resamples parents.
   - mm-hpf has 1 testable pair (615, 0–1), where S does nothing (share 0.000).
 - **Reading:** on prompts both sides need, the shared neurons of mm-bkn pairs carry about half of the union's
