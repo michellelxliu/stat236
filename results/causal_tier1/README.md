@@ -23,3 +23,13 @@ nested Leiden dropped from the GPU stages (user, 12-04).
 
 **Reproduce:** `RUN_NAME=causal_tier1 SHARDS=128 SHARED_SHARDS=128 bash scripts/cannon/mm_causal_gpu.sh`
 (see `driver.env` in Blob for the joint stage settings).
+
+## joint_v1 (`joint_v1/`)
+
+- `joint_test.md`: the pre-stated test, gated on full-span joint sufficiency. `joint_test_nogate.md`: the exploratory
+  ablation-only version. The JSONs (9 MB and 13 MB) are in Blob only, under `full_v1_mm/causal_tier1/joint_v1/results/`.
+- `prep_meta.json`, `screen_prep_meta.json`: funnels.
+- Blob: `blob_index/full_v1_mm_causal_tier1_joint_v1.json` (172 files, 0.05 GB, all verified).
+- Ran 13:05–14:20 UTC on 6 A100s + 4 slices. Settings from `driver.env`: JSCREEN_SHARDS 32, JOINT_SHARDS 128,
+  JOINT_CAP 100, 19 draws, seed 0, τN 0.7, τS 0.2, τL 0.7. Code sha in the rows: see `joint_test.md` header.
+- Reading: `docs/OSCARS_WORK.md`, "Causal results: Tier 1".

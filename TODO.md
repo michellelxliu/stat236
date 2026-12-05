@@ -3,7 +3,7 @@
 Running to-do list (newest first within each section). Detail lives in the linked files.
 
 ## Ongoing
-- 2026-12-05 — Causal test Tier 1 (user). `RUN_NAME=causal_tier1`: 231 parents > 64 neurons + 507, 615; 24 layers, CAP 200,
+- 2026-12-05 — DONE: Causal test Tier 1 (user). `RUN_NAME=causal_tier1`: 231 parents > 64 neurons + 507, 615; 24 layers, CAP 200,
   draws 3, assign caps 500/2000. CPU 66263910 DONE: 16,334 candidates, 20.1M pairs / 953k prompts. User: nested-Leiden
   dropped from the GPU stages (15.2M pairs / 940k prompts; full file assignments/pairs_with_leiden.npz) and 8 A100s.
   GPU: 8 × 1-A100 `gpu` 66266173/211/222/262/342/382/413/442 + gpu_test 66266465 (4 slices); 128 shards per stage.
@@ -12,7 +12,10 @@ Running to-do list (newest first within each section). Detail lives in the linke
   07:50 UTC: all 8 A100s + 4 slices running; necessity 38/128 shards, ~25 shards/h, so necessity done ~11:30 UTC.
   13:40 UTC: necessity, subspan and v2.1 shared DONE and uploaded (blob_index/full_v1_mm_causal_tier1.json; results/causal_tier1/).
   v2.1 result: 0 shared of 236 testable real pairs (mm-bkn 0/212, mm-hpf 0/24) vs random 1/345; pooled per-neuron
-  excess real = random (mm-bkn T2 +0.0009 [-0.0075, 0.0088]); size_fair real < random. joint_v1 running.
+  excess real = random (mm-bkn T2 +0.0009 [-0.0075, 0.0088]); size_fair real < random.
+  14:20 UTC: joint_v1 DONE, all jobs ended (2 A100s at the 10 h limit after necessity; rest COMPLETED). Gated: 3 testable
+  mm-bkn pairs, 1 shared (vs random 1/2); pooled on jointly sufficient prompts T2 real - random +0.205 [0.056, 0.407]
+  (57 pairs; lead only). Ungated: per-pair real > random, per-neuron real = random. OSCARS_WORK "Causal results: Tier 1".
 - 2026-12-05 — joint_v1 (user): S tested on "both" prompts. Design in docs/OSCARS_WORK.md ("Design: joint test").
   Code neuron-communities 2a86c00 (causal_joint_prep.py, causal_joint_aggregate.py, joint stages). Pilot on
   causal_pilot_L24 DONE (gpu_test 66271245, 20 min): the gated test had 0 testable pairs (full-span joint sufficiency

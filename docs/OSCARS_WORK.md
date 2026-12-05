@@ -369,6 +369,39 @@ joint stages from `causal_tier1/driver.env`, and the joint aggregate writes both
 A sub-span version of joint sufficiency (the union restricted to a certified window) would need new rows; Michelle decided (2026-12-05) to keep Tier 1
 as is, without it.
 
+## Causal results: Tier 1 (2026-12-05, `causal_tier1`)
+
+Run: 8 charged 1-A100 `gpu` jobs plus gpu_test 66281371 (4 MIG slices), 03:20–14:20 UTC. Files:
+`results/causal_tier1/` (README; `joint_v1/`), Blob indexes `blob_index/full_v1_mm_causal_tier1.json` and
+`..._joint_v1.json` (both verified; the only mismatches are the two known symlinks).
+
+**v2.1 (S on exclusive prompts): no shared neurons, and S does no more per neuron than matched private draws.**
+- Per-pair counts (mean:kl): mm-bkn 0 of 212 testable pairs, mm-hpf 0 of 24; random covers 1 of 337 and 0 of 8.
+- Pooled per-neuron excess, real − random: mm-bkn T2 +0.0009 [−0.0075, 0.0088], T1 −0.003 [−0.019, 0.012].
+- size_fair: real S pulls less than its weight, and less than random S (mm-bkn −0.070 [−0.100, −0.038];
+  mm-hpf −0.124 [−0.191, −0.060]).
+- Most pairs drop out before testing: 1,405 of 2,307 mm-bkn pairs reach the test, and 212 are testable.
+
+**joint_v1 (S on "both" prompts), pre-stated gated test: still almost nothing to test.**
+- Both prompts: 6,208 in 1,107 mm-bkn pairs (349 with at least 5); 532 in 79 mm-hpf pairs.
+- Full-span joint sufficiency holds on few of them, so only 3 mm-bkn pairs are testable. One is shared
+  (parent 98, subs 0/3), against 1 of 2 random covers. mm-hpf has no testable pair.
+- The pooled analysis on the jointly sufficient prompts (57 mm-bkn pairs, 36 parents) is the one positive:
+  T2 per-neuron excess real − random +0.205 [0.056, 0.407]. T1 +0.017 [−0.139, 0.152] and size_fair
+  +1.06 [−0.06, 2.40] do not separate. It rests on 133 prompts and a selected subset; treat it as a lead,
+  not a result.
+
+**joint_v1 exploratory ungated (ablation only, all verified both prompts): the pilot pattern repeats.**
+- Per pair, real beats random: 232 of 299 mm-bkn pairs "shared" vs 494 of 831 random; share +0.119
+  [0.068, 0.164], interaction +0.115 [0.066, 0.159].
+- Per neuron, it does not: T2 real − random +0.006 [−0.018, 0.031] (962 vs 3,378 pairs), size_fair −0.27
+  [−0.86, 0.29]. mm-hpf goes the other way (size_fair −2.54 [−4.94, −0.62]).
+- The likely reason is size. In testable pairs, S is a larger fraction of the union for real pairs (median |S|/|U|
+  0.19) than for random covers (0.13), so a bigger raw share is what its size predicts.
+
+**Reading.** At Tier 1 scale, neither test shows that the overlap neurons of mixed-membership sub-communities do more
+causal work, per neuron, than matched private neurons. The exception is the small gated joint subset above.
+
 ## What is left
 
 1. **Finish Method 2** on the remaining small parents (hours on a real machine; resume command in `TODO.md`), then

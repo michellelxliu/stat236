@@ -28,7 +28,7 @@ neuron-communities (branch `mm-fix-hpf-bkn`); they recompute the tables from the
 
 | run | state at the snapshot | index |
 |---|---|---|
-| `causal_tier1` | Inputs complete: candidates, assignments (15.2M pairs / 940k prompts), nested Leiden dropped. Necessity is on 2 of 128 shards (about 15k prompts), on 2 of 8 A100 jobs; the rest are queued. After v2.1 it runs joint_v1 (`driver.env`). | `blob_index/full_v1_mm_causal_tier1_partial_20261205.json` |
+| `causal_tier1` | COMPLETE (14:20 UTC): see `results/causal_tier1/` and `blob_index/full_v1_mm_causal_tier1*.json`; the partial index is superseded. | `blob_index/full_v1_mm_causal_tier1_partial_20261205.json` |
 | `causal_thr` (threshold clusters; another session runs it) | Necessity is on 4 of 32 shards. | `blob_index/full_v1_mm_causal_thr_partial_20261205.json` |
 
 **Snapshot caveats:**
