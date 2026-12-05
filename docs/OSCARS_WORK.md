@@ -132,6 +132,49 @@ same zero counts hold in every KL/Δlogp × zero/mean mode.
     `world_v1/heldout/full` files, and the blob size and MD5 match the target files exactly.
 - Local copy of the summaries: `results/causal_pilot/`.
 
+## Causal results: rerun at the paper's 24-layer sub-span limit (2026-12-05, `causal_pilot_L24`)
+
+**Why.** Tier 0 used `--max-layers 12` from the cluster prompt, which was a guess to save GPU time. The authors' code
+uses 24 (`MAX_SPAN_LAYERS`), and Michelle chose 24.
+- **What 12 cost:** communities spanning more than 12 layers were skipped, which removed about two-thirds of the
+  necessary pairs before sufficiency was tested.
+- **What was rerun:** subspan onward, from a copy of Tier 0's world and necessity results. Everything else is
+  unchanged.
+- **Compute:** free `gpu_test` only, 4 + 4 MIG slices, about 70 min wall time.
+
+**Funnel, 12 vs 24 layers.**
+
+| | 12 layers | 24 layers |
+|---|---|---|
+| necessary pairs reaching the sub-span test | 7,523 / 23,400 | 23,109 / 23,400 |
+| certified pairs (prompts, communities) | 4,080 (1,863, 456) | 15,719 (4,385, 757) |
+| Method 2 overlap pairs tested / testable | 45 / 7 | 145 / 21 |
+| Method 1 overlap pairs tested / testable | 9 / 2 | 17 / 2 |
+| Method 2 random covers tested / testable | 115 / 18 | 391 / 30 |
+
+**Result: still no causally shared pair, real or random,** in every KL/Δlogp × zero/mean mode.
+- **Method 2 effect sizes** (real minus random covers, 95% parent-cluster bootstrap, 21 real vs 30 random pairs):
+  - e1: 0.09 [−0.23, 0.19].
+  - e2: 0.11 [−0.18, 0.19].
+  - Share of KL carried by S: −0.006 [−0.043, 0.010].
+  - All three intervals include zero.
+- **Feucht (parent 7):** 8 Method-2 and 2 Method-1 pairs, none shared; two Method-2 pairs are "distinct".
+- **a/an (parent 615):** one Method-1 pair is now tested, but A has no prompt only it explains (0 exclusive vs 84 for B,
+  72 shared), so it can't be testable.
+
+**Reading.**
+- The 12-layer limit was the main loss in Tier 0. Lifting it roughly quadrupled the certified pairs and tripled the
+  testable Method 2 pairs.
+- The answer did not change. Where overlap pairs can be tested, the shared neurons do not carry both behaviours more
+  than random same-layer neurons do.
+- The binding constraint is now the requirement of at least 5 prompts per side that only that side explains:
+  21 of 145 tested Method 2 pairs meet it.
+
+**Outputs.**
+- Blob: `full_v1_mm/causal_pilot_L24/`, 407 files, 0.87 GB, index `blob_index/full_v1_mm_causal_pilot_L24.json`.
+  - As in Tier 0, the 2 flagged files are symlinks whose blob size and MD5 match the targets exactly.
+- Local copy of the summaries: `results/causal_pilot_L24/`.
+
 ## What is left
 
 1. **Finish Method 2** on the remaining small parents (hours on a real machine; resume command in `TODO.md`), then

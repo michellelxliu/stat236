@@ -69,6 +69,10 @@ Running to-do list (newest first within each section). Detail lives in the linke
 - (none)
 
 ## Done
+- 2026-12-05 — Causal rerun at 24 layers DONE (`causal_pilot_L24`, gpu_test 66246971/66247009, about 70 min). Certified
+  pairs 4,080 -> 15,719; Method 2 testable pairs 7 -> 21. Still no causally shared pair, real or random; effect sizes
+  vs random covers include 0. `docs/OSCARS_WORK.md` ("rerun at the paper's 24-layer"), `results/causal_pilot_L24/`, Blob
+  `full_v1_mm/causal_pilot_L24/`.
 - 2026-12-05 — Causal test Tier 0 DONE (`RUN_NAME=causal_pilot`, design v2.1). No overlapping pair is causally shared,
   real or random (testable: Method 1 2/20, Method 2 7/223; most fail the stage-1 screen). This is a null with low
   power. Charged: 16.8 A100-h on `gpu` (rcai_lab, user-approved). Results in `docs/OSCARS_WORK.md` ("Causal results") and
