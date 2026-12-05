@@ -107,8 +107,9 @@ components (tight clusters at high z, merging as z falls), and run the causal te
 stops passing. This is done on CPU already (`scripts/mm/threshold_hierarchy.py`, output in
 `full_v1_mm/fit_all_v2/threshold/`): inside each parent, components at z in {8 ... 512}; 22,881 distinct clusters of
 2 to 128 neurons tagged `src: "thr"` with their `levels`. The Cannon script picks them up automatically when
-`$FIT/threshold/candidates_thr.json.gz` exists (fetch that folder with the fit), so **every tier above also tests
-the threshold clusters**; no extra job. Two things to add to the report:
+`$FIT/threshold/candidates_thr.json.gz` exists (fetch that folder with the fit). **Tier 0 ran on 12-04/05 without them**
+(see `docs/OSCARS_WORK.md`, "Causal results": a null with low power), so testing the clusters is one extra stage-1
+run with the v2 candidate file (`RUN_NAME=causal_thr`; no random covers needed, so about a third of Tier 0's cost). Two things to add to the report:
 - certified held-out prompts per threshold level (from `screen/subspan.npz`, group candidates by `levels`): the
   "level at which the causal test stops passing" the professor asked for;
 - the same for the Method 1 and Method 2 sub-communities, and the overlap pairs whose union is a threshold cluster

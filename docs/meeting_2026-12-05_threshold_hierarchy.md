@@ -86,19 +86,43 @@ degree-corrected null, and the full model is the Poisson form of a degree-correc
 null as exposure instead of on a binarized graph; the question for office hours is whether a spectral fit (SCORE on
 the z-weighted or count matrix) would be a useful third estimate, and how to handle the giant component.
 
-## 5. What is queued for the GPU
+## 5. The causal pilot has now run (Tier 0, design v2.1, 12-04/05): a null with low power
 
-Every threshold cluster (22,881 distinct clusters of 2 to 128 neurons, each tagged with the z levels at which it is a
-component) is now in the causal candidate file next to the sub-communities and the baselines, so one run tests all of
-them. The report will give certified held-out prompts per level (where the test stops passing), the same for the
-sub-communities, and the 434 merged-overlap nodes head to head. The run is tiered by available GPU time in the
-cluster prompt; the Tier 0 pilot (25 parents, one slice, a few hours) already covers this comparison.
+While the threshold work was being done, the cluster session ran the Tier 0 causal pilot on 25 parents (the five
+ground-truth ones plus 20 random parents over 64 neurons; 16.8 A100-hours on the charged `gpu` partition plus MIG
+slices). Full write-up in `docs/OSCARS_WORK.md`, "Causal results"; summaries in `results/causal_pilot/`.
 
-## 6. If the causal tests fail
+- **No overlapping pair passes as causally shared, real or random cover**, in every ablation mode (zero and mean
+  ablation agree, Spearman 0.94).
+- **The binding step is the paper's own stage-1 screen.** Of 223 Method 2 overlap pairs, 178 have a side that is
+  not necessary-and-sufficient on any held-out prompt, 45 reach the shared test and 7 have enough exclusive prompts
+  to be testable; for Method 1 it is 20 → 9 → 2. The random covers behave the same way (761 → 115 → 18). With 2 and 7
+  testable pairs the test has no power; the effect sizes of real pairs minus random covers have intervals straddling
+  zero (e1 0.12 [−0.19, 0.21]; e2 0.07 [−0.28, 0.09]).
+- Feucht parent 7: 8 Method 2 pairs tested, none shared; two are "distinct" (A and B affect different prompts and S
+  carries neither). a/an parent 615: no overlap pair to test, consistent with Method 1 keeping it as one component.
+- The threshold clusters were **not** in that run (built the same day); testing them needs stage 1 rerun with the
+  v2 candidate file, which is the one extra job in the prompt.
 
-As discussed: a failure says the sub-communities found by co-occurrence are not circuits in the paper's necessity and
-sufficiency sense, not that the fitting was wrong. The paper's own communities pass on only about 10 percent of
-held-out prompts, so pass rates will be low in absolute terms for every method; the comparison is relative, against
-the random-cover and random-ablation controls at the same thresholds. The worst case is a methods paper: the
-within-community mixed-membership fits and their null calibration stand on their own, with the causal comparison as
-the open question.
+**What this means, for the discussion tomorrow.** Exactly the outcome the professor flagged as possible: it is not
+a fitting error. The co-occurrence sub-communities pass the paper's necessity-and-sufficiency screen on very few
+held-out prompts (the paper's own communities pass on about 10 percent of prompts, and sub-communities are smaller
+sets with weaker effects), so almost nothing reaches the overlap test. Three ways forward, cheapest first:
+1. **Loosen the stage-1 screen** for the shared test only (test S on prompts where A is *necessary*, not
+   necessary-and-sufficient on a sub-span). This multiplies testable pairs by roughly five (23,400 necessary versus
+   4,080 certified pairs in the funnel) at no new GPU cost beyond the shared rows. The honest framing is a weaker
+   claim ("S is needed for A's and B's necessity") with the same random-cover control.
+2. **Tier 1 (231 parents over 64 neurons)** under the same design, about 150 A100-hours by the measured
+   throughput (20,000 prompts per hour per A100 for necessity); raises the testable count roughly tenfold.
+3. **The threshold hierarchy as the comparison the professor proposed:** certified prompts per level, with the 434
+   merged-overlap nodes head to head against their mixed-membership halves. Needs one stage-1 rerun with the v2
+   candidate file (about a third of Tier 0's cost since the clusters are a partition and there are no covers).
+
+## 6. If the causal tests keep failing
+
+As discussed: it says the sub-communities found by co-occurrence are not circuits in the paper's necessity and
+sufficiency sense, not that the fitting was wrong. The statistical half stands on its own: within-community
+structure calibrated against a margins-preserving null, a small null-free set of shared neurons, identifiable
+components, the a/an and Feucht checks, and now a hierarchy baseline that agrees with the fits where it can and
+merges the overlaps where it cannot. The paper then presents the method, the null calibration, the pilot's funnel
+as the measured obstacle, and the three options above as the path.
