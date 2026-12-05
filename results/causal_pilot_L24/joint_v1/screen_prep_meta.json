@@ -1,0 +1,59 @@
+{
+ "design": "joint_v1-screen",
+ "phase": "screen",
+ "code_sha": "708b15576319ea73",
+ "cap": 100,
+ "draws": 19,
+ "seed": 0,
+ "tau_nec": 0.7,
+ "max_layers": 24,
+ "min_both": 1,
+ "n_rows": 5332,
+ "n_prompts": 1848,
+ "n_sets": 529,
+ "roles": [
+  "abl_B",
+  "abl_A"
+ ],
+ "source_codes": {
+  "stage1": 0,
+  "v2.1": 1,
+  "screen": 2
+ },
+ "inputs": {
+  "world": "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot_L24/world",
+  "pairs": [
+   "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot_L24/world/candidates/pairs_mm.json.gz",
+   "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot_L24/world/candidates/pairs_random.json.gz"
+  ],
+  "shared_v2": "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot_L24/shared_v2",
+  "parents": "None",
+  "train_world": "None"
+ },
+ "funnel": {
+  "mm-hpf": {
+   "pairs": 20,
+   "screen_candidates": 841,
+   "screen_rows": 319,
+   "pairs_screened": 17
+  },
+  "mm-bkn": {
+   "pairs": 223,
+   "screen_candidates": 1837,
+   "screen_rows": 1837,
+   "pairs_screened": 204
+  },
+  "mm-hpf-random": {
+   "pairs": 64,
+   "screen_candidates": 2603,
+   "screen_rows": 509,
+   "pairs_screened": 54
+  },
+  "mm-bkn-random": {
+   "pairs": 761,
+   "screen_candidates": 2667,
+   "screen_rows": 2667,
+   "pairs_screened": 642
+  }
+ }
+}

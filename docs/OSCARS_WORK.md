@@ -266,6 +266,60 @@ sufficient (jointly sufficient) → testable → shared.
 - Outputs go to `$C/joint_v1` (`JOINT_SUBDIR`) and to Blob `full_v1_mm/<run>/joint_v1/`. The rows carry the design
   string and a code hash.
 
+## Causal results: joint_v1 pilot (2026-12-05, `causal_pilot_L24`)
+
+Run: gpu_test 66271245, 20 minutes on 2 MIG slices. Files: `results/causal_pilot_L24/joint_v1/` (README, Blob index).
+
+**Both prompts were found, but the pre-stated test had nothing to test.**
+- The screen ablated the unchecked side on 5,332 prompts; 6.9% of them turned out to be both prompts.
+- Pooled with stage 1 and v2.1, that gives:
+  - 496 both prompts in 105 mm-bkn pairs, 27 of which have at least 5.
+  - 239 in 15 mm-hpf pairs, only 1 of which has at least 5.
+- Re-verification on the joint rows kept 95–98% of them.
+- Joint sufficiency on the full union span almost never holds:
+  - KL(keep A∪B + hubs) has a median of about 4. Only 4% of both prompts reach ≤ 0.2 (mm-bkn 3.8%, mm-hpf 1.7%,
+    random covers 4–7%).
+  - Hubs-only KL ≥ 0.7 holds on 97–100%, so it is the keep-U condition that fails.
+  - The union spans a median of 15 member layers (mm-bkn) or 20 (mm-hpf). Stage 1 only certified sufficiency on a
+    sub-window, and keeping one community across all of those layers wipes out too much of each layer.
+- So no pair has 5 jointly sufficient both prompts, and the pre-stated (gated) test has **0 testable pairs in every
+  source**. The gated test cannot answer the question in this form.
+
+**Exploratory, not pre-stated: T2 and its floor on every verified both prompt, with no sufficiency gate**
+(`joint_test_nogate.md`, primary set, mean:kl).
+- Testable: mm-bkn 25 pairs; mm-bkn-random 67; mm-hpf 1; mm-hpf-random 2.
+- Passing T2 (ablate S beats the matched private draws, p = 0.05, the minimum with 19 draws) plus the F2 floor:
+  - mm-bkn 22 of 25 (88%);
+  - random covers 47 of 67 (70%).
+  - Beating the private draws is therefore common even for random covers. It is not specific to the found communities.
+- Comparing real pairs with random covers (mm-bkn, 95% parent-cluster bootstrap):
+
+  | measure | real pairs | random covers | difference [95% CI] |
+  |---|---|---|---|
+  | S's share of the union's damage, KL(abl S)/KL(abl U) | 0.49 | 0.37 | +0.125 [0.069, 0.220] |
+  | Interaction: share on both prompts minus share on v2.1 exclusive prompts | 0.44 | 0.29 | +0.149 [0.072, 0.292] |
+  | e1 (keep side) | | | −0.145 [−0.345, 0.059] |
+  | e2 (ablate side) | | | +0.291 [−0.141, 0.752] |
+
+- Within the real pairs, S takes a much larger share of the damage on both prompts than on exclusive prompts
+  (interaction p ≤ 0.05 in 21 of 23 pairs).
+- The difference is not explained by S's size:
+  - S is 22% of the union in real pairs and 19% in random covers.
+  - Damage share per unit of S fraction is 2.33 for real pairs and 1.73 for random covers.
+- **Caveats:**
+  - This analysis was chosen after seeing the gated result, so it is exploratory.
+  - The 25 mm-bkn pairs come from 13 parents, and several pairs share a parent (e.g. 219 and 220). The bootstrap
+    resamples parents.
+  - mm-hpf has 1 testable pair (615, 0–1), where S does nothing (share 0.000).
+- **Reading:** on prompts both sides need, the shared neurons of mm-bkn pairs carry about half of the union's
+  ablation damage, more than the shared neurons of random covers of the same size and in the same layers. This is the
+  first positive sign for a shared role, but it is exploratory and comes from about 25 pairs.
+
+**Tier 1:** Michelle said on 2026-12-05 to run all of joint_v1 on Tier 1 after v2.1. Tier 1's queued jobs pick up the
+joint stages from `causal_tier1/driver.env`, and the joint aggregate writes both the gated and the ungated analysis.
+A sub-span version of joint sufficiency (the union restricted to a certified window) would need new rows; that is
+left for Michelle to decide.
+
 ## What is left
 
 1. **Finish Method 2** on the remaining small parents (hours on a real machine; resume command in `TODO.md`), then
