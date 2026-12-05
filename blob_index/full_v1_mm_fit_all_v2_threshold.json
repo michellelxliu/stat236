@@ -1,0 +1,44 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/candidates_thr.json.gz",
+  "bytes": 598265,
+  "md5_b64": "+qpoX/g6JWg2p2efp5Ux+w==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/coverage.json",
+  "bytes": 1596,
+  "md5_b64": "RisXYeBWGDCLtmGGi9EOQA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/coverage.md",
+  "bytes": 1055,
+  "md5_b64": "IsRYWEieOpJk9pYTkwdTzg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/per_parent.json.gz",
+  "bytes": 301596,
+  "md5_b64": "7iVjoZrzoRIPsIum/9EGjw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/report.md",
+  "bytes": 1445,
+  "md5_b64": "nZr93e9BKGriqiIfeK8LGA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fit_all_v2/threshold/summary.json",
+  "bytes": 3240,
+  "md5_b64": "xuPLZKTH011J1Vf+q8UZRA==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

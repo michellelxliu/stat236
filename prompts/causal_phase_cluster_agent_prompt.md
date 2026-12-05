@@ -99,6 +99,24 @@ If even Tier 0 cannot get a slice: run Tier 0 with **only the five ground-truth 
 `RANDOM_N=0`, draws 3, `CAP=100`). That is roughly an hour on one slice and still gives the arithmetic and a/an
 causal examples plus their random-cover controls.
 
+
+## v2 (added 2026-12-04 after the professor's meeting): the threshold-hierarchy comparison
+
+The professor suggested a more elementary method: binarize the z-score graph at a threshold, take connected
+components (tight clusters at high z, merging as z falls), and run the causal test at each level to see where it
+stops passing. This is done on CPU already (`scripts/mm/threshold_hierarchy.py`, output in
+`full_v1_mm/fit_all_v2/threshold/`): inside each parent, components at z in {8 ... 512}; 22,881 distinct clusters of
+2 to 128 neurons tagged `src: "thr"` with their `levels`. The Cannon script picks them up automatically when
+`$FIT/threshold/candidates_thr.json.gz` exists (fetch that folder with the fit), so **every tier above also tests
+the threshold clusters**; no extra job. Two things to add to the report:
+- certified held-out prompts per threshold level (from `screen/subspan.npz`, group candidates by `levels`): the
+  "level at which the causal test stops passing" the professor asked for;
+- the same for the Method 1 and Method 2 sub-communities, and the overlap pairs whose union is a threshold cluster
+  (434 of them; listed per parent in `threshold/per_parent.json.gz`): does the union pass where the two halves
+  pass, and do the shared neurons pass the S-tests?
+Downsizing: if the candidate count is the problem, keep only levels {64, 96, 128, 192, 256, 384} (edit the `levels`
+filter when loading `candidates_thr.json.gz`); the levels below 64 are mostly the whole parent.
+
 ## 4. Rules and reporting
 
 - Never overwrite anything in Blob; the upload step is create-only with verification. Every run's outputs go to
