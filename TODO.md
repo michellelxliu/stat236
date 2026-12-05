@@ -8,6 +8,9 @@ Running to-do list (newest first within each section). Detail lives in the linke
   full_v1_mm/tier2_rest_parents.txt); Tier 1 settings (draws 3, CAP 200, assign 500/2000, 24 layers, joint_v1) so
   Tier 1 + Tier 2 = every parent with a pair. CPU inputs on `test` 66394041 (submitted 15:10 UTC). Then drop nested
   Leiden as in Tier 1 and run the GPU stages on gpu_test (2 jobs x 4 MIG slices, exempt).
+  CPU DONE (5 min): 17,769 candidates; Leiden dropped -> 11.2M pairs / 833k prompts (world/assignments/leiden_dropped.json).
+  GPU gpu_test 66396008 (14:59 UTC) + 66396035 (15:37), 12 h each. Necessity ~40 min/shard/slice -> done ~02:30 UTC 12-06;
+  later stages need a resubmit after the jobs end ~03:00-03:40 UTC (claims resume). Expected finish ~06:00 UTC 12-06.
 - 2026-12-05 — DONE: Causal test Tier 1 (user). `RUN_NAME=causal_tier1`: 231 parents > 64 neurons + 507, 615; 24 layers, CAP 200,
   draws 3, assign caps 500/2000. CPU 66263910 DONE: 16,334 candidates, 20.1M pairs / 953k prompts. User: nested-Leiden
   dropped from the GPU stages (15.2M pairs / 940k prompts; full file assignments/pairs_with_leiden.npz) and 8 A100s.
