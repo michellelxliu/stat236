@@ -10,6 +10,9 @@ Running to-do list (newest first within each section). Detail lives in the linke
   One gpu_test slot is left for the causal_thr session (66266483 cancelled while pending). 02:40 UTC: all 8 A100s still PENDING (Priority);
   gpu_test 66266465 cancelled (pending 5 h, no work done) for the joint_v1 pilot; resubmitted 66281371. 03:20: 2 A100s running.
   07:50 UTC: all 8 A100s + 4 slices running; necessity 38/128 shards, ~25 shards/h, so necessity done ~11:30 UTC.
+  13:40 UTC: necessity, subspan and v2.1 shared DONE and uploaded (blob_index/full_v1_mm_causal_tier1.json; results/causal_tier1/).
+  v2.1 result: 0 shared of 236 testable real pairs (mm-bkn 0/212, mm-hpf 0/24) vs random 1/345; pooled per-neuron
+  excess real = random (mm-bkn T2 +0.0009 [-0.0075, 0.0088]); size_fair real < random. joint_v1 running.
 - 2026-12-05 — joint_v1 (user): S tested on "both" prompts. Design in docs/OSCARS_WORK.md ("Design: joint test").
   Code neuron-communities 2a86c00 (causal_joint_prep.py, causal_joint_aggregate.py, joint stages). Pilot on
   causal_pilot_L24 DONE (gpu_test 66271245, 20 min): the gated test had 0 testable pairs (full-span joint sufficiency
