@@ -9,6 +9,7 @@ Running to-do list (newest first within each section). Detail lives in the linke
   GPU: 8 × 1-A100 `gpu` 66266173/211/222/262/342/382/413/442 + gpu_test 66266465 (4 slices); 128 shards per stage.
   One gpu_test slot is left for the causal_thr session (66266483 cancelled while pending). 02:40 UTC: all 8 A100s still PENDING (Priority);
   gpu_test 66266465 cancelled (pending 5 h, no work done) for the joint_v1 pilot; resubmitted 66281371. 03:20: 2 A100s running.
+  07:50 UTC: all 8 A100s + 4 slices running; necessity 38/128 shards, ~25 shards/h, so necessity done ~11:30 UTC.
 - 2026-12-05 — joint_v1 (user): S tested on "both" prompts. Design in docs/OSCARS_WORK.md ("Design: joint test").
   Code neuron-communities 2a86c00 (causal_joint_prep.py, causal_joint_aggregate.py, joint stages). Pilot on
   causal_pilot_L24 DONE (gpu_test 66271245, 20 min): the gated test had 0 testable pairs (full-span joint sufficiency
