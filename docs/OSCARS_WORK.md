@@ -23,7 +23,7 @@ structure, and then (second phase, GPU) test whether the shared neurons are caus
      98 percent complete, so it carried no information. Replaced by a **Poisson overlapping block model on the
      co-occurrence counts**, with each pair's mean under the paper's curveball null as exposure and a fitted
      between-block leakage rate. K = 1 is exactly the margins-only null. *This is a deviation from the plan and
-     needs Michelle's sign-off.*
+     needs Michelle's sign-off.* Approved by Michelle 2026-12-04.
    - Both pass planted-data unit tests (`tests/test_mm_fix.py`, 10 tests). Code: `neuron_communities/mm/hpf.py`,
      `mm/bkn.py`; driver `scripts/mm/fit_parents.py`. Branch `mm-fix-hpf-bkn` of the neuron-communities fork.
 
@@ -77,7 +77,7 @@ structure, and then (second phase, GPU) test whether the shared neurons are caus
    held-out assignment against nested Leiden and random covers, the method-agreement table. Upload and index.
 2. **Two short checks:** parent 7 at a coarser K; a per-size held-out cutoff from the null (the 95th percentile
    column above) applied before the causal test.
-3. **Michelle's sign-off** on the count-based Method 2 and the reduced fit settings.
+3. ~~Michelle's sign-off~~ Done 2026-12-04: count-based Method 2 and the reduced fit settings both approved.
 4. **The causal test (GPU, Cannon `gpu_test`).** The decisive result: do the shared neurons matter for both
    behaviours? Pilot on the five ground-truth parents plus 20 random, then the full run. `scripts/cannon/mm_causal.sh`
    runs the paper's pipeline on the held-out split with our candidates and baselines, then the shared-neuron rows.

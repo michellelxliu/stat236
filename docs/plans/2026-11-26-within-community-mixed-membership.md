@@ -206,7 +206,7 @@ unit tests on planted data in `tests/test_mm_fix.py` (10 pass) and `tests/test_s
   K = 1 strengths fixed as background the blocks are a hard partition (0 shared); the fitted eps sits in between.
   Pilot: 615 (a/an) K = 1 (stays one block, eps 0.51); 507 K = 4, all stable, eps 0.05, 33 of 41 shared (diffuse);
   both nulls K = 1. **Deviation from the plan** ("MMSB on the graph"): the model family is the Poisson form of the
-  degree-corrected a-MMSB, fit on counts instead of edges. Needs sign-off.
+  degree-corrected a-MMSB, fit on counts instead of edges. **Approved by Michelle 2026-12-04.**
 - **Causal test as explicit rows** (`eval/shared.py`, stage `shared`): `only` rows keep A \ S + hubs in A's involved layers
   inside its certified window; `ablate` rows zero S or a random same-layer control. `scripts/mm/causal_candidates.py`
   builds the stage-1 candidate file (sub-communities, private-only, random covers, parent, nested Leiden);
@@ -214,6 +214,46 @@ unit tests on planted data in `tests/test_mm_fix.py` (10 pass) and `tests/test_s
   bootstrap intervals and the random-cover / random-ablation controls. GPU steps not yet run (no GPU in this session).
 - Increment 6 run: `scripts/mm/fit_parents.py --all` on all 4,299 parents (local, 14 workers; `fit_all_v1`), then
   `collect.py` (candidates_mm, pairs_mm, summary) and `baselines.py` (held-out prompts assigned, CPU proxy of coverage).
+
+## Causal test v2.1 (2026-12-04; Michelle: "Yes, build it", then "launch a Fable 5.2 adversarial reviewer ... redraft")
+
+DEVIATION from "Main criterion" / "Causal test (GPU)" above. v1's only control (random neurons outside the parent) was
+not matched on importance, test 1 had no control, A's and B's prompts could overlap, and nothing checked that S is
+specific. A first redraft (v2) was reviewed adversarially by Claude Fable 5.2
+([prompt](../reviews/2026-12-04-causal-v2-adversarial-review-prompt.md), [review](../reviews/2026-12-04-causal-v2-adversarial-review.md));
+v2.1 answers it. Stage-1 screening (assign, necessity, subspan; zero-ablation, τN = 0.7, τS = 0.2) is unchanged and is
+not rerun. Code (neuron-communities): `scripts/mm/causal_prep.py`, `neuron_communities/eval/shared.py`,
+`scripts/mm/causal_aggregate.py`, `neuron_communities/tail.py` (`mlp_offsets`), `scripts/cannon/mm_causal.sh`
+(stages `prep`, `means`, `shared`, `aggregate`; outputs in `$C/shared_v2`), tests `tests/test_shared.py`.
+
+- **Prompt classes, measured not inferred (review A1).** Stage 1 samples prompts per candidate, so "B does not explain p"
+  cannot be read from it. Every tested prompt of X gets "ablate X" and "ablate Y" rows; X-exclusive = ablating Y is not
+  necessary (zero-ablation KL < τN); otherwise "both" (reported separately).
+- **Null = matched private draws, tested at the draw level (A2, A4, B2).** 19 draws Q_j of X's private neurons, each
+  matched to a member of S on train popularity, in the same layer (closest layer if none; gap recorded). For sufficiency
+  the draw is per certified window, with S's in-window per-layer counts. p = (1 + #{j : statistic(Q_j) ≥
+  statistic(S)}) / 20, statistic = mean over X-exclusive prompts. Under an exchangeable null this rejects ~5% (unit test).
+- **Primary criterion (pre-stated; mean-ablation KL).** On both sides: T1 keep X \ S loses more than keep X \ Q_j (p ≤ 0.05),
+  T2 ablate S hurts more than ablate Q_j (p ≤ 0.05), floor F1 keep X \ S fails sufficiency (KL > τS) on ≥ half the
+  prompts, floor F2 median KL(ablate S) / KL(ablate X) ≥ 0.1 (B4). Testable = ≥ 5 exclusive prompts per side with full
+  draw sets; the funnel (pairs → tested → testable) is reported per source (A3).
+- **Reported with each pair (secondary):** SPEC on sibling prompts (explained by another candidate of the parent that has
+  no neuron of S, where neither A nor B is necessary; replaces the unrelated set, B1); DIST, a non-circular check that
+  A-exclusive and B-exclusive prompts differ (clean top-token Jensen-Shannon divergence, label permutation; B6); T2m
+  (outside-parent matched neurons); private dissociation; "both" prompts; S's max Jaccard with a nested Leiden community
+  (is S already a finer community? B7); S's popularity percentile in the parent (B2); robustness across ablation modes
+  and their row-level Spearman correlation (B8).
+- **Real vs random covers (B3):** effect sizes (T1 and T2 gaps, S's share of X's effect), real minus random, with a 95%
+  parent-cluster bootstrap; pass counts shown but not used as the contrast.
+- **Hygiene (A5, A6, A8):** rows/shards carry a design tag and code hash, aggregate refuses stale or missing shards and a
+  missing primary; means come from 1,000 held-out prompts not in the test, built once (`means` stage); rows are
+  columnar (`rows.npz`, distinct sets stored once).
+- **Not done, stated as limits:** stage-1 prompts are not split into screening and testing halves (B5); nested pairs with
+  too few private neurons are not testable (16 of 223 Method 2 pairs in the dry run); resample ablation, frozen-LayerNorm
+  self-repair check, planted overlap in the toy model, a second model (C12); interventions are at the target position
+  only; ablation cannot separate shared computation from polysemantic neurons.
+- **Dry run (12-04, Cannon login node, pilot candidates, fake screen with 40% explained, fake noise outcomes):** prep
+  2 min / 1.9 GB, 9.0M rows over 126k prompts, 42.8k distinct sets; aggregate 85 s / 0.8 GB; 0 pairs pass on noise.
 
 ## Increments (each one reviewed before the next)
 
@@ -247,5 +287,11 @@ Made 2026-11-28:
   the shared sets that pass and the held-out prompts their sub-communities explain. Read each value against the
   random-cover and random-ablation controls at the same value (a looser threshold passes more sets by construction), so
   the comparison is the excess over control.
+
+Made 2026-12-04:
+- Method 2 = the Poisson overlapping block model on the census co-occurrence counts (curveball null mean as exposure,
+  fitted leakage rate), replacing the binary MMSB on the graph (Oscar's increment 4 fix): approved by Michelle.
+- Reduced fit settings of `fit_all_v2` (20k rows per parent, 3 seeds per K, K <= 16, 20 stability seeds; the
+  50k-row / 5-seed settings would take ~2 days): approved by Michelle.
 
 Still open (user): none for now.
