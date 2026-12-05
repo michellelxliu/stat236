@@ -44,7 +44,7 @@ Running to-do list (newest first within each section). Detail lives in the linke
   after the 11-29 pilot (details in the plan, "Increment 4 fixes"; neuron-communities branch `mm-fix-hpf-bkn`, commit
   39b0c86): Method 1 = HPF with K on held-out prompts (fold-in); Method 2 = Poisson overlapping block model on the
   census co-occurrence counts with the null mean as exposure and a fitted leakage rate (DEVIATION from "MMSB on the
-  graph", needs Michelle's sign-off). Pilot (507, 615, 7): nulls pick K = 1; a/an parent 615 stays one block under
+  graph", APPROVED by Michelle 12-04). Pilot (507, 615, 7): nulls pick K = 1; a/an parent 615 stays one block under
   Method 2 and one main component under Method 1; arithmetic parent 7 shows 29-32 shared neurons with the Feucht
   neurons in one component. Causal-test code written (`shared` stage + prep/aggregate scripts, CPU test passes); GPU
   run not possible here. PAUSED 12-03 03:05 EST (Oscar: continue on his PC): `fit_parents.py --all` -> `fit_all_v2`, 9,399 / 17,196 tasks done:
@@ -56,7 +56,7 @@ Running to-do list (newest first within each section). Detail lives in the linke
   `PYTHONUTF8=1 python scripts/mm/fit_parents.py --x-dir ../data/full_v1_mm/x_v1 --census ../data/full_v1_graph_paper/world/census --out ../data/full_v1_mm/fit_all_v2 --all --workers <N> --max-rows 20000 --k-seeds 3 --scale 0`
   then `collect.py`, `report_pilot.py`, `baselines.py`, upload. Method 1 headline (all parents): shared neurons 1,985 real
   (2.0%) vs 8 null; held-out gain beats the null 95th pct in 100% of parents > 64 neurons, 77% at 33-64, 44% at 17-32, 13% at 8-16.
-  Settings: 20k rows per parent, 3 seeds
+  Settings (APPROVED by Michelle 12-04): 20k rows per parent, 3 seeds
   per K, K ≤ 16, 20 stability seeds; the 50k-row/5-seed attempt `fit_all_v1_50k` was ~2 days and was stopped after 18
   tasks), then collect.py / baselines.py, upload to Blob `full_v1_mm/fit_all_v2/`, index.
 - 2026-11-26 — Mixed-membership detection inside the Leiden communities. Decided (user): γ=32 parents; main criterion = causal test of the shared neurons (A∖S loses sufficiency, ablating S breaks both), baselines nested Leiden + random covers; simulation/false-overlap checks dropped for now; both methods (prompt × neuron factorization and MMSB on the graph) fit and causally tested. Entry type (11-28): attribution share first; top-50/top-5 binary later as variants, compared by held-out prompts explained. "Causally shared" threshold (11-28): sweep several values, report prompts explained at each, read against the random controls. Increment 3 DONE 11-26 (code for both methods + planted-data tests, 11/11 pass; committed neuron-communities bbb04ac). Increment 1 DONE 11-29 (4,299 γ=32 parents). Increment 2 DONE 11-29 (job 64563148, 29 min; per-parent matrices train + held-out, Blob `full_v1_mm/x_v1/`, VERIFY_OK, index `blob_index/full_v1_mm_x_v1_index.json`; code committed 12-01: `mm/data.py`, `scripts/mm/build_x.py`, `scripts/cannon/mm_build_x.sh`, `tests/test_mm_data.py`). Increments 4–5 code written (`scripts/mm/fit_parents.py`, `report_pilot.py`, `mm/null.py`, `scripts/cannon/mm_fit_pilot.sh`; committed 12-01). VM pilot 11-29 (parents 507, 615): Method 1 picks K=1 on real and null (sparse rows overfit) → switch to HPF with Gamma priors, K on held-out prompts; Method 2's within-parent graph is 97–98% complete → needs z weights or a per-parent cutoff, DECISION PENDING (user). Cannon pilot not submitted. Plan `docs/plans/2026-11-26-within-community-mixed-membership.md`.
@@ -69,6 +69,12 @@ Running to-do list (newest first within each section). Detail lives in the linke
 - (none)
 
 ## Done
+- 2026-12-05 — Causal test Tier 0 DONE (`RUN_NAME=causal_pilot`, design v2.1). No overlapping pair is causally shared,
+  real or random (testable: Method 1 2/20, Method 2 7/223; most fail the stage-1 screen). This is a null with low
+  power. Charged: 16.8 A100-h on `gpu` (rcai_lab, user-approved). Results in `docs/OSCARS_WORK.md` ("Causal results") and
+  `results/causal_pilot/`; Blob `full_v1_mm/causal_pilot/` (index `blob_index/full_v1_mm_causal_pilot.json`). Next
+  options: Tier 1 (231 parents > 64) or a looser stage-1 screen to raise power.
+- 2026-12-04 — Reading list for the causal-test design (paper-search): Shi et al. 2024, Miller et al. 2024, Li & Subramani 2026; self-repair (Rushing & Nanda) next. `reports/2026-12-04-causal-design-reading.md`.
 - 2026-12-01 — Collaborator orientation `docs/ORIENTATION.md`; all work committed and merged to main (both repos).
 - 2026-11-28 — RelP attribution option (Rezaei Jafari et al. 2025, arXiv 2508.21258): built (`tail.py` `step_logits(lrp=True)` / `lrp_patched`, `wide.py --score relp`, `tests/test_relp.py`; committed 12-01) and piloted, job 64496534 (gpu_test, 1 MIG slice, 32 min). RESULT: RelP is worse than act×grad at predicting real single-neuron zero-ablation (all prompts: within-layer Spearman 0.32 vs 0.49; top-5 precision vs real KL 0.40 vs 0.47; gate-1 addition 13 vs 16) → keep act×grad. Blob `stat236/outputs/relp_pilot_64496534/` (index `blob_index/relp_pilot_64496534.json`).
 - 2026-11-26 — Full harvest (step 5) `full_v1` DONE 06:05Z: 240/240 chunks, train 3,825 + held-out 3,821 parts

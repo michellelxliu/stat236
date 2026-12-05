@@ -1,0 +1,6 @@
++ neuron_communities aggregate subspan --world /n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot/world
+24 shards, 274,295 sub-span rows; necessary pairs 23,400, with sub-span rows 7,523, certified 4,080 over 1,863 prompts / 456 communities
+274,295 rows loaded (0s)
+rows_sorted.npz written (0s)
+576 communities with sub-span rows, 456 with an N&S sub-span; 20,838 (community, span) rows -> /n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_pilot/world/screen/subspan_table.json.gz (1s)
+coverage: candidates carry no 'found' tags (no discovery approaches); skipped

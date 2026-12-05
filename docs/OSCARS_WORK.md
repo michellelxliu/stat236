@@ -70,6 +70,68 @@ structure, and then (second phase, GPU) test whether the shared neurons are caus
 - **Method 2 so far** (large parents): splits where Method 1 splits, nulls pick K = 1, but it calls many more
   neurons shared (e.g. 63 of 243 in one parent). The agreement table between the methods is pending.
 
+## Causal results: Tier 0 pilot (run 2026-12-04/05, design v2.1)
+
+**What ran.** Tier 0 of `prompts/causal_phase_cluster_agent_prompt.md`, `RUN_NAME=causal_pilot`, on the held-out split.
+- **Parents:** 7, 1, 507, 615, 107 plus 20 random parents over 64 neurons (seed 0). 18 of the 25 have fit sub-communities.
+- **Settings:** random-cover draws 3, assignment caps 500/2,000, subspan max 12 layers, `CAP` 100, `CAP_SIB` 100,
+  19 matched private draws, zero and mean ablation.
+- **Code:** neuron-communities `mm-fix-hpf-bkn` 280655e (v2.1 shared test), then f388267 (driver),
+  473a165 (`SHARED_ARGS`) and c736f4f (coverage skip); the shard files carry code hash 4151bb9389a8b425.
+
+**Compute.**
+- CPU (`test`): 66192932, 7 min.
+- Necessity and subspan: 8 × 1 A100 on charged `gpu` (rcai_lab), about 2.1 h each, 16.8 A100-hours in total; plus
+  `gpu_test` MIG slices.
+- Shared stage (`gpu_test`, 4 slices): 66238309, 19 min.
+
+**Throughput (measured).**
+- Necessity: about 20,000 prompts/h per A100 (89% utilisation, 17 of 80 GB), about 10,000 per 3g.20gb MIG slice.
+- Subspan at chunk 1,024 runs out of memory on a MIG slice; chunk 256 works.
+
+**Funnel.**
+
+| step | count |
+|---|---|
+| candidates | 1,716 |
+| (prompt, candidate) pairs | 2.0 M (327k prompts) |
+| necessary (KL ≥ 0.7) | 23,400 pairs (5,862 prompts, 944 communities) |
+| certified (necessary and sufficient on a sub-span) | 4,080 pairs (1,863 prompts, 456 communities) |
+| shared-test rows | 241k rows on 886 prompts |
+
+**Result: no overlapping pair passes as causally shared, real or random.** Primary metric is mean-ablation KL; the
+same zero counts hold in every KL/Δlogp × zero/mean mode.
+
+| source | overlap pairs | A or B explains no held-out prompt | tested | testable (≥ 5 exclusive prompts per side) | shared |
+|---|---|---|---|---|---|
+| mm-hpf (Method 1) | 20 | 11 | 9 | 2 | 0 |
+| mm-bkn (Method 2) | 223 | 178 | 45 | 7 | 0 |
+| mm-hpf random covers | 64 | 49 | 15 | 0 | 0 |
+| mm-bkn random covers | 761 | 646 | 115 | 18 | 0 |
+
+- **Effect sizes** (Method 2, real minus random covers, 95% parent-cluster bootstrap):
+  - e1: 0.12 [−0.19, 0.21].
+  - e2: 0.07 [−0.28, 0.09].
+  - Share of KL from S: −0.015 [−0.17, −0.005], so S carries slightly less of the effect than in random covers.
+  - Method 1 has too few testable pairs for an interval.
+- **Zero and mean ablation agree:** Spearman 0.94 over rows.
+- **Feucht (parent 7):** 8 Method-2 pairs tested, none shared. Two are "distinct": A and B affect different prompts,
+  and S does not carry both.
+- **a/an (parent 615):** no overlap pair, consistent with Method 1 keeping it as one component.
+
+**Reading.** This is a null with low power, not evidence against overlap.
+- **Why so few pairs reach the test:** the binding step is the stage-1 screen. Most sub-communities (178 of 223 for
+  Method 2) are not necessary and sufficient on their own for any held-out prompt, so their pairs never reach the
+  shared test.
+- **What would raise power:** more parents (Tier 1) or a looser stage-1 criterion. Stage 1 matters more than more
+  shared-test rows.
+
+**Outputs.**
+- Blob: `full_v1_mm/causal_pilot/`, 458 files, 0.82 GB, index `blob_index/full_v1_mm_causal_pilot.json`.
+  - The verifier flagged 2 files (`world/manifest.npz`, `world/dedup_kept.npz`). They are symlinks to the
+    `world_v1/heldout/full` files, and the blob size and MD5 match the target files exactly.
+- Local copy of the summaries: `results/causal_pilot/`.
+
 ## What is left
 
 1. **Finish Method 2** on the remaining small parents (hours on a real machine; resume command in `TODO.md`), then
