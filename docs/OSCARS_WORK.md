@@ -175,6 +175,97 @@ uses 24 (`MAX_SPAN_LAYERS`), and Michelle chose 24.
   - As in Tier 0, the 2 flagged files are symlinks whose blob size and MD5 match the targets exactly.
 - Local copy of the summaries: `results/causal_pilot_L24/`.
 
+## Design: joint test on "both" prompts (joint_v1, 2026-12-05)
+
+Michelle asked for this change (2026-12-05) after the side-chat analysis of `results/causal_pilot_L24/shared_test.json`.
+v2.1 tests S = A ∩ B on prompts only one side explains, and there ablating S does almost nothing: a median of 0.2% of
+the side's ablation damage. If S has a shared role, it should show on prompts where A and B are both needed, and
+v2.1 barely samples those (a median of 2 per pair). joint_v1 makes those prompts the primary test. v2.1 outputs are
+kept as a secondary result and are not rerun.
+
+**Definitions.** τN = 0.7, τS = 0.2, τL = 0.7 (the paper's constants). Sufficiency and necessity for classification
+use zero-ablation, as in the paper.
+- **Both prompt** of a pair (A, B): KL(clean ‖ ablate A) ≥ τN and KL(clean ‖ ablate B) ≥ τN.
+- **Sources of both prompts:** stage-1 necessity, where both sides were assigned and evaluated, plus a new screen.
+- **Screen (`joint-screen`, GPU, zero-ablation):** for each overlapping pair, take the prompts where stage 1 found one
+  side necessary (KL ≥ τN) and the other side was never evaluated. Run "ablate the other side" on at most `CAP` of them
+  per pair, uniformly sampled.
+  - "Necessary" here means stage-1 necessary, not necessary-and-sufficient. The joint sufficiency test below checks
+    the rest.
+  - Both prompts from stage 1 and the screen are pooled, then capped at `CAP` per pair (uniform sample).
+- **Union span:** U = A ∪ B. Its layers are the member layers of U, the layers holding at least one neuron of U; this
+  matches how the paper's `MAX_SPAN_LAYERS` counts layers.
+  - Primary analysis: pairs whose union has ≤ 24 member layers.
+  - Pairs with more than 24 member layers run on their full union span and are reported separately, not dropped.
+  - On causal_pilot_L24: 24 of 223 Method 2 pairs and 95 of 761 random-cover pairs have more than 24 member layers.
+    By layer range rather than member layers, the counts would be 106 and 450.
+- **Joint sufficiency on a both prompt:** keep U plus the hubs on the union span gives KL ≤ τS, and hubs-only on that
+  span gives KL ≥ τL (zero-ablation).
+  - Also recorded: keep A only, and keep B only, on the same span. "Union-only" prompts are those where U is sufficient
+    but neither side alone is.
+
+**Rows per both prompt** (each evaluated under zero and mean ablation, through the `shared` stage):
+- `keep_U`, `hubs_U`, `keep_A`, `keep_B`: sufficiency on the union span.
+- `only_S`: keep U \ S. `only_Q<j>`: keep U \ Q_j.
+- `abl_U`, `abl_A`, `abl_B`: ablate the whole union, or one side.
+- `abl_S`: ablate S. `abl_Q<j>`: ablate Q_j.
+- **Q_j, for j < 19:** private neurons of A and B (U \ S), matched to S's members layer by layer and on train
+  popularity, as `matched_private` does in v2.1. The same draw is used for keep and ablate, since the union span
+  covers every layer of U.
+
+**Primary test** (mode:outcome = mean:kl, as in v2.1), per pair, on its jointly sufficient both prompts:
+- **T1:** keep U \ S compared with keep U \ Q_j. Draw-level permutation:
+  p = (1 + #{j: mean KL(keep U \ Q_j) ≥ mean KL(keep U \ S)}) / 20.
+- **T2:** ablate S compared with ablate Q_j, the same way.
+- **F1:** KL(keep U \ S) > τS on at least half of the prompts.
+- **F2:** the median of KL(ablate S) / KL(ablate U) is at least 0.1.
+- **Testable:** at least 5 jointly sufficient both prompts and all 19 draws available.
+- **Causally shared:** testable, with max(p_T1, p_T2) ≤ 0.05, F1 and F2.
+
+**Secondary results:**
+- **Interaction**, per pair: S's ablation share on both prompts, KL(abl S)/KL(abl U), compared with its share on
+  exclusive prompts, KL(abl S)/KL(abl X), from the v2.1 rows already computed.
+  - Statistic: the difference in median share.
+  - Test: permutation over prompt labels within the pair.
+  - Effect size: real pairs minus random covers, with a 95% parent-cluster bootstrap.
+- **Union-only prompt counts.**
+- **Modes:** the same counts under zero ablation and under Δlogp.
+- **Pairs over 24 member layers**, reported separately.
+
+**Controls:** mm-hpf-random and mm-bkn-random go through the identical pipeline.
+
+**Funnel per source:** pairs → pairs with any both prompt → pairs with at least 5 → pairs with at least 5 jointly
+sufficient (jointly sufficient) → testable → shared.
+
+**What counts as a result:**
+- **Positive:** more real pairs than random-cover pairs pass as causally shared, and the interaction effect (both
+  minus exclusive share) is larger for real pairs than for random covers, with the bootstrap interval above 0.
+- **Null:** neither of those holds while a reasonable number of pairs (tens) is testable.
+- **Inconclusive:** too few pairs are testable.
+
+**Workload on causal_pilot_L24** (`CAP` 100), measured 2026-12-05:
+
+| source | pairs | screen candidates | screen rows after cap | stage-1 both prompts | pairs with ≥ 5 (stage 1) |
+|---|---|---|---|---|---|
+| mm-hpf | 20 | 1,164 | 477 | 143 | 1 |
+| mm-bkn | 223 | 4,015 | 3,714 | 175 | 11 |
+| mm-hpf-random | 64 | 2,860 | 714 | 33 | 2 |
+| mm-bkn-random | 761 | 5,424 | 5,424 | 445 | 22 |
+
+- **Screen:** 10,329 single-row ablations, a few minutes on 4 MIG slices.
+- **Expected yield:** 17.5% of v2.1 "other-side" ablations were both prompts, so roughly 1,800 new both prompts plus
+  about 800 from stage 1.
+- **Joint stage:** about 47 rows × 2 modes per both prompt, roughly 250k row evaluations, the size of the v2.1 pilot's
+  shared stage. Free `gpu_test`, chunk 256.
+
+**Code:** neuron-communities `mm-fix-hpf-bkn`.
+- New scripts: `scripts/mm/causal_joint_prep.py` (phases `screen` and `joint`) and
+  `scripts/mm/causal_joint_aggregate.py`.
+- New stages in `mm_causal.sh`: `joint-screen-prep`, `joint-screen`, `joint-prep`, `joint-means`, `joint`,
+  `joint-aggregate`, `joint-upload`.
+- Outputs go to `$C/joint_v1` (`JOINT_SUBDIR`) and to Blob `full_v1_mm/<run>/joint_v1/`. The rows carry the design
+  string and a code hash.
+
 ## What is left
 
 1. **Finish Method 2** on the remaining small parents (hours on a real machine; resume command in `TODO.md`), then

@@ -7,7 +7,12 @@ Running to-do list (newest first within each section). Detail lives in the linke
   draws 3, assign caps 500/2000. CPU 66263910 DONE: 16,334 candidates, 20.1M pairs / 953k prompts. User: nested-Leiden
   dropped from the GPU stages (15.2M pairs / 940k prompts; full file assignments/pairs_with_leiden.npz) and 8 A100s.
   GPU: 8 × 1-A100 `gpu` 66266173/211/222/262/342/382/413/442 + gpu_test 66266465 (4 slices); 128 shards per stage.
-  One gpu_test slot is left for the causal_thr session (66266483 cancelled while pending).
+  One gpu_test slot is left for the causal_thr session (66266483 cancelled while pending). 02:40 UTC: all 8 A100s still PENDING (Priority);
+  gpu_test 66266465 cancelled (pending 5 h, no work done) to free the slot for the joint_v1 pilot; resubmit after it.
+- 2026-12-05 — joint_v1 (user): S tested on "both" prompts. Design in docs/OSCARS_WORK.md ("Design: joint test").
+  Code neuron-communities 2a86c00 (causal_joint_prep.py, causal_joint_aggregate.py, joint stages). Pilot on
+  causal_pilot_L24: screen 5,332 rows / 917 pairs (CAP 100); gpu_test 66271245 (2 slices, 3 h; GPU_STAGES="joint-screen joint").
+  After: results, Blob index, results/causal_pilot_L24/joint_v1/README.md; then propose adding it to Tier 1 (user OK first).
 - 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) RUNNING alongside Tier 1.
   Threshold clusters only (src "thr", 2,283 clusters in 231 of Tier 1's 233 parents); the sub-community/Leiden/random
   comparison comes from `causal_tier1`. DEVIATION (deadline): prompt cap 200 per cluster, all sizes (Tier 1: 2,000/500),
