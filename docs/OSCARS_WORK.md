@@ -266,6 +266,30 @@ sufficient (jointly sufficient) → testable → shared.
 - Outputs go to `$C/joint_v1` (`JOINT_SUBDIR`) and to Blob `full_v1_mm/<run>/joint_v1/`. The rows carry the design
   string and a code hash.
 
+**Added analysis: pooled effect sizes across pairs** (Michelle, 2026-12-05). This is on top of the per-pair counts,
+which stay the primary result.
+- **Why:** the per-pair test has low power. It has few prompts per pair, a floor of p = 0.05 with 19 draws, four
+  conditions at once, and a pass/fail outcome that throws away how close S came. A small effect that is consistent
+  across many pairs only shows up when pairs are pooled.
+- **Timing:** Michelle asked for this before seeing the joint results. It was implemented (neuron-communities
+  c12d4fc, `scripts/mm/causal_pooled.py`) after the joint_v1 pilot had been aggregated but before any Tier 1 results.
+- **Per pair:**
+  - **T1 excess:** mean KL(keep minus S) minus the mean over draws of KL(keep minus Q_j).
+  - **T2 excess:** the same comparison for ablation, KL(ablate S) against KL(ablate Q_j).
+  - **Divided by |S|:** each excess is divided by the number of shared neurons, so pairs with a large S do not
+    dominate the average. Within a pair, Q_j is already size-matched.
+  - **Size-fair share:** KL(abl S)/KL(abl X or U) divided by |S|/|X or U|, so 1 means S pulls exactly its weight.
+- **Which pairs count:** every pair with at least one usable prompt and the full draw set, not only the testable
+  ones. In v2.1 there is one record per pair side.
+- **Per source:**
+  - the real mean, unweighted and weighted by prompts;
+  - the random-cover mean;
+  - real minus random, with a 95% parent-cluster bootstrap;
+  - the parent-bootstrap interval of the real mean;
+  - the quantiles of the per-pair values.
+- **Where it is reported:** in every mode:outcome, with mean:kl primary, in both `causal_aggregate.py` (v2.1) and
+  `causal_joint_aggregate.py` (joint_v1).
+
 ## Causal results: joint_v1 pilot (2026-12-05, `causal_pilot_L24`)
 
 Run: gpu_test 66271245, 20 minutes on 2 MIG slices. Files: `results/causal_pilot_L24/joint_v1/` (README, Blob index).
@@ -311,9 +335,34 @@ Run: gpu_test 66271245, 20 minutes on 2 MIG slices. Files: `results/causal_pilot
   - The 25 mm-bkn pairs come from 10 parents, and several pairs share a parent (e.g. 219 and 220). The bootstrap
     resamples parents.
   - mm-hpf has 1 testable pair (615, 0–1), where S does nothing (share 0.000).
-- **Reading:** on prompts both sides need, the shared neurons of mm-bkn pairs carry about half of the union's
-  ablation damage, more than the shared neurons of random covers of the same size and in the same layers. This is the
-  first positive sign for a shared role, but it is exploratory and comes from about 25 pairs.
+- **Pooled across all pairs** (the added analysis, mean:kl, primary set; results/.../joint_test_nogate.md). This uses
+  every mm-bkn pair with at least one verified both prompt: 87 pairs from 17 parents, against 313 random-cover pairs.
+
+  | measure, per neuron of S | real pairs [95% CI] | random covers [95% CI] | real − random [95% CI] |
+  |---|---|---|---|
+  | T2 excess | +0.184 [0.126, 0.260] | +0.183 [0.102, 0.275] | +0.0007 [−0.079, 0.082] |
+  | T1 excess | +0.007 [−0.028, 0.037] | +0.035 [−0.008, 0.079] | −0.028 [−0.081, 0.017] |
+  | size-fair share | 3.40 | 4.06 | −0.66 [−1.98, 0.58] |
+
+  - On both prompts, S's neurons do much more damage than its weight would suggest (median size-fair share 2.25).
+    But this is just as true of the shared neurons of random covers.
+  - mm-hpf has 14 pairs and its intervals are wide. Its T2 real − random is −0.21 [−0.73, 0.24].
+- **Reading:** the 25-pair comparison above (unnormalised share, testable pairs only) does not survive pooling
+  across all pairs with a per-neuron scale.
+  - Per neuron, the shared neurons of the found communities are no more causal on both prompts than the shared
+    neurons of random covers.
+  - What looked like a difference in the share is likely a selection effect among the pairs with ≥ 5 both prompts,
+    plus S's size.
+  - The joint pilot therefore gives **no evidence that S is special**. On both prompts S is strongly causal, but so is
+    any set of shared neurons of the same kind.
+- **v2.1 pooled** (exclusive prompts, mean:kl; added to `results/causal_pilot*/shared_test.md`). On the L24 run (mm-bkn:
+  272 pair sides from 17 parents; random: 673):
+  - Per neuron, S does less damage than its matched private neurons, for real pairs (T2 −0.065 [−0.108, −0.033]) and
+    for random covers alike. The difference is −0.009 [−0.041, 0.012].
+  - S pulls less than its weight (size-fair share 0.12), and less than random covers' S
+    (−0.071 [−0.137, −0.016]).
+  - mm-hpf: T2 real − random +0.048 [−0.012, 0.098]; size-fair −0.142 [−0.284, −0.006].
+  - Tier 0 gives the same picture (mm-bkn T2 difference −0.001 [−0.089, 0.079]).
 
 **Tier 1:** Michelle said on 2026-12-05 to run all of joint_v1 on Tier 1 after v2.1. Tier 1's queued jobs pick up the
 joint stages from `causal_tier1/driver.env`, and the joint aggregate writes both the gated and the ungated analysis.

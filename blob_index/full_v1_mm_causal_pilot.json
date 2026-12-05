@@ -48,6 +48,12 @@
   "verified": true
  },
  {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_pilot/claims/aggregate_upload.done",
+  "bytes": 0,
+  "md5_b64": "1B2M2Y8AsgTpgAmY7PhCfg==",
+  "verified": true
+ },
+ {
   "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_pilot/claims/means/owner",
   "bytes": 9,
   "md5_b64": "VANgHcjBxWemUxWCrR2IwQ==",
@@ -1831,14 +1837,14 @@
  },
  {
   "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_pilot/results/shared_test.json",
-  "bytes": 723776,
-  "md5_b64": "nlyAWsEdoeTXFCOGsyP4kQ==",
+  "bytes": 750963,
+  "md5_b64": "26gUk3gfdeSfsUDTGBIk8g==",
   "verified": true
  },
  {
   "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_pilot/results/shared_test.md",
-  "bytes": 3390,
-  "md5_b64": "hOvfaYJEEHq5Cn+BVP09LA==",
+  "bytes": 5220,
+  "md5_b64": "V7QC85BIVAFM/uz4QtPE7g==",
   "verified": true
  },
  {

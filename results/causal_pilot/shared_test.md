@@ -59,6 +59,19 @@ Spearman(zero-ablation KL, mean-ablation KL) over rows: 0.942.
 | mm-hpf | e2 | -0.205 | n/a | n/a [n/a, n/a] | 2 / 0 |
 | mm-hpf | share | 0.001 | n/a | n/a [n/a, n/a] | 2 / 0 |
 
+## Pooled across pairs (additional; mean:kl, exclusive prompts, one record per pair side)
+
+Additional analysis (Michelle, 2026-12-05); primary result = the per-pair counts. Per-pair excess of S over its matched private draws divided by |S|; size_fair = S's share of the damage over its share of the neurons (1 = its weight). All pairs with a usable prompt and full draws. 95% intervals resample parents.
+
+| source | metric | real mean [95% CI] (n pairs / parents) | weighted | real q05 / q25 / q50 / q75 / q95 | frac > 0 | random mean [95% CI] (n) | real - random [95% CI] |
+|---|---|---|---|---|---|---|---|
+| mm-bkn | t1_excess_per_neuron | -0.08652 [-0.1788, -0.00578] (80 / 10) | -0.03485 | -0.3964 / -0.1046 / -0.03564 / 0.003466 / 0.1303 | 0.3125 | -0.08478 [-0.1634, -0.02549] (174) | -0.001742 [-0.1162, 0.108] |
+| mm-bkn | t2_excess_per_neuron | -0.091 [-0.1409, -0.04599] (87 / 10) | -0.04759 | -0.316 / -0.09568 / -0.02348 / 0.0002249 / 0.01879 | 0.2644 | -0.09007 [-0.1498, -0.02699] (203) | -0.0009277 [-0.08854, 0.07942] |
+| mm-bkn | size_fair | 0.06089 [0.02964, 0.08498] (87 / 10) | 0.02322 | 0.001172 / 0.004325 / 0.009737 / 0.0349 / 0.3312 | 1 | 0.1243 [0.0613, 0.2247] (203) | -0.06338 [-0.1764, 0.01096] |
+| mm-hpf | t1_excess_per_neuron | -0.1217 [-0.1975, -0.01269] (17 / 4) | -0.1648 | -0.4643 / -0.1562 / -0.06942 / -0.006107 / 0.03752 | 0.1765 | -0.06284 [-0.2375, 0.5465] (27) | -0.05883 [-0.6379, 0.07463] |
+| mm-hpf | t2_excess_per_neuron | -0.09397 [-0.1394, -0.0378] (18 / 4) | -0.1319 | -0.3467 / -0.1297 / -0.03998 / -0.003049 / 0.0006609 | 0.1667 | -0.158 [-0.2521, 0.02372] (29) | 0.06404 [-0.06436, 0.1226] |
+| mm-hpf | size_fair | 0.1251 [0.006984, 0.4022] (18 / 4) | 0.03521 | 0.0002725 / 0.003472 / 0.008677 / 0.0274 / 0.7545 | 1 | 0.2043 [0.01646, 0.459] (29) | -0.0791 [-0.4196, 0.3398] |
+
 ## Ground-truth parents 7, 615
 
 | pair | excl a / b, both, sib | p_T1 a / b | p_T2 a / b | share a / b | shared | specific | distinct |

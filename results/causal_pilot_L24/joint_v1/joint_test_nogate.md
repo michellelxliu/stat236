@@ -109,6 +109,19 @@ Primary mean:kl; 19 matched private draws (min p = 0.050); alpha 0.05; >= 5 join
 | mm-hpf | share | n/a | 1.130 | n/a [n/a, n/a] | 0 / 1 |
 | mm-hpf | interaction | n/a | n/a | n/a [n/a, n/a] | 0 / 0 |
 
+## Pooled across pairs (additional; mean:kl, primary set <= 24 member layers, all verified both prompts)
+
+Additional analysis (Michelle, 2026-12-05); primary result = the per-pair counts. Per-pair excess of S over its matched private draws divided by |S|; size_fair = S's share of the damage over its share of the neurons (1 = its weight). All pairs with a usable prompt and full draws. 95% intervals resample parents.
+
+| source | metric | real mean [95% CI] (n pairs / parents) | weighted | real q05 / q25 / q50 / q75 / q95 | frac > 0 | random mean [95% CI] (n) | real - random [95% CI] |
+|---|---|---|---|---|---|---|---|
+| mm-bkn | t1_excess_per_neuron | 0.006537 [-0.02785, 0.03688] (87 / 17) | 0.03507 | -0.1309 / -0.01954 / 0.005062 / 0.05115 / 0.2195 | 0.5632 | 0.03486 [-0.007989, 0.0791] (313) | -0.02832 [-0.08095, 0.01713] |
+| mm-bkn | t2_excess_per_neuron | 0.1839 [0.1258, 0.2604] (87 / 17) | 0.1574 | -0.02451 / 0.03473 / 0.08986 / 0.2431 / 0.6092 | 0.8736 | 0.1832 [0.1024, 0.275] (313) | 0.0006664 [-0.07899, 0.08183] |
+| mm-bkn | size_fair | 3.403 [2.515, 4.553] (87 / 17) | 2.871 | 0.03309 / 0.8373 / 2.251 / 4.113 / 10.31 | 1 | 4.06 [2.491, 5.87] (313) | -0.6562 [-1.984, 0.5768] |
+| mm-hpf | t1_excess_per_neuron | 0.1455 [-0.1687, 0.3838] (14 / 8) | 0.005828 | -0.2613 / -0.003827 / 0.05728 / 0.1066 / 0.8226 | 0.6429 | 0.1675 [-0.004171, 0.4824] (28) | -0.02204 [-0.2136, 0.05623] |
+| mm-hpf | t2_excess_per_neuron | 0.208 [-0.03829, 0.4086] (14 / 8) | 0.03231 | -0.2889 / -0.01631 / 0.01674 / 0.2542 / 1.23 | 0.6429 | 0.4203 [0.1052, 0.8267] (28) | -0.2123 [-0.7295, 0.2404] |
+| mm-hpf | size_fair | 3.912 [0.7921, 6.612] (14 / 8) | 0.6497 | 0.0008565 / 0.07138 / 0.9856 / 4.686 / 15.47 | 1 | 5.058 [1.558, 9.474] (28) | -1.146 [-7.074, 4.002] |
+
 ## Testable real pairs (primary)
 
 | pair | member layers | both / jointly suff. / union-only | p_T1 | p_T2 | e1 | e2 | share | F1 | F2 | interaction (p) | shared |
