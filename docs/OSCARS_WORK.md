@@ -382,3 +382,30 @@ as is, without it.
    runs the paper's pipeline on the held-out split with our candidates and baselines, then the shared-neuron rows.
 5. Lower priority, also GPU: arithmetic slices at k = 5,000 for the task-label check; held-out certification of the
    replicated Leiden communities; the open items from before (γ grid, App. D variant, toy model).
+
+## Causal results: threshold-hierarchy clusters (2026-12-05, `causal_thr`, prompt v2)
+
+The professor's 12-04 suggestion put through the held-out screen: the 2,283 threshold clusters (2 to 128 neurons,
+z = 8 to 512, inside 231 of Tier 1's parents), necessity then 24-layer sub-span sufficiency, cap 200 prompts per
+cluster (a deadline deviation from Tier 1's caps; Horvitz-Thompson weights keep rates unbiased). gpu_test, 4 MIG
+slices, 7 h 47 min. Full tables: `results/causal_thr/threshold_causal.md`; summary `results/causal_thr/README.md`.
+
+| z level | clusters | median size | certified rate [95% CI] | share of clusters passing |
+|---|---|---|---|---|
+| 8 to 64 (whole parents) | 172 | 85 | 0.007 [0.005, 0.011] | 0.43 |
+| 96 | 176 | 84 | 0.009 [0.006, 0.013] | 0.47 |
+| 128 | 224 | 70 | 0.009 [0.006, 0.012] | 0.43 |
+| 192 | 472 | 4 | 0.009 [0.007, 0.012] | 0.34 |
+| 256 | 632 | 3 | 0.008 [0.006, 0.011] | 0.34 |
+| 384 | 524 | 3 | 0.018 [0.005, 0.043] | 0.32 |
+| 512 | 260 | 2 | 0.013 [0.001, 0.037] | 0.25 |
+
+- **No level where the test stops passing:** about 1% of matched prompts are certified at every level. Necessity
+  (about 2%) is the binding step throughout.
+- **Size, not z:** clusters of 2 to 8 neurons pass on 0.1 to 0.4% of prompts, 9 to 64 neurons on 1.5 to 2.1%, 65 to
+  128 on 0.7%. The tight high-z clusters are too small to be necessary.
+- **Against the other sources** (24 parents shared with `causal_pilot_L24`, certified rates): threshold clusters 1.4%,
+  parents 2.0%, nested Leiden 0.7%, Method 1 0.6%, Method 2 0.2%, random covers 0.1 to 0.6%.
+- **Merged overlaps:** only 4 pairs (Method 2) in those parents have a union that is a threshold cluster; the
+  union-versus-halves comparison over Oscar's 434 Method 1 pairs waits for Tier 1.
+

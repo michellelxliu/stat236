@@ -1,0 +1,824 @@
+{
+ "by_level": {
+  "8.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "10.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "12.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "16.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "20.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "24.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "32.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "40.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "48.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "64.0": {
+   "clusters": 172,
+   "tested": 172,
+   "median_size": 85.0,
+   "parents": 172,
+   "matched_prompts_ht": 2265623.2533340454,
+   "nec_rate": 0.019246028676140083,
+   "cert_rate": 0.007297005361224106,
+   "cert_rate_ci95": [
+    0.004543159943230041,
+    0.011344069901089285
+   ],
+   "cert_prompts_ht": 16532.26502609253,
+   "pairs_tested": 34542,
+   "certified_pairs": 347,
+   "share_clusters_pass": 0.43023255813953487,
+   "share_parents_pass": 0.43023255813953487
+  },
+  "96.0": {
+   "clusters": 176,
+   "tested": 176,
+   "median_size": 84.0,
+   "parents": 175,
+   "matched_prompts_ht": 2235255.569424391,
+   "nec_rate": 0.02316974874827928,
+   "cert_rate": 0.008986562971770246,
+   "cert_rate_ci95": [
+    0.006141787337259181,
+    0.012691789122723986
+   ],
+   "cert_prompts_ht": 20087.264932632446,
+   "pairs_tested": 35079,
+   "certified_pairs": 400,
+   "share_clusters_pass": 0.4715909090909091,
+   "share_parents_pass": 0.4742857142857143
+  },
+  "128.0": {
+   "clusters": 224,
+   "tested": 224,
+   "median_size": 70.5,
+   "parents": 190,
+   "matched_prompts_ht": 2448109.501516819,
+   "nec_rate": 0.019938679294311163,
+   "cert_rate": 0.00869062437720995,
+   "cert_rate_ci95": [
+    0.005975100916080029,
+    0.01214125356037716
+   ],
+   "cert_prompts_ht": 21275.600111961365,
+   "pairs_tested": 42997,
+   "certified_pairs": 457,
+   "share_clusters_pass": 0.4330357142857143,
+   "share_parents_pass": 0.5105263157894737
+  },
+  "192.0": {
+   "clusters": 472,
+   "tested": 472,
+   "median_size": 4.0,
+   "parents": 225,
+   "matched_prompts_ht": 3075366.642893195,
+   "nec_rate": 0.022570986623646344,
+   "cert_rate": 0.009127326321354145,
+   "cert_rate_ci95": [
+    0.006586849660792217,
+    0.01185976038178045
+   ],
+   "cert_prompts_ht": 28069.87490749359,
+   "pairs_tested": 87754,
+   "certified_pairs": 637,
+   "share_clusters_pass": 0.3432203389830508,
+   "share_parents_pass": 0.6311111111111111
+  },
+  "256.0": {
+   "clusters": 632,
+   "tested": 632,
+   "median_size": 3.0,
+   "parents": 229,
+   "matched_prompts_ht": 3120174.2349580526,
+   "nec_rate": 0.01675100539455606,
+   "cert_rate": 0.007941958806195804,
+   "cert_rate_ci95": [
+    0.005785982465707856,
+    0.010985014642131228
+   ],
+   "cert_prompts_ht": 24780.29524219036,
+   "pairs_tested": 121203,
+   "certified_pairs": 803,
+   "share_clusters_pass": 0.33544303797468356,
+   "share_parents_pass": 0.6899563318777293
+  },
+  "384.0": {
+   "clusters": 524,
+   "tested": 524,
+   "median_size": 3.0,
+   "parents": 218,
+   "matched_prompts_ht": 2030937.8141995668,
+   "nec_rate": 0.021894175755115108,
+   "cert_rate": 0.01762718152359148,
+   "cert_rate_ci95": [
+    0.0046788934191944595,
+    0.043224710617495235
+   ],
+   "cert_prompts_ht": 35799.70951402187,
+   "pairs_tested": 104634,
+   "certified_pairs": 806,
+   "share_clusters_pass": 0.32061068702290074,
+   "share_parents_pass": 0.5596330275229358
+  },
+  "512.0": {
+   "clusters": 260,
+   "tested": 260,
+   "median_size": 2.0,
+   "parents": 158,
+   "matched_prompts_ht": 1049737.6624019146,
+   "nec_rate": 0.016276562125918128,
+   "cert_rate": 0.012833439921490268,
+   "cert_rate_ci95": [
+    0.0012160315898822889,
+    0.03705741314587242
+   ],
+   "cert_prompts_ht": 13471.745223760605,
+   "pairs_tested": 51737,
+   "certified_pairs": 237,
+   "share_clusters_pass": 0.24615384615384617,
+   "share_parents_pass": 0.35443037974683544
+  }
+ },
+ "by_size": {
+  "2-2": {
+   "clusters": 756,
+   "tested": 756,
+   "median_size": 2.0,
+   "parents": 215,
+   "matched_prompts_ht": 620049.25228405,
+   "nec_rate": 0.0015184358327485468,
+   "cert_rate": 0.0006692694150473637,
+   "cert_rate_ci95": [
+    0.0003833070639619809,
+    0.0011287703109393195
+   ],
+   "cert_prompts_ht": 414.98000037670135,
+   "pairs_tested": 138511,
+   "certified_pairs": 194,
+   "share_clusters_pass": 0.11375661375661375,
+   "share_parents_pass": 0.31627906976744186
+  },
+  "3-4": {
+   "clusters": 300,
+   "tested": 300,
+   "median_size": 3.0,
+   "parents": 159,
+   "matched_prompts_ht": 534006.5508041382,
+   "nec_rate": 0.008290534988650695,
+   "cert_rate": 0.0035246852089508727,
+   "cert_rate_ci95": [
+    0.0010259733450605185,
+    0.00707510212808825
+   ],
+   "cert_prompts_ht": 1882.2049911022186,
+   "pairs_tested": 59561,
+   "certified_pairs": 209,
+   "share_clusters_pass": 0.23,
+   "share_parents_pass": 0.32075471698113206
+  },
+  "5-8": {
+   "clusters": 180,
+   "tested": 180,
+   "median_size": 6.0,
+   "parents": 129,
+   "matched_prompts_ht": 754269.9723508358,
+   "nec_rate": 0.00312655293086097,
+   "cert_rate": 0.0020083458930612716,
+   "cert_rate_ci95": [
+    0.0010757881905857822,
+    0.0033627737429869162
+   ],
+   "cert_prompts_ht": 1514.8350012302399,
+   "pairs_tested": 36200,
+   "certified_pairs": 127,
+   "share_clusters_pass": 0.3388888888888889,
+   "share_parents_pass": 0.43410852713178294
+  },
+  "9-16": {
+   "clusters": 119,
+   "tested": 119,
+   "median_size": 12.0,
+   "parents": 107,
+   "matched_prompts_ht": 848507.1500780582,
+   "nec_rate": 0.026096409685578286,
+   "cert_rate": 0.020794126696195257,
+   "cert_rate_ci95": [
+    0.004371697576300663,
+    0.052933815797614504
+   ],
+   "cert_prompts_ht": 17643.965181350708,
+   "pairs_tested": 23832,
+   "certified_pairs": 393,
+   "share_clusters_pass": 0.5378151260504201,
+   "share_parents_pass": 0.5420560747663551
+  },
+  "17-32": {
+   "clusters": 150,
+   "tested": 150,
+   "median_size": 22.0,
+   "parents": 140,
+   "matched_prompts_ht": 1133521.3004965782,
+   "nec_rate": 0.020991092142980255,
+   "cert_rate": 0.014745166296819302,
+   "cert_rate_ci95": [
+    0.005422247639795119,
+    0.03543220282315293
+   ],
+   "cert_prompts_ht": 16713.96007680893,
+   "pairs_tested": 30154,
+   "certified_pairs": 751,
+   "share_clusters_pass": 0.6266666666666667,
+   "share_parents_pass": 0.6142857142857143
+  },
+  "33-64": {
+   "clusters": 260,
+   "tested": 260,
+   "median_size": 49.0,
+   "parents": 196,
+   "matched_prompts_ht": 2700148.7848978043,
+   "nec_rate": 0.024742147538687947,
+   "cert_rate": 0.018077896253908782,
+   "cert_rate_ci95": [
+    0.008094363399621789,
+    0.036786548062950605
+   ],
+   "cert_prompts_ht": 48813.009603500366,
+   "pairs_tested": 52185,
+   "certified_pairs": 823,
+   "share_clusters_pass": 0.7,
+   "share_parents_pass": 0.7448979591836735
+  },
+  "65-128": {
+   "clusters": 518,
+   "tested": 518,
+   "median_size": 84.0,
+   "parents": 226,
+   "matched_prompts_ht": 8353952.1898441315,
+   "nec_rate": 0.021874887584994458,
+   "cert_rate": 0.0074064878236294995,
+   "cert_rate_ci95": [
+    0.005524621371131784,
+    0.009360420226418276
+   ],
+   "cert_prompts_ht": 61873.44517326355,
+   "pairs_tested": 103709,
+   "certified_pairs": 917,
+   "share_clusters_pass": 0.46525096525096526,
+   "share_parents_pass": 0.5398230088495575
+  }
+ },
+ "by_min_level": {
+  "64.0": {
+   "clusters": 100,
+   "tested": 100,
+   "median_size": 80.0,
+   "parents": 100,
+   "matched_prompts_ht": 1417450.3179454803,
+   "nec_rate": 0.015943775900612005,
+   "cert_rate": 0.005178872935992406,
+   "cert_rate_ci95": [
+    0.002413079582037763,
+    0.010140672794553196
+   ],
+   "cert_prompts_ht": 7340.79508972168,
+   "pairs_tested": 20353,
+   "certified_pairs": 183,
+   "share_clusters_pass": 0.34,
+   "share_parents_pass": 0.34
+  },
+  "96.0": {
+   "clusters": 173,
+   "tested": 173,
+   "median_size": 84.0,
+   "parents": 172,
+   "matched_prompts_ht": 2206700.009190321,
+   "nec_rate": 0.022175053126727406,
+   "cert_rate": 0.00828730904084683,
+   "cert_rate_ci95": [
+    0.005592108851014839,
+    0.011581227793065493
+   ],
+   "cert_prompts_ht": 18287.60493659973,
+   "pairs_tested": 34478,
+   "certified_pairs": 372,
+   "share_clusters_pass": 0.4682080924855491,
+   "share_parents_pass": 0.47093023255813954
+  },
+  "128.0": {
+   "clusters": 213,
+   "tested": 213,
+   "median_size": 72.0,
+   "parents": 189,
+   "matched_prompts_ht": 2357449.8397072554,
+   "nec_rate": 0.020688569659801523,
+   "cert_rate": 0.00901941146482247,
+   "cert_rate_ci95": [
+    0.006239867420723399,
+    0.012626149014289292
+   ],
+   "cert_prompts_ht": 21262.81011199951,
+   "pairs_tested": 41144,
+   "certified_pairs": 456,
+   "share_clusters_pass": 0.4507042253521127,
+   "share_parents_pass": 0.5079365079365079
+  },
+  "192.0": {
+   "clusters": 420,
+   "tested": 420,
+   "median_size": 19.5,
+   "parents": 223,
+   "matched_prompts_ht": 2953205.7108602524,
+   "nec_rate": 0.02346113212008275,
+   "cert_rate": 0.009488861478676752,
+   "cert_rate_ci95": [
+    0.00687014008385163,
+    0.012458964270785912
+   ],
+   "cert_prompts_ht": 28022.559908390045,
+   "pairs_tested": 78318,
+   "certified_pairs": 609,
+   "share_clusters_pass": 0.36428571428571427,
+   "share_parents_pass": 0.6233183856502242
+  },
+  "256.0": {
+   "clusters": 614,
+   "tested": 614,
+   "median_size": 3.0,
+   "parents": 228,
+   "matched_prompts_ht": 3028912.1481529474,
+   "nec_rate": 0.01720520038002609,
+   "cert_rate": 0.008151306157280597,
+   "cert_rate_ci95": [
+    0.006093916519522722,
+    0.010979269398259682
+   ],
+   "cert_prompts_ht": 24689.59024310112,
+   "pairs_tested": 117685,
+   "certified_pairs": 760,
+   "share_clusters_pass": 0.3355048859934853,
+   "share_parents_pass": 0.6842105263157895
+  },
+  "384.0": {
+   "clusters": 503,
+   "tested": 503,
+   "median_size": 3.0,
+   "parents": 215,
+   "matched_prompts_ht": 1930999.512497425,
+   "nec_rate": 0.023005122043980916,
+   "cert_rate": 0.018529934514474784,
+   "cert_rate_ci95": [
+    0.004960360192484693,
+    0.04346453800560264
+   ],
+   "cert_prompts_ht": 35781.29451406002,
+   "pairs_tested": 100437,
+   "certified_pairs": 797,
+   "share_clusters_pass": 0.3240556660039761,
+   "share_parents_pass": 0.5534883720930233
+  },
+  "512.0": {
+   "clusters": 260,
+   "tested": 260,
+   "median_size": 2.0,
+   "parents": 158,
+   "matched_prompts_ht": 1049737.6624019146,
+   "nec_rate": 0.016276562125918128,
+   "cert_rate": 0.012833439921490268,
+   "cert_rate_ci95": [
+    0.0012160315898822889,
+    0.03705741314587242
+   ],
+   "cert_prompts_ht": 13471.745223760605,
+   "pairs_tested": 51737,
+   "certified_pairs": 237,
+   "share_clusters_pass": 0.24615384615384617,
+   "share_parents_pass": 0.35443037974683544
+  }
+ },
+ "compare": {
+  "pilotL24": {
+   "leiden": {
+    "clusters": 844,
+    "tested": 844,
+    "median_size": 3.0,
+    "parents": 24,
+    "matched_prompts_ht": 1533649.390304327,
+    "nec_rate": 0.010449046703213111,
+    "cert_rate": 0.006914296140114685,
+    "cert_rate_ci95": [
+     0.00168670803732912,
+     0.022193393344059738
+    ],
+    "cert_prompts_ht": 10604.106059670448,
+    "pairs_tested": 559454,
+    "certified_pairs": 5739,
+    "share_clusters_pass": 0.25355450236966826,
+    "share_parents_pass": 0.9583333333333334
+   },
+   "mm-bkn": {
+    "clusters": 124,
+    "tested": 124,
+    "median_size": 24.0,
+    "parents": 23,
+    "matched_prompts_ht": 816978.202498436,
+    "nec_rate": 0.0035277018266521272,
+    "cert_rate": 0.002063050143014631,
+    "cert_rate_ci95": [
+     0.0008944535815695552,
+     0.004258082850600609
+    ],
+    "cert_prompts_ht": 1685.4669975042343,
+    "pairs_tested": 225962,
+    "certified_pairs": 966,
+    "share_clusters_pass": 0.7338709677419355,
+    "share_parents_pass": 0.9565217391304348
+   },
+   "mm-bkn-private": {
+    "clusters": 118,
+    "tested": 118,
+    "median_size": 8.0,
+    "parents": 23,
+    "matched_prompts_ht": 527159.4461934566,
+    "nec_rate": 0.0014546139864150224,
+    "cert_rate": 0.0008112924939634051,
+    "cert_rate_ci95": [
+     0.0004186314071824343,
+     0.001981160029973258
+    ],
+    "cert_prompts_ht": 427.6805018186569,
+    "pairs_tested": 141326,
+    "certified_pairs": 246,
+    "share_clusters_pass": 0.4406779661016949,
+    "share_parents_pass": 0.9130434782608695
+   },
+   "mm-bkn-random": {
+    "clusters": 372,
+    "tested": 372,
+    "median_size": 24.0,
+    "parents": 23,
+    "matched_prompts_ht": 2482339.4350249767,
+    "nec_rate": 0.0021830267936970124,
+    "cert_rate": 0.0012836044705868686,
+    "cert_rate_ci95": [
+     0.0005809803120814534,
+     0.002530537565761218
+    ],
+    "cert_prompts_ht": 3186.3419963121414,
+    "pairs_tested": 674497,
+    "certified_pairs": 1427,
+    "share_clusters_pass": 0.6612903225806451,
+    "share_parents_pass": 0.9565217391304348
+   },
+   "mm-hpf": {
+    "clusters": 48,
+    "tested": 48,
+    "median_size": 18.0,
+    "parents": 21,
+    "matched_prompts_ht": 466269.1878608465,
+    "nec_rate": 0.008484816613502588,
+    "cert_rate": 0.005751424521968445,
+    "cert_rate_ci95": [
+     0.000747045670133626,
+     0.025684207114455
+    ],
+    "cert_prompts_ht": 2681.712040901184,
+    "pairs_tested": 83778,
+    "certified_pairs": 1675,
+    "share_clusters_pass": 0.7708333333333334,
+    "share_parents_pass": 0.9523809523809523
+   },
+   "mm-hpf-private": {
+    "clusters": 48,
+    "tested": 48,
+    "median_size": 16.0,
+    "parents": 21,
+    "matched_prompts_ht": 368535.25339996815,
+    "nec_rate": 0.009490755755580664,
+    "cert_rate": 0.006813638684996382,
+    "cert_rate_ci95": [
+     0.0007850491301533712,
+     0.02777291884327361
+    ],
+    "cert_prompts_ht": 2511.0660593509674,
+    "pairs_tested": 82625,
+    "certified_pairs": 1609,
+    "share_clusters_pass": 0.6875,
+    "share_parents_pass": 0.8571428571428571
+   },
+   "mm-hpf-random": {
+    "clusters": 144,
+    "tested": 144,
+    "median_size": 18.0,
+    "parents": 21,
+    "matched_prompts_ht": 1133314.7887889147,
+    "nec_rate": 0.007777069678757367,
+    "cert_rate": 0.00589014555291612,
+    "cert_rate_ci95": [
+     0.0004001129630300712,
+     0.024320743023385303
+    ],
+    "cert_prompts_ht": 6675.389063239098,
+    "pairs_tested": 226983,
+    "certified_pairs": 3098,
+    "share_clusters_pass": 0.5277777777777778,
+    "share_parents_pass": 0.8095238095238095
+   },
+   "parent": {
+    "clusters": 18,
+    "tested": 18,
+    "median_size": 85.5,
+    "parents": 18,
+    "matched_prompts_ht": 178137.05455040932,
+    "nec_rate": 0.03398931485089745,
+    "cert_rate": 0.019887728804875472,
+    "cert_rate_ci95": [
+     0.002991000950873056,
+     0.053094560793888815
+    ],
+    "cert_prompts_ht": 3542.7414309978485,
+    "pairs_tested": 10485,
+    "certified_pairs": 959,
+    "share_clusters_pass": 0.4444444444444444,
+    "share_parents_pass": 0.4444444444444444
+   },
+   "thr": {
+    "clusters": 253,
+    "tested": 253,
+    "median_size": 5.0,
+    "parents": 24,
+    "matched_prompts_ht": 1437169.8801330328,
+    "nec_rate": 0.02312339733382544,
+    "cert_rate": 0.013749856846372447,
+    "cert_rate_ci95": [
+     0.0026886346303261603,
+     0.037965503245478115
+    ],
+    "cert_prompts_ht": 19760.88011574745,
+    "pairs_tested": 48995,
+    "certified_pairs": 918,
+    "share_clusters_pass": 0.3201581027667984,
+    "share_parents_pass": 0.875
+   },
+   "union_pairs": [
+    {
+     "src": "mm-bkn",
+     "parent": 114,
+     "a": 0,
+     "b": 1,
+     "n_shared": 36,
+     "jaccard": 0.968421052631579,
+     "union_levels": [
+      8.0,
+      10.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      32.0,
+      40.0,
+      48.0,
+      64.0
+     ],
+     "union_size": 95,
+     "cert_union": 0.0,
+     "cert_a": 0.004,
+     "cert_b": 0.0024764735017335313,
+     "pass_union": false,
+     "pass_a": true,
+     "pass_b": true
+    },
+    {
+     "src": "mm-bkn",
+     "parent": 114,
+     "a": 0,
+     "b": 2,
+     "n_shared": 50,
+     "jaccard": 0.968421052631579,
+     "union_levels": [
+      8.0,
+      10.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      32.0,
+      40.0,
+      48.0,
+      64.0
+     ],
+     "union_size": 95,
+     "cert_union": 0.0,
+     "cert_a": 0.004,
+     "cert_b": 0.0,
+     "pass_union": false,
+     "pass_a": true,
+     "pass_b": false
+    },
+    {
+     "src": "mm-bkn",
+     "parent": 114,
+     "a": 1,
+     "b": 2,
+     "n_shared": 37,
+     "jaccard": 0.9157894736842105,
+     "union_levels": [
+      8.0,
+      10.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      32.0,
+      40.0,
+      48.0,
+      64.0
+     ],
+     "union_size": 95,
+     "cert_union": 0.0,
+     "cert_a": 0.0024764735017335313,
+     "cert_b": 0.0,
+     "pass_union": false,
+     "pass_a": true,
+     "pass_b": false
+    },
+    {
+     "src": "mm-bkn",
+     "parent": 216,
+     "a": 0,
+     "b": 1,
+     "n_shared": 44,
+     "jaccard": 1.0,
+     "union_levels": [
+      8.0,
+      10.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      32.0,
+      40.0,
+      48.0,
+      64.0
+     ],
+     "union_size": 68,
+     "cert_union": 0.009569377990430622,
+     "cert_a": 0.0,
+     "cert_b": 0.003593429158110883,
+     "pass_union": true,
+     "pass_a": false,
+     "pass_b": true
+    }
+   ]
+  }
+ }
+}
