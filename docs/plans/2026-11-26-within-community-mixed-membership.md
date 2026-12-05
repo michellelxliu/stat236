@@ -255,6 +255,43 @@ not rerun. Code (neuron-communities): `scripts/mm/causal_prep.py`, `neuron_commu
 - **Dry run (12-04, Cannon login node, pilot candidates, fake screen with 40% explained, fake noise outcomes):** prep
   2 min / 1.9 GB, 9.0M rows over 126k prompts, 42.8k distinct sets; aggregate 85 s / 0.8 GB; 0 pairs pass on noise.
 
+## Causal test v2.2: dose-response over the shared region (DRAFT 2026-12-05, not reviewed, not built)
+
+Michelle (12-05, side chat): add a dose-response curve instead of relying on the 0.2 membership cutoff, and use it to
+test the **near-overlaps** that cutoff missed. Pre-stated secondary analysis: v2.1's primary result at 0.2 is unchanged and
+reported as is. Runs after Tier 0 as its own stage and output directory (`shared_dose_v1`, own design tag); reuses stage
+1 (candidates, assignments, certified windows), the neuron means, the exclusivity rows and the sibling prompts.
+
+- **Sharedness.** For stable components A, B of one parent (Method 1 reference fit), each neuron's sharedness is
+  min(share_A, share_B), with the same 5%-of-max weight floor as membership. Neurons of A ∪ B are ranked by it; dose d is
+  the top-d set S_d (S_d ⊂ S_{d+1}). v2.1's S is the dose where sharedness falls below 0.2.
+- **Pairs.** Method 1: every pair of stable components whose top sharedness is ≥ 0.05 (fit_all_v2: 1,126 pairs vs 898 at
+  0.2; shuffle null 7 vs 6). Near-overlap pairs (top sharedness in [0.05, 0.2)) are reported separately from v2.1's pairs.
+  Method 2: sharedness ≥ 0.1 holds for 98% of stable pairs, so a floor selects nothing; Method 2 gets the dose ordering
+  inside its existing v2.1 pairs only.
+- **Doses.** d ∈ {1, 2, 4, 8, 16, ...} up to half of the smaller side's private pool. The private pool at dose d is
+  X \ S_d, so the matched draws never overlap the dose set.
+- **Rows per dose and side (X ∈ {A, B}).** T2: ablate S_d, and 9 matched private draws (popularity and layer, as v2.1;
+  19 at the key doses below). T1: keep X \ S_d, with the same draws. Mean-ablation only (zero-ablation at the key doses).
+  Specificity-ordered control: the same doses with neurons ranked by share_X − share_Y (most X-specific first).
+- **Discovery / confirmation split (fixes v2.1 limit B5 for this analysis).** Each pair's X-exclusive prompts are split
+  at random in half. Discovery half: the full curve; per pair, the chosen dose d* = the dose with the largest T2 gap
+  whose T1 gap is positive. Confirmation half: v2.1's primary criterion (T1, T2 with 19 fresh draws, floors F1, F2) at
+  S_{d*}. Only the confirmation result is evidence; the discovery curves are reported as description.
+- **Pre-stated summaries.** Per pair: the gap curves (T1, T2) with the specificity control; the T2 gap at d = 1, 4 and
+  d*; confirmation pass/fail. Across pairs: share confirmed, by group (v2.1 pairs, near-overlap pairs), Benjamini-Hochberg
+  at 0.05 over the confirmation p-values of each group.
+- **Control for near-overlaps.** Random covers exist only at 0.2. Soft-cover control: within each parent, permute the
+  neurons' share vectors (keeps the sharedness distribution, randomizes which neurons are shared), rebuild pairs and
+  doses, run the same split. Real minus control with the parent-cluster bootstrap.
+- **Limits.** A and B themselves are still defined at the 0.2 cutoff (only S varies). Halving the prompts leaves fewer
+  testable pairs (≥ 5 exclusive prompts per side and half). The discovery rule for d* is a choice; it is fixed here before
+  any data.
+- **Cost (estimate, unmeasured).** Each dose adds about the S-and-draws part of v2.1's rows; ~6 doses with 9 draws is
+  ~3× that part per pair, on the Tier 0 parents first. GPU only for the shared stage.
+- **Open before building:** adversarial review of this section (as for v2.1); whether near-overlap pairs need their own
+  stage-1 screening (their A and B are already candidates, so probably not).
+
 ## Increments (each one reviewed before the next)
 
 | # | What | Where | Output |
