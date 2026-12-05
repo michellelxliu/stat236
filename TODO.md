@@ -29,6 +29,12 @@ Running to-do list (newest first within each section). Detail lives in the linke
   shows real = random (T2 +0.0007 [-0.079, 0.082]). results/causal_pilot_L24/joint_v1/, OSCARS_WORK "Causal results: joint_v1 pilot".
   Tier 1 runs joint_v1 after v2.1 (user, 12-05) via causal_tier1/driver.env; gpu_test resubmitted as 66281371.
   User 12-05: keep Tier 1 joint_v1 as is (no sub-span joint sufficiency).
+- 2026-12-05 — consistency_v1 (Michelle: test consistency + sufficiency per Li & Subramani 2026, arXiv:2605.08348;
+  hypothesis: inconsistent circuits = union of subcircuits consistent within subtypes) DONE, CPU only (test 66398386,
+  13 min). Parents inconsistent (Reuse@20 0.07); splitting their prompts by sub-communities raises Reuse beyond random
+  covers (+0.07 Method 1, +0.13 Method 2) but subtype Reuse stays 0.25/0.38; on subtype prompts the parent is certified
+  more often than the sub-community. `results/consistency_v1/`, index `blob_index/full_v1_mm_consistency_v1.json`.
+  OPEN (needs Michelle's go): GPU sufficiency test of the subtype cores vs parent core vs size-matched random subsets.
 - 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) DONE (Tier 1 comparison added 12-05).
   2,283 threshold clusters in 231 of Tier 1's parents, prompt cap 200 (DEVIATION for the deadline; Tier 1 2,000/500),
   444k pairs / 326k prompts, 24 layers; gpu_test 66267963 (4 slices, 7 h 47 min). Certified 3,414 pairs (0.8%) over

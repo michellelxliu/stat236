@@ -452,3 +452,19 @@ slices, 7 h 47 min. Full tables: `results/causal_thr/threshold_causal.md`; summa
   a set that passes where its parts fail.
   Tables: `results/causal_thr/vs_tier1/threshold_causal.md`.
 
+
+## Consistency and the union-of-subcircuits test (2026-12-05, `consistency_v1`)
+
+Following Li & Subramani (2026, arXiv:2605.08348): Reuse@P = mean share of a prompt's active members that lie in the
+set's consensus core (members active on >= P of the set's matched held-out prompts). CPU only, all 233 Tier 1 parents.
+
+- **Parents are inconsistent:** Reuse@20 median 0.07 (a prompt activates 6% of its parent).
+- **Sub-communities beat size-matched random covers, modestly:** Reuse@20 0.68 vs 0.54 (Method 1), 0.52 vs 0.46 (Method 2).
+- **Union of subcircuits, partly:** grouping a parent's prompts by its sub-communities raises Reuse@20 by +0.13 / +0.27,
+  against +0.06 / +0.14 for random covers (excess +0.068 [0.060, 0.076] and +0.129 [0.122, 0.137]); random prompt groups
+  give 0, prompt source +0.02. But within a subtype Reuse is still only 0.25 / 0.38.
+- **Sufficiency:** prompts that agree with a set's core pass more often (Method 1: 0.26% to 2.2%), but more consistent
+  sets do not pass more. On a subtype's prompts the parent is certified more often than that subtype's sub-community
+  (Method 1: 854 vs 541 of 16,906), a comparison that favours the larger set.
+
+Details and caveats: `results/consistency_v1/README.md`.
