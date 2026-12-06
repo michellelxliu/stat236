@@ -1,0 +1,65 @@
+{
+ "settings": {
+  "world": "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/causal_tier1/world",
+  "x_dir": "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/x_v1",
+  "out": "/n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/subtype_suff/world",
+  "families": "mm-hpf,mm-bkn",
+  "n": 20,
+  "min_fit": 100,
+  "P": 0.2,
+  "draws": 2,
+  "max_layers": 24,
+  "parents": "",
+  "seed": 0,
+  "count_only": false
+ },
+ "stats": {
+  "mm-hpf_parents": 126,
+  "mm-hpf_subtypes": 338,
+  "mm-bkn_parents": 229,
+  "mm-bkn_subtypes": 1305,
+  "mm-hpf_parents_lt2_subtypes": 64
+ },
+ "candidates": 6966,
+ "pairs": 337560,
+ "prompts": 32264,
+ "pairs_per_prompt": 10.462434911976196,
+ "subspan_rows": 11931020,
+ "pairs_over_max_layers": 15140,
+ "by_role": {
+  "st-parent": {
+   "candidates": 230,
+   "pairs": 32860,
+   "median_size": 95.0
+  },
+  "st-core": {
+   "candidates": 1643,
+   "pairs": 182700,
+   "median_size": 6.0
+  },
+  "st-sub": {
+   "candidates": 1643,
+   "pairs": 32860,
+   "median_size": 21.0
+  },
+  "st-rand": {
+   "candidates": 3286,
+   "pairs": 65720,
+   "median_size": 6.0
+  },
+  "st-pcore": {
+   "candidates": 162,
+   "pairs": 23420,
+   "median_size": 2.0
+  }
+ },
+ "estimate_slice_hours": {
+  "necessity": 2.6886666666666668,
+  "subspan": 11.93102,
+  "total": 14.619686666666666,
+  "rates": {
+   "subspan_rows_per_h": 1000000.0,
+   "necessity_prompts_per_h": 12000
+  }
+ }
+}

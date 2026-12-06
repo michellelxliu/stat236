@@ -71,4 +71,6 @@ within their subtypes, and they pass the causal screen less often than the whole
 - Sufficiency was measured only on necessary pairs (Tier 1's screen). A direct test: run sufficiency (and necessity
   against a capacity-matched random control, the paper's Eq. 5) for the subtype cores S_20^k on their subtype's prompts
   vs the parent core and size-matched random subsets of the parent, on GPU (gpu_test; size from Tier 1's throughput).
+  **Done 2026-12-06: `results/subtype_suff_v1/`** (subtype cores are specific, beating matched random sets and the other
+  subtypes' cores, but rarely sufficient: 2.7% vs 6.4% for the sub-community and 6.7% for the parent).
 - Specificity (the paper's other property) is not tested here.

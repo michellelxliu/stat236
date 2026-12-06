@@ -1,0 +1,61 @@
+Node: holygpu7c26204.rc.fas.harvard.edu  Cores: 28  Mem: 204800M
+Sat Dec  5 23:07:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-40GB          On  |   00000000:31:00.0 Off |                   On |
+| N/A   30C    P0             88W /  400W |     203MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-SXM4-40GB          On  |   00000000:4B:00.0 Off |                   On |
+| N/A   30C    P0             91W /  400W |     203MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  0    1   0   0  |             102MiB / 20096MiB    | 42      0 |  3   0    2    0    0 |
+|                  |               0MiB / 12199MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+|  0    2   0   1  |             102MiB / 20096MiB    | 42      0 |  3   0    2    0    0 |
+|                  |               0MiB / 12199MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+|  1    1   0   0  |             102MiB / 20096MiB    | 42      0 |  3   0    2    0    0 |
+|                  |               0MiB / 12199MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+|  1    2   0   1  |             102MiB / 20096MiB    | 42      0 |  3   0    2    0    0 |
+|                  |               0MiB / 12199MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+driver.env: AGG_NEC_ARGS=--subspan-all 
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-7e0034df-7411-5790-660e-76fe372abf11)
+  MIG 3g.20gb     Device  0: (UUID: MIG-77a5715f-ca7e-514d-a3a9-71fcbc48b06a)
+  MIG 3g.20gb     Device  1: (UUID: MIG-1bd2901c-bfc6-574e-9a8d-0a0c8d18838b)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-5bc21274-f00e-dbaf-09a4-512995a8c3dc)
+  MIG 3g.20gb     Device  0: (UUID: MIG-8bc77f8c-6c15-5f88-9fb3-2c008f3e9c84)
+  MIG 3g.20gb     Device  1: (UUID: MIG-105c943d-bab3-5532-9c4c-8a150c1c93fa)
+job 66527860: 4 devices, 64 shards per stage (shared: 64), run /n/netscratch/hoffman_lab/Lab/michelleliu/stat236/full_v1_mm/subtype_suff
+assignments ready after 0 s
+worker 0: worker 0: all stages done
+worker 1: worker 1: all stages done
+worker 2: worker 2: all stages done
+worker 3: worker 3: all stages done
+marker agg_nec.done
+marker agg_sub.done
+MM_CAUSAL_GPU_END

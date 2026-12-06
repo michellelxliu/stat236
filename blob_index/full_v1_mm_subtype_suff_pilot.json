@@ -1,0 +1,200 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/agg_nec/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/agg_nec.done",
+  "bytes": 0,
+  "md5_b64": "1B2M2Y8AsgTpgAmY7PhCfg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/agg_sub/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/agg_sub.done",
+  "bytes": 0,
+  "md5_b64": "1B2M2Y8AsgTpgAmY7PhCfg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/necessity.0/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/necessity.1/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/subspan.0/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/claims/subspan.1/owner",
+  "bytes": 9,
+  "md5_b64": "5qjmclCvBRR+Qtyz/1TkIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/driver.env",
+  "bytes": 27,
+  "md5_b64": "aFJnYaG0Mg5/Vk4xfTapVA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/logs/necessity_0.log",
+  "bytes": 713,
+  "md5_b64": "S9wuYDDW80LmAFVaaO0YWg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/logs/necessity_1.log",
+  "bytes": 713,
+  "md5_b64": "GyKfHGUrLl+REl0VRl7zBw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/logs/subspan_0.log",
+  "bytes": 1013,
+  "md5_b64": "qjD48osbzOOKTiUZQ0qGsg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/logs/subspan_1.log",
+  "bytes": 1013,
+  "md5_b64": "uwe9Tqhv2s4o0qcXLRSy+w==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/report/subtype_suff.md",
+  "bytes": 6648,
+  "md5_b64": "n4IUocNYgbXTU76jCUcdGQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/report/subtype_suff_summary.json",
+  "bytes": 16236,
+  "md5_b64": "LqrPNlWRVSLitNOHfE3avw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/assignments/pairs.npz",
+  "bytes": 3494,
+  "md5_b64": "dY+7b9be7P4SaGO+L1S1rw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/candidates/candidates.json.gz",
+  "bytes": 4027,
+  "md5_b64": "nL2sYa2RldQ+cIH1mY3g/w==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/dedup_kept.npz",
+  "bytes": 1480654,
+  "md5_b64": "5Vil8K6ECVLxDJI+41mhqA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/design.json",
+  "bytes": 1335,
+  "md5_b64": "zXLI7XZ7q+aAxF5HHVHZpA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/layer_necessity/layer_necessity.npz",
+  "bytes": 15483,
+  "md5_b64": "X4H9PiYAoZ9VawV6gqGojA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/manifest.npz",
+  "bytes": 5756306,
+  "md5_b64": "CBz7t+bjgugTqAHbRUdZMQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/meta.json",
+  "bytes": 1494,
+  "md5_b64": "5/z1CyA5c3+NqvdQl5koVA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/necessity/nec_shard000.npz",
+  "bytes": 11296,
+  "md5_b64": "jxnHAxFx10hcG71MDqD1bg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/necessity/nec_shard001.npz",
+  "bytes": 11477,
+  "md5_b64": "tI/etnP8X93qilMcEXyWSA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/screen/kl_drop.npy",
+  "bytes": 19728,
+  "md5_b64": "ZB86/CxEg7PueaNARbwn5w==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/screen/meta.json",
+  "bytes": 93,
+  "md5_b64": "v5G5xM8KHo02ODP6r5RdDw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/screen/ns_results.npz",
+  "bytes": 31913,
+  "md5_b64": "/EG5BmkWT9tjIdrq4TNGjw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/screen/subspan.npz",
+  "bytes": 5910,
+  "md5_b64": "So7LczACsROW3KEn88WuFg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/screen/subspan_table.json.gz",
+  "bytes": 12344,
+  "md5_b64": "bHdnv/4Gl26VYh5kWW9aLg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/subspan/pairs.npz",
+  "bytes": 39706,
+  "md5_b64": "o1JbgIFSG6X190fBFhPQqQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/subspan/rows_sorted.npz",
+  "bytes": 3025982,
+  "md5_b64": "/j9+1nSOmVsnZc1L6VmJBQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/subspan/subspan_shard000.npz",
+  "bytes": 329382,
+  "md5_b64": "29MbmqnsTYV3Mhk1A0o8eQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_suff_pilot/world/subspan/subspan_shard001.npz",
+  "bytes": 341722,
+  "md5_b64": "62cMQZH8RPOYW574X7ujWQ==",
+  "verified": true
+ }
+]

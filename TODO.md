@@ -42,13 +42,11 @@ Running to-do list (newest first within each section). Detail lives in the linke
   13 min). Parents inconsistent (Reuse@20 0.07); splitting their prompts by sub-communities raises Reuse beyond random
   covers (+0.07 Method 1, +0.13 Method 2) but subtype Reuse stays 0.25/0.38; on subtype prompts the parent is certified
   more often than the sub-community. `results/consistency_v1/`, index `blob_index/full_v1_mm_consistency_v1.json`.
-  NEXT: GPU subtype-sufficiency test SIZED 12-05 (`scripts/mm/subtype_suff_prep.py`, sizing in Cannon
-  $WORK/full_v1_mm/subtype_suff_sizing/n{20,40}/design.json): n=20 prompts/subtype -> 338k pairs, 32k prompts, 11.9M
-  sub-span rows, ~15 MIG-slice-h; n=40 ~29. Michelle: "Wait for gpu_test". RUNNING 12-06 at n=20:
-  pilot gpu_test 66523575 DONE (10 min; 4,900 pairs; --subspan-all works; 0.96M rows/slice-h, 10k nec prompts/slice-h).
-  Full run gpu_test 66527860 (RUN_NAME=subtype_suff, 4 slices, SHARDS=64, 8 h limit; est ~4.5 h). Note: plain
-  sufficiency is layer-footprint confounded (2-neuron sets pass 88%), so compare own core vs layer-matched rand.
-  Then: analysis, README/COMMANDS in results/subtype_suff_v1, Blob, OSCARS_WORK.
+  GPU subtype-sufficiency test DONE 12-06 (results/subtype_suff_v1/README.md; Michelle: "Wait for gpu_test"):
+  gpu_test 66527860 (4 slices, 4 h 16 min; pilot 66523575), 1,643 subtypes, 337,560 pairs. Own subtype core (6 neurons)
+  beats layer-matched random, other subtypes' cores and the parent core (layer-necessary sufficiency 2.7% vs 0.5-0.9%;
+  certified 0.4% vs 0.1%) but is rarely sufficient; sub-community 6.4%, parent 6.7% (12.2% within 24 layers). Blob
+  full_v1_mm/subtype_suff*/ verified. Possible follow-up: lower P (bigger cores), parents over 24 layers.
 - 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) DONE (Tier 1 comparison added 12-05).
   2,283 threshold clusters in 231 of Tier 1's parents, prompt cap 200 (DEVIATION for the deadline; Tier 1 2,000/500),
   444k pairs / 326k prompts, 24 layers; gpu_test 66267963 (4 slices, 7 h 47 min). Certified 3,414 pairs (0.8%) over

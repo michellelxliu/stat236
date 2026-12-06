@@ -506,3 +506,22 @@ set's consensus core (members active on >= P of the set's matched held-out promp
   (Method 1: 854 vs 541 of 16,906), a comparison that favours the larger set.
 
 Details and caveats: `results/consistency_v1/README.md`.
+
+## Subtype sufficiency of the subcircuits (2026-12-06, `subtype_suff_v1`, GPU)
+
+This tests the second half of the union hypothesis directly. For 1,643 subtypes (prompts of a γ = 32 parent grouped by
+its sub-communities; 338 Method 1, 1,305 Method 2), the subtype's own consensus core S^k (median 6 neurons, P = 20%)
+was tested on 20 of its own held-out prompts. Controls on the same prompts: layer- and size-matched random subsets of
+the parent, the other subtypes' cores, the parent core, the sub-community and the whole parent. Necessity and
+sub-span sufficiency were measured for every pair (gpu_test, 4 slices, 4 h 16 min, 337,560 pairs).
+
+- **Specific:** on the screen's sufficiency (best sub-span with layer-necessary hubs), the own core passes 2.7% against
+  0.5% for random, 0.9% for the other subtypes' cores and 0.9% for the parent core. Paired over subtypes: +2.1 [1.8,
+  2.5], +1.7 [1.4, 2.1] and +2.2 [1.7, 2.7] points. Certified: 0.4% against 0.1%. Same in both methods.
+- **Not sufficient alone:** the sub-community (21 neurons) passes 6.4% and the parent 6.7% (12.2% for parents within 24
+  layers). The own core is 3.7–4.0 points below both.
+- Plain full-span sufficiency is driven by layer footprint (2–3-neuron parent cores 87%, parents 1%). Only the matched
+  random baseline makes it comparable (own core 70.6% against 68.3%).
+
+Reading: each subtype uses its own subcircuit more than chance and more than the other subtypes' subcircuits, but
+behaviour is carried by larger sets. Details: `results/subtype_suff_v1/README.md`.
