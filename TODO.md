@@ -39,8 +39,11 @@ Running to-do list (newest first within each section). Detail lives in the linke
   more often than the sub-community. `results/consistency_v1/`, index `blob_index/full_v1_mm_consistency_v1.json`.
   NEXT: GPU subtype-sufficiency test SIZED 12-05 (`scripts/mm/subtype_suff_prep.py`, sizing in Cannon
   $WORK/full_v1_mm/subtype_suff_sizing/n{20,40}/design.json): n=20 prompts/subtype -> 338k pairs, 32k prompts, 11.9M
-  sub-span rows, ~15 MIG-slice-h; n=40 ~29. gpu_test both slots held by Tier 2 (66396008/66396035). Waiting on Michelle:
-  wait for a gpu_test slot vs charged gpu_requeue.
+  sub-span rows, ~15 MIG-slice-h; n=40 ~29. Michelle: "Wait for gpu_test". RUNNING 12-06 at n=20:
+  pilot gpu_test 66523575 DONE (10 min; 4,900 pairs; --subspan-all works; 0.96M rows/slice-h, 10k nec prompts/slice-h).
+  Full run gpu_test 66527860 (RUN_NAME=subtype_suff, 4 slices, SHARDS=64, 8 h limit; est ~4.5 h). Note: plain
+  sufficiency is layer-footprint confounded (2-neuron sets pass 88%), so compare own core vs layer-matched rand.
+  Then: analysis, README/COMMANDS in results/subtype_suff_v1, Blob, OSCARS_WORK.
 - 2026-12-05 — causal_thr (prompt v2, professor's 12-04 threshold-hierarchy suggestion) DONE (Tier 1 comparison added 12-05).
   2,283 threshold clusters in 231 of Tier 1's parents, prompt cap 200 (DEVIATION for the deadline; Tier 1 2,000/500),
   444k pairs / 326k prompts, 24 layers; gpu_test 66267963 (4 slices, 7 h 47 min). Certified 3,414 pairs (0.8%) over
