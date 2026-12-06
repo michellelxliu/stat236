@@ -3,7 +3,12 @@
 Running to-do list (newest first within each section). Detail lives in the linked files.
 
 ## Ongoing
-- 2026-12-05 — Causal test Tier 2 (user: "Start Tier 2 on gpu_test"). `RUN_NAME=causal_tier2` = the parents Tier 1 did
+- 2026-12-05 — DONE 2026-12-06 07:16 UTC: Causal test Tier 2 (user: "Start Tier 2 on gpu_test").
+  Resubmitted as gpu_test 66515360 after the first two jobs hit 12 h (second slot held by other sessions). v2.1: 0 shared
+  of 97 testable real pairs (mm-bkn 0/69, mm-hpf 0/28) vs random 0/165; mm-hpf S does less per neuron than random.
+  joint_v1 gated: 1 testable mm-bkn pair, shared (parent 351); Tier 1's pooled +0.205 lead does not replicate (+0.055
+  [-0.080, 0.183]). Ungated: mm-bkn per-neuron T2 real - random +0.052 [0.024, 0.084] (exploratory). results/causal_tier2/,
+  blob_index/full_v1_mm_causal_tier2*.json, OSCARS_WORK "Causal results: Tier 2". Original entry: `RUN_NAME=causal_tier2` = the parents Tier 1 did
   not cover that have sub-community pairs (772 of 4,066 parents <= 64 neurons; list in Cannon
   full_v1_mm/tier2_rest_parents.txt); Tier 1 settings (draws 3, CAP 200, assign 500/2000, 24 layers, joint_v1) so
   Tier 1 + Tier 2 = every parent with a pair. CPU inputs on `test` 66394041 (submitted 15:10 UTC). Then drop nested

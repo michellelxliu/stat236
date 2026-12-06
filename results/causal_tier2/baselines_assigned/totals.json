@@ -1,0 +1,40 @@
+{
+ "parents": 772,
+ "draws": 10,
+ "totals": {
+  "nested_leiden": {
+   "unique": 1503936.0,
+   "per_set_total": 3628243.0
+  },
+  "mm-hpf": {
+   "unique": 1168789.0,
+   "per_set_total": 1437385.0
+  },
+  "mm-hpf_private": {
+   "unique": 1012770.0,
+   "per_set_total": 1146824.0
+  },
+  "mm-hpf_random": {
+   "unique": 955827.5999999997,
+   "per_set_total": 1254202.4000000004
+  },
+  "mm-bkn": {
+   "unique": 942133.0,
+   "per_set_total": 1835107.0
+  },
+  "mm-bkn_private": {
+   "unique": 330898.0,
+   "per_set_total": 374795.0
+  },
+  "mm-bkn_random": {
+   "unique": 855653.5999999999,
+   "per_set_total": 1837470.2999999998
+  },
+  "parent_itself": {
+   "unique": 2010631.0
+  },
+  "mm-hpf_theta": {
+   "unique": 8955155.0
+  }
+ }
+}

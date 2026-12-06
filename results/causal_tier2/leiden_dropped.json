@@ -1,0 +1,1 @@
+{"date": "2026-12-05", "reason": "as Tier 1 (user 12-04): drop nested-Leiden from GPU stages (shared test does not use them)", "pairs_before": 14326173, "pairs_after": 11173385, "prompts_after": 833255}
