@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from token_categories import category
+
 ROOT = Path(__file__).resolve().parent
 rng = np.random.default_rng(5)
 
@@ -130,17 +132,46 @@ if tok and cat:
               "; ".join(f"{a} vs {b_} ({n})" for (a, b_), n in pairs.most_common(8)), "",
               "| bridge | parent | top categories, X | top categories, Y | top tokens, X | top tokens, Y |",
               "|---|---|---|---|---|---|"] + rows
-    lost = Counter()
+    lost, same_top = Counter(), Counter()
     for k in tb:
         if k in surv or k not in cb:
             continue
         r = cb[k]
         h = r["halves"]
         why = ("too few contexts" if any(min(x["nA"], x["nB"]) < 10 for x in h) else
-               "one side dominates" if any(x["share"] < 0.2 for x in h) else "same categories on both sides")
+               "one side dominates" if any(x["share"] < 0.2 for x in h) else
+               "category distributions not different enough (excess TV or p)")
         lost[why] += 1
-    lines += ["", "Why the other token-level passes fail on categories: " + ", ".join(f"{k} {v}" for k, v in lost.items())]
+        t = tb[k]
+        same_top[category(t["top_A"][0][0]) == category(t["top_B"][0][0])] += 1
+    lines += ["", "Why the other token-level passes fail on categories: " + ", ".join(f"{k} {v}" for k, v in lost.items()) +
+              f". Of these, {same_top[True]} have the same category for the top next token on both sides "
+              f"(e.g. `^` vs `_`, both math symbols) and {same_top[False]} have different ones."]
     out["E4_lost_reasons"] = dict(lost)
+    out["E4_lost_same_top_category"] = dict(same=same_top[True], different=same_top[False])
+
+# Attribution comparability of passing units (as purpose_screen.test_unit / purpose_bridge.py), baseline only
+if tok:
+    sel = select(tok, 2)
+    ac = {}
+    for k, rows in sel.items():
+        pz = [r for r in rows if passes(r, 0.25)]
+        ac[k] = float(np.mean([r["attr_comparable"] for r in pz])) if pz and "attr_comparable" in pz[0] else None
+    orig = {"bridge": 0.49, "non_bridge": 0.45, "shuffled": 0.44, "popularity": 0.75}
+    fmt = lambda v: "–" if v is None else f"{v:.2f}"
+    lines += ["", "**Attribution comparable** (baseline passes; median attribution on the smaller side ≥ 0.5 × the "
+              "larger side, as in the original screen): " +
+              "; ".join(f"{k} {fmt(ac[k])} (original {orig[k]:.2f})" for k in orig) +
+              ". Shuffled draws differ between the scripts (seed 11 vs 3), so that row is not a like-for-like "
+              "reproduction."]
+    out["attr_comparable_baseline"] = ac
+
+lines += ["", "**E4 rule fix (2026-12-07).** The first E4 run labelled any class without an ASCII letter or digit as "
+          "punctuation, so 18,570 classes whose only letters or digits are non-ASCII (é, π, я, 土, ...) were "
+          "punctuation. The pre-registered rule is \"no letter or digit characters\"; the code now uses `str.isalnum` "
+          "(Unicode), so those classes fall to \"other\". The E4 row and survivor table above are from the corrected "
+          "run. Compared with the first run, only the shuffled count changed (117 to 118 of 13,760); bridge 50/688, "
+          "non-bridge 23/438, popularity 3/688, the gap +2.0 [-0.6, +4.8] and the 36 survivors are unchanged."]
 
 md = "\n".join(lines) + "\n"
 (ROOT / "out/bridge_robust.md").write_text(md, encoding="utf-8")

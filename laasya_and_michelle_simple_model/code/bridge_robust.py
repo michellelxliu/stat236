@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import gzip
 import json
-import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -16,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 import purpose_screen as ps
+from token_categories import category
 
 ROOT = Path(__file__).resolve().parent
 W = ROOT / "blobs/full_v1_mm/causal_thr/world"
@@ -27,44 +27,6 @@ B_MAX, N_SHUF, N_PERM = 3, 20, 200
 rng = np.random.default_rng(11)
 
 PRE = json.loads((ROOT / "out/bridge_robust_prereg.json").read_text(encoding="utf-8"))
-
-
-def category(name: str) -> str:
-    s = name
-    if s == "<sp>" or (s and re.fullmatch(r"(\\[ntr])+", s)):
-        return "whitespace"
-    if re.fullmatch(r"[0-9]+([.,][0-9]+)?", s):
-        return "digits"
-    numw = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
-            "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
-            "million billion trillion first second third fourth fifth sixth seventh eighth ninth tenth").split()
-    if s in numw:
-        return "number words"
-    cal = ("january february march april may june july august september october november december jan feb mar apr "
-           "jun jul aug sep sept oct nov dec monday tuesday wednesday thursday friday saturday sunday").split()
-    if s in cal:
-        return "calendar"
-    latex = ("frac mathbb mathrm mathcal mathbf sqrt cdot cdots ldots times infty partial alpha beta gamma delta "
-             "epsilon theta lambda sigma omega mu pi sum prod int lim leq geq neq approx").split()
-    if s == "\\" or re.fullmatch(r"\\[a-z]+", s) or s in latex:
-        return "latex"
-    if s and re.fullmatch(r"[$^_{}=+*/<>|&~\\]+", s) and re.search(r"[$^_{}=+*/<>|~]", s):
-        return "math symbols"
-    if not re.search(r"[0-9a-z]", s):
-        return "punctuation"
-    pron = ("i me my mine myself you your yours yourself yourselves he him his himself she her hers herself it its "
-            "itself we us our ours ourselves they them their theirs themselves 's").split()
-    if s in pron:
-        return "pronouns"
-    suf = "ing ed s es er ers est ly tion tions ment ments ness able ible al ally ive ous ful less ity ize ise ized ised".split()
-    if s in suf:
-        return "suffix pieces"
-    fw = ("the a an of in on at to for with by from into about and or but nor as that which who whom whose this these "
-          "those is are was were be been being am has have had do does did not no if then than so there here will "
-          "would can could should may might must").split()
-    if s in fw:
-        return "function words"
-    return "other"
 
 
 if LABELS == "category":
@@ -101,6 +63,10 @@ def test(n, cA, cB):
         top = lambda m: sorted(((LAB_NAMES[k], int(c)) for k, c in zip(*np.unique(lab_of(F[m]), return_counts=True))),
                                key=lambda t: -t[1])[:4]
         out["top_A"], out["top_B"] = top(inA), top(inB)
+        v = ps.vals(n)
+        ma, mb = float(np.median(v[inA])), float(np.median(v[inB]))
+        out.update(attr_A=ma, attr_B=mb, attr_ratio=min(ma, mb) / max(ma, mb),
+                   attr_comparable=bool(min(ma, mb) / max(ma, mb) >= 0.5))
     return out
 
 

@@ -11,7 +11,7 @@ Rules: `bridge_robust_prereg.json` (written before running). The 172 merges ente
 | bridges per side b = 3 | 10.0% [7.6%, 12.6%] (95/947) | 2.3% [0.8%, 3.9%] (12/525) | 1.1% [0.7%, 1.6%] (213/18940) | 0.5% [0.1%, 1.1%] (5/947) | +7.7 [+5.5, +10.1] | +8.9 [+6.8, +11.1] |
 | margin 0.15 | 16.9% [13.4%, 20.1%] (116/688) | 8.0% [5.4%, 10.7%] (35/438) | 2.7% [1.9%, 3.6%] (377/13760) | 1.0% [0.3%, 2.0%] (7/688) | +8.9 [+5.3, +12.5] | +14.1 [+11.1, +17.1] |
 | margin 0.35 | 6.2% [4.1%, 8.4%] (43/688) | 1.8% [0.5%, 3.7%] (8/438) | 0.6% [0.3%, 1.0%] (84/13760) | 0.1% [0.0%, 0.4%] (1/688) | +4.4 [+2.4, +6.7] | +5.6 [+3.8, +7.9] |
-| E4: categories (c = 2, b = 2, margin 0.25) | 7.3% [4.7%, 10.2%] (50/688) | 5.3% [2.6%, 7.9%] (23/438) | 0.9% [0.4%, 1.4%] (117/13760) | 0.4% [0.0%, 1.2%] (3/688) | +2.0 [-0.6, +4.8] | +6.4 [+4.1, +8.9] |
+| E4: categories (c = 2, b = 2, margin 0.25) | 7.3% [4.7%, 10.2%] (50/688) | 5.3% [2.6%, 7.9%] (23/438) | 0.9% [0.4%, 1.4%] (118/13760) | 0.4% [0.0%, 1.2%] (3/688) | +2.0 [-0.6, +4.8] | +6.4 [+4.0, +8.9] |
 
 **E4: token-level bridge passes that also pass on categories:** 36 of 73.
 
@@ -21,26 +21,26 @@ Most common category pair among survivors (top category on each side): other vs 
 |---|---|---|---|---|---|
 | L20#1257 | 5 | punctuation 945, function words 302 | function words 1481, punctuation 895 | `,` 744, `and` 173 | `and` 930, `,` 640 |
 | L25#3161 | 14 | whitespace 180, calendar 178 | function words 172, other 58 | `<sp>` 179, `the` 45 | `on` 66, `in` 29 |
-| L26#2808 | 14 | calendar 925, other 64 | whitespace 354, function words 58 | `september` 76, `may` 74 | `<sp>` 353, `the` 40 |
+| L26#2808 | 14 | calendar 925, other 65 | whitespace 354, function words 58 | `september` 76, `may` 74 | `<sp>` 353, `the` 40 |
 | L27#8941 | 14 | calendar 533, whitespace 80 | whitespace 228, function words 57 | `<sp>` 76, `february` 54 | `<sp>` 226, `the` 47 |
 | L16#2616 | 19 | whitespace 806, punctuation 587 | punctuation 391, other 290 | `\n` 790, `.` 243 | `.` 251, `\n` 94 |
 | L24#8046 | 19 | whitespace 567, punctuation 106 | punctuation 378, other 361 | `\n` 553, `.` 34 | `.` 235, `\n` 104 |
-| L22#2755 | 20 | function words 883, other 468 | punctuation 855, function words 754 | `but` 305, `and` 179 | `.` 460, `and` 442 |
-| L3#430 | 24 | whitespace 428, other 276 | other 281, punctuation 96 | `<sp>` 422, `\` 59 | `<sp>` 36, `frac` 22 |
-| L25#7923 | 24 | whitespace 525, other 125 | digits 131, other 73 | `<sp>` 525, `b` 19 | `\` 44, `1` 41 |
-| L8#1331 | 26 | whitespace 65, other 13 | other 112, whitespace 13 | `\n` 64, `:` 4 | `external` 26, `links` 17 |
+| L22#2755 | 20 | function words 883, other 469 | punctuation 855, function words 754 | `but` 305, `and` 179 | `.` 460, `and` 442 |
+| L3#430 | 24 | whitespace 428, other 283 | other 285, punctuation 92 | `<sp>` 422, `\` 59 | `<sp>` 36, `frac` 22 |
+| L25#7923 | 24 | whitespace 525, other 130 | digits 131, other 73 | `<sp>` 525, `b` 19 | `\` 44, `1` 41 |
+| L8#1331 | 26 | whitespace 65, other 13 | other 113, whitespace 13 | `\n` 64, `:` 4 | `external` 26, `links` 17 |
 | L2#594 | 26 | whitespace 94, other 39 | other 49, digits 8 | `\n` 93, `to` 22 | `external` 24, `\n` 5 |
-| L16#3755 | 26 | whitespace 176, other 42 | other 396, digits 33 | `\n` 174, `external` 11 | `references` 96, `external` 65 |
-| L25#5369 | 27 | other 290, latex 286 | latex 212, math symbols 185 | `frac` 93, `left` 52 | `\` 211, `<sp>` 68 |
-| L27#92 | 27 | latex 182, other 104 | math symbols 279, latex 237 | `frac` 118, `�` 24 | `\` 227, `<sp>` 99 |
-| L3#5850 | 31 | other 491, punctuation 389 | digits 257, math symbols 134 | `x` 180, `.` 74 | `<sp>` 94, `=` 61 |
-| L7#12425 | 31 | math symbols 179, other 151 | digits 257, math symbols 134 | `x` 62, `\` 50 | `<sp>` 94, `=` 61 |
-| L27#526 | 34 | math symbols 353, punctuation 330 | whitespace 215, punctuation 160 | `+` 126, `-` 122 | `<sp>` 212, `-` 68 |
-| L26#11565 | 34 | math symbols 180, punctuation 154 | whitespace 426, punctuation 363 | `-` 82, `+` 64 | `<sp>` 425, `-` 131 |
+| L16#3755 | 26 | whitespace 176, other 43 | other 396, digits 33 | `\n` 174, `external` 11 | `references` 96, `external` 65 |
+| L25#5369 | 27 | other 291, latex 286 | latex 212, math symbols 185 | `frac` 93, `left` 52 | `\` 211, `<sp>` 68 |
+| L27#92 | 27 | latex 182, other 105 | math symbols 279, latex 237 | `frac` 118, `�` 24 | `\` 227, `<sp>` 99 |
+| L3#5850 | 31 | other 503, math symbols 377 | digits 257, math symbols 134 | `x` 180, `.` 74 | `<sp>` 94, `=` 61 |
+| L7#12425 | 31 | math symbols 179, other 152 | digits 257, math symbols 134 | `x` 62, `\` 50 | `<sp>` 94, `=` 61 |
+| L27#526 | 34 | math symbols 353, punctuation 326 | whitespace 215, punctuation 160 | `+` 126, `-` 122 | `<sp>` 212, `-` 68 |
+| L26#11565 | 34 | math symbols 180, punctuation 152 | whitespace 426, punctuation 360 | `-` 82, `+` 64 | `<sp>` 425, `-` 131 |
 | L1#9217 | 50 | function words 360, other 212 | other 342, function words 81 | `be` 326, `have` 18 | `be` 50, `help` 15 |
-| L26#10501 | 62 | other 226, suffix pieces 192 | other 144, suffix pieces 4 | `ing` 151, `ed` 24 | `ating` 13, `izing` 13 |
-| L5#10117 | 66 | punctuation 957, math symbols 173 | other 154, punctuation 141 | `)` 471, `),` 46 | `)` 31, `,` 25 |
-| L3#8529 | 66 | punctuation 598, math symbols 279 | other 218, punctuation 175 | `)` 246, `}` 97 | `)` 44, `<sp>` 31 |
+| L26#10501 | 62 | other 227, suffix pieces 192 | other 145, suffix pieces 4 | `ing` 151, `ed` 24 | `ating` 13, `izing` 13 |
+| L5#10117 | 66 | punctuation 956, math symbols 173 | other 154, punctuation 141 | `)` 471, `),` 46 | `)` 31, `,` 25 |
+| L3#8529 | 66 | punctuation 597, math symbols 279 | other 220, punctuation 173 | `)` 246, `}` 97 | `)` 44, `<sp>` 31 |
 | L28#8678 | 94 | number words 173, other 116 | digits 747, math symbols 88 | `two` 147, `2` 33 | `2` 570, `<sp>` 76 |
 | L22#712 | 94 | number words 112, other 63 | digits 466, math symbols 60 | `two` 104, `2` 10 | `2` 346, `1` 48 |
 | L18#6014 | 132 | digits 183, other 142 | other 90, function words 70 | `0` 133, `<sp>` 110 | `the` 52, `<sp>` 19 |
@@ -56,4 +56,8 @@ Most common category pair among survivors (top category on each side): other vs 
 | L18#8961 | 189 | math symbols 74, other 20 | other 172, latex 31 | `{` 70, `�` 5 | `frac` 26, `style` 24 |
 | L26#10664 | 224 | function words 53, other 22 | other 156, function words 10 | `a` 53, `b` 10 | `b` 89, `c` 5 |
 
-Why the other token-level passes fail on categories: same categories on both sides 37
+Why the other token-level passes fail on categories: category distributions not different enough (excess TV or p) 37. Of these, 31 have the same category for the top next token on both sides (e.g. `^` vs `_`, both math symbols) and 6 have different ones.
+
+**Attribution comparable** (baseline passes; median attribution on the smaller side ≥ 0.5 × the larger side, as in the original screen): bridge 0.51 (original 0.49); non_bridge 0.43 (original 0.45); shuffled 0.55 (original 0.44); popularity 0.75 (original 0.75). Shuffled draws differ between the scripts (seed 11 vs 3), so that row is not a like-for-like reproduction.
+
+**E4 rule fix (2026-12-07).** The first E4 run labelled any class without an ASCII letter or digit as punctuation, so 18,570 classes whose only letters or digits are non-ASCII (é, π, я, 土, ...) were punctuation. The pre-registered rule is "no letter or digit characters"; the code now uses `str.isalnum` (Unicode), so those classes fall to "other". The E4 row and survivor table above are from the corrected run. Compared with the first run, only the shuffled count changed (117 to 118 of 13,760); bridge 50/688, non-bridge 23/438, popularity 3/688, the gap +2.0 [-0.6, +4.8] and the 36 survivors are unchanged.

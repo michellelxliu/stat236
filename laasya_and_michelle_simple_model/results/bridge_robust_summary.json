@@ -415,11 +415,11 @@
   "shuffled": {
    "units": 13760,
    "parents": 118,
-   "passes": 117,
-   "rate": 0.008502906976744187,
+   "passes": 118,
+   "rate": 0.008575581395348838,
    "ci": [
-    0.004299127501601779,
-    0.013618320660045515
+    0.004370984136203579,
+    0.013638442350332583
    ]
   },
   "popularity": {
@@ -440,10 +440,10 @@
    ]
   },
   "bridge_minus_shuffled": {
-   "diff": 0.06417151162790698,
+   "diff": 0.06409883720930233,
    "ci": [
-    0.04057144699854108,
-    0.08895597103856707
+    0.04044185623293904,
+    0.08878140458214002
    ]
   }
  },
@@ -452,6 +452,16 @@
   "survive": 36
  },
  "E4_lost_reasons": {
-  "same categories on both sides": 37
+  "category distributions not different enough (excess TV or p)": 37
+ },
+ "E4_lost_same_top_category": {
+  "same": 31,
+  "different": 6
+ },
+ "attr_comparable_baseline": {
+  "bridge": 0.5068493150684932,
+  "non_bridge": 0.42857142857142855,
+  "shuffled": 0.5542168674698795,
+  "popularity": 0.75
  }
 }

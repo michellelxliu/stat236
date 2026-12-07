@@ -166,8 +166,7 @@ remain to be done.**
 - **The gap narrows as the context rule gets stricter**: +12.9 points at $c = 1$, +5.8 at $c = 2$, +3.7 at $c = 3$.
   At $c = 3$ the lower end of the interval is +0.7, so the effect is real but small there.
 - **Reproduction check.** The baseline gives 73/688, against 75/688 in the original screen. 72 of the original 75
-  pass again. The 4 that differ all have an excess TV within 0.01 of the 0.25 margin in one half; excess TV is
-  measured against a permutation median, and the permutation seed differs between the two scripts.
+  pass again. See "Consistency with the original screen" below.
 
 ---
 
@@ -200,16 +199,49 @@ remain to be done.**
 | categories | 7.3% (50/688) | 5.3% (23/438) | 0.9% | 0.4% | +2.0 [−0.6, +4.8] |
 
 - **On categories, bridges no longer beat non-bridges**: the gap is +2.0 points with an interval that includes 0.
-  Bridges still pass more often than the shuffled (+6.4 [+4.1, +8.9]) and popularity controls.
-- **36 of the 73 token-level bridge passes also pass on categories.** All 37 that fail do so because both sides have
-  the same top category. That includes the clearest examples: superscript vs subscript (both math symbols), "-ing"
-  vs "-ed" (both suffix pieces) and `$$` vs `$` (both math symbols).
+  Bridges still pass more often than the shuffled (+6.4 [+4.0, +8.9]) and popularity controls.
+- **36 of the 73 token-level bridge passes also pass on categories.** The other 37 all have enough contexts on
+  each side, but their category distributions are not different enough (excess TV or $p$). For 31 of the 37, the
+  top next token on each side falls in the same category. That includes the clearest examples: superscript vs
+  subscript (both math symbols), "-ing" vs "-ed" (both suffix pieces) and `$$` vs `$` (both math symbols).
 - **Survivors.** These include "two" vs "2" (number words vs digits, L22#712 and L28#8678), month names vs space or
   function words (L26#2808, L27#8941), and "," vs "and" (L20#1257). Many survivors have "other" or "whitespace" as a
   top category, which are the weakest categories, so this count is an upper bound on contexts that differ in kind.
 - **Interpretation (as pre-registered).** What is specific to bridges is mostly the choice between **neighbouring
   outputs of one kind** (superscript vs subscript, two suffixes). Differences between kinds of output are about as
   common for weakly linked members of the same merge. This is correlational, like E3.
+- **Rule fix.** The first E4 run labelled any class without an *ASCII* letter or digit as punctuation, which put
+  18,570 classes whose only letters are non-ASCII (é, π, я, 土, ...) in punctuation. The pre-registered rule says
+  "no letter or digit characters", so the code now uses Unicode `str.isalnum` and those classes fall to "other".
+  The numbers above are from the corrected run. Only the shuffled count changed (117 to 118 of 13,760).
+
+### Consistency with the original screen (E3 and E4)
+
+**What is identical** to `purpose_bridge.py` / `purpose_screen.py` (`results/purpose_bridge_prereg.json`):
+- the same 172 merges;
+- the same cross-strength, with bridges and non-bridges at $b = 2$ chosen identically, including ties;
+- the same context rule, per-half thresholds, popularity matching and parent bootstrap.
+
+`code/audit_e3e4_repro.py` checks the baseline unit by unit against `out/purpose_bridge_context.json`
+(output in `results/audit_e3e4_repro.txt`):
+- The bridge, non-bridge and popularity units are the same set (688, 438 and 688).
+- Per-half context counts and observed TV match **exactly**: 0 mismatches.
+- 5 pass decisions flip: 3 bridges lose a pass, 1 bridge and 1 non-bridge gain one. In every flipped unit, $p$ is
+  at its minimum ($1/201$) and excess TV is within about 0.01 of the 0.25 margin. Excess TV is measured against a
+  permutation median, so these flips are permutation noise.
+
+**The only differences** are:
+- **Random numbers.** The permutation draws come in a different order, and the shuffled-label seed is 11 here
+  against 3 in the original. So the shuffled rows are new draws, not a reproduction.
+- **The E4 punctuation fix** above. It affects E4 only.
+- **The attribution statistic.** This is now computed exactly as in the original: for passing units, the share
+  whose median attribution on the smaller side is ≥ 0.5 × the larger side. The baseline gives bridge 0.51
+  (original 0.49), non-bridge 0.43 (0.45), shuffled 0.55 (0.44, different draws) and popularity 0.75 (0.75).
+
+| | bridge | non-bridge | shuffled | popularity | bridge − non-bridge (points) |
+|---|---|---|---|---|---|
+| original (`purpose_bridge.py context`) | 10.9% [8.0, 13.8] (75/688) | 4.6% (20/438) | 1.2% (170/13,760) | 0.6% (4/688) | +6.3 [+3.5, +9.2] |
+| E3 baseline (`bridge_robust.py 2 token`) | 10.6% [7.8, 13.4] (73/688) | 4.8% (21/438) | 1.2% (166/13,760) | 0.6% (4/688) | +5.8 [+3.2, +8.5] |
 
 ---
 

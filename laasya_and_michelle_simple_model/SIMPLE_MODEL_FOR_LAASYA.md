@@ -371,25 +371,49 @@ neurons are usually backed up by others.
 | $b = 3$ | 10.0% [7.6, 12.6] (95/947) | 2.3% [0.8, 3.9] (12/525) | 1.1% | 0.5% | +7.7 [+5.5, +10.1] |
 | margin 0.15 | 16.9% [13.4, 20.1] (116/688) | 8.0% [5.4, 10.7] (35/438) | 2.7% | 1.0% | +8.9 [+5.3, +12.5] |
 | margin 0.35 | 6.2% [4.1, 8.4] (43/688) | 1.8% [0.5, 3.7] (8/438) | 0.6% | 0.1% | +4.4 [+2.4, +6.7] |
-| **categories** | 7.3% [4.7, 10.2] (50/688) | 5.3% [2.6, 7.9] (23/438) | 0.9% | 0.4% | **+2.0 [−0.6, +4.8]** |
+| **categories** | 7.3% [4.7, 10.2] (50/688) | 5.3% [2.6, 7.9] (23/438) | 0.9% (118/13,760) | 0.4% | **+2.0 [−0.6, +4.8]** |
 
 **Reading the results:**
 - **Robust to the settings.** The pre-registered criterion is met: the gap is positive with an interval excluding 0
   in all six variants. It narrows as the context rule gets stricter (+12.9, +5.8, +3.7 points for $c = 1, 2, 3$).
 - **Not robust to coarser purposes.** On categories, bridges pass at 7.3% against 5.3% for non-bridges, and the
-  interval includes 0. Bridges still beat shuffled labels (+6.4 points [+4.1, +8.9]) and popularity-matched
+  interval includes 0. Bridges still beat shuffled labels (+6.4 points [+4.0, +8.9]) and popularity-matched
   neurons.
-- **Which passes survive.** 36 of the 73 token-level bridge passes also pass on categories. All 37 that fail have the
-  same top category on both sides, including superscript vs subscript (both math symbols), "-ing" vs "-ed" (both
-  suffix pieces) and `$$` vs `$` (both math symbols). Survivors include "two" vs "2" (number words vs digits),
-  month names vs a space, and "," vs "and". Many survivors have "other" or "whitespace" as a top category, so 36 is
-  an upper bound on bridges whose two contexts differ in kind.
-- **Reproduction check.** The baseline here gives 73/688 against 75/688 in §4.3, with 72 of the original 75
-  passing again. The 4 that differ have an excess TV within 0.01 of the margin; the permutation seed differs
-  between the two scripts.
+- **Which passes survive.** 36 of the 73 token-level bridge passes also pass on categories. The other 37 have enough
+  contexts, but their category distributions do not differ enough (excess TV or $p$). For 31 of them, the top next
+  token on each side is in the same category, including superscript vs subscript (both math symbols), "-ing" vs
+  "-ed" (both suffix pieces) and `$$` vs `$` (both math symbols). Survivors include "two" vs "2" (number words vs
+  digits), month names vs a space, and "," vs "and". Many survivors have "other" or "whitespace" as a top category,
+  so 36 is an upper bound on bridges whose two contexts differ in kind.
+- **Category rule fix.** The first E4 run treated any class without an *ASCII* letter or digit as punctuation, which
+  put 18,570 classes whose only letters are non-ASCII (é, π, я, 土, ...) in punctuation. The pre-registered rule is
+  "no letter or digit characters", so the code now uses Unicode `str.isalnum` and those classes fall to "other".
+  The table is from the corrected run. Only the shuffled count changed (117 to 118 of 13,760).
 - **What this means.** The bridge-specific signal is mostly about **neighbouring outputs of one kind** (which of
   two suffixes, superscript or subscript). Two contexts that differ in the *kind* of next token are about as common
   for weakly linked members of the same merge. All of this is correlational.
+
+**Consistency with the original screen (§4.3).** `code/bridge_robust.py` uses the same 172 merges, the same
+cross-strength, identical bridge and non-bridge choices at $b = 2$ (including ties), and the same context rule,
+per-half thresholds, popularity matching and parent bootstrap as `code/purpose_bridge.py`.
+
+`code/audit_e3e4_repro.py` compares the baseline with the original unit by unit (`results/audit_e3e4_repro.txt`):
+- The bridge, non-bridge and popularity units are the same set.
+- Per-half context counts and observed TV match **exactly**: 0 mismatches.
+- 5 pass decisions flip: 3 bridges lose a pass, 1 bridge and 1 non-bridge gain one. Every flipped unit has $p$ at
+  its minimum ($1/201$) and excess TV within about 0.01 of the 0.25 margin, so the flips are permutation noise.
+
+The only differences are:
+- **Random numbers.** Permutation draws come in a different order, and the shuffled-label seed is 11 against 3.
+- **The E4 punctuation fix** above.
+- **The attribution statistic.** It is now computed as in the original: among passing units, the share whose
+  median attribution on the smaller side is ≥ 0.5 × the larger. The baseline gives bridge 0.51 (original 0.49),
+  non-bridge 0.43 (0.45), shuffled 0.55 (0.44, different draws) and popularity 0.75 (0.75).
+
+| | bridge | non-bridge | shuffled | popularity | bridge − non-bridge (points) |
+|---|---|---|---|---|---|
+| original, §4.3 | 10.9% [8.0, 13.8] (75/688) | 4.6% (20/438) | 1.2% (170/13,760) | 0.6% (4/688) | +6.3 [+3.5, +9.2] |
+| E3 baseline | 10.6% [7.8, 13.4] (73/688) | 4.8% (21/438) | 1.2% (166/13,760) | 0.6% (4/688) | +5.8 [+3.2, +8.5] |
 
 ## 5. What the evidence supports
 
@@ -443,7 +467,8 @@ The scripts read paths relative to their own folder (`blobs/`, `tier1/`, `out/`)
 | `purpose_screen.py` | `tier1/world`, held-out tokens | test functions; HPF/BKN screen (`certified` / `context`) |
 | `purpose_bridge.py` | `causal_thr/world`, census, `hpf_real`, held-out tokens | `out/purpose_bridge_{context,certified}.md/.json` (§4.3) |
 | `bridge_inspect.py` | `out/purpose_bridge_context.json` | top tokens per side for passing bridges |
-| `bridge_robust.py` (+ `bridge_robust_report.py`) | as `purpose_bridge.py`, plus `out/purpose_bridge_context.json` merges | `out/bridge_robust_c{1,2,3}_{token,category}.json`, then `out/bridge_robust.md` (§4.6) |
+| `bridge_robust.py` (+ `bridge_robust_report.py`, `token_categories.py`) | as `purpose_bridge.py`, plus `out/purpose_bridge_context.json` merges | `out/bridge_robust_c{1,2,3}_{token,category}.json`, then `out/bridge_robust.md` (§4.6) |
+| `audit_e3e4_repro.py` | `out/purpose_bridge_context.json`, `out/bridge_robust_c2_token.json` | unit-by-unit check of the E3 baseline against §4.3 |
 | `step6_inputs.py` | screen outputs | `out/step6_jobs.json` (GPU job inputs) |
 | `remote_causal_thr/` | | GPU-side code: `causal_candidates.py` (candidate file) and `threshold_causal_report.py` (§3.4 table) |
 
@@ -474,7 +499,8 @@ listed is in `results/` or summarized above.
 | `audit_figures.md` | independent recomputation of every figure number (58/58 match) and the cutoff sensitivity |
 | `bridge_pass_table.md` | all 75 passing bridges (columns as in the §4.3 examples table) |
 | `bridge_robust_prereg.json` | §4.6 rules, written before running, including the category rule |
-| `bridge_robust.md`, `bridge_robust_summary.json` | §4.6 tables, the category survivors and why the rest fail |
+| `bridge_robust.md`, `bridge_robust_summary.json` | §4.6 tables, the category survivors and why the rest fail, attribution comparability, the E4 rule fix |
+| `audit_e3e4_repro.txt` | output of `code/audit_e3e4_repro.py` |
 
 ### Data (not in the repo; project blob storage, same relative paths)
 
