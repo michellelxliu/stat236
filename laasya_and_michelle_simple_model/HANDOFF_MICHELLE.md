@@ -15,6 +15,11 @@ This document covers only the **new experiments** that would complete the bridge
 Two of them need the model on a GPU (Cannon), and two run on CPU from files already on blob storage. Write each
 experiment's rules into a `*_prereg.json` before running it, as we did for the screens.
 
+**Status (2026-12-07).** The two CPU experiments, **E3 and E4, are done**; their results are in the E3 and E4
+sections below and in `results/bridge_robust.md`. In short, the bridge vs non-bridge gap survives every setting in
+the robustness grid, but it does **not** survive grouping next tokens into coarse categories. **E1 and E2 (GPU)
+remain to be done.**
+
 ---
 
 ## E1. Single-neuron ablation of the passing bridges (GPU, highest priority)
@@ -115,7 +120,7 @@ experiment's rules into a `*_prereg.json` before running it, as we did for the s
 
 ---
 
-## E3. Robustness of the bridge screen to its settings (CPU, can start now)
+## E3. Robustness of the bridge screen to its settings (CPU, **done**)
 
 ### Why
 
@@ -126,27 +131,47 @@ experiment's rules into a `*_prereg.json` before running it, as we did for the s
   fixed.
 - **A reviewer will ask** whether the 10.9% vs 4.6% gap depends on these settings.
 
-### Design
+### How it was done
 
-- **Grid.** Run `code/purpose_bridge.py context` with one setting changed at a time:
-  - context cutoff $\in \lbrace 1, 3 \rbrace$;
-  - bridges per side $\in \lbrace 1, 3 \rbrace$;
+- **Rules.** Written to `results/bridge_robust_prereg.json` before any result was computed.
+- **Fixed input.** The 172 merges that entered step 1 of the original context screen are held fixed in every
+  variant, so only the setting under study changes. Everything else follows `results/purpose_bridge_prereg.json`.
+- **Grid.** One setting changed at a time from the baseline (context cutoff $c = 2$, $b = 2$ bridges per side,
+  excess TV $\ge 0.25$):
+  - context cutoff $c \in \lbrace 1, 3 \rbrace$ (own side $\ge c$ other members firing, other side $< c$);
+  - bridges per side $b \in \lbrace 1, 3 \rbrace$ (non-bridges are the $b$ lowest by cross-strength, used when the
+    side has $\ge 2b$ members);
   - excess TV $\in \lbrace 0.15, 0.35 \rbrace$.
+- **Code.** `code/bridge_robust.py <cutoff> token` scores ranks 1–3 of bridges and non-bridges, the popularity
+  matches and 20 shuffled draws per bridge at one cutoff. `code/bridge_robust_report.py` then selects by $b$ and
+  margin and bootstraps over parents. The original `purpose_bridge.py` is unchanged. Each cutoff took about 3 minutes
+  on a laptop.
+- **Success criterion (pre-registered).** Bridge minus non-bridge stays positive, with a 95% parent-bootstrap
+  interval excluding 0, in every variant.
 
-  That is six runs. Each takes about the time of the original on a laptop.
-- **Report.** For each setting, give bridge minus non-bridge with its parent-bootstrap interval, and the shuffled
-  and popularity rates.
-- **Code changes.** The settings are set in three places:
-  - the cutoff is the literal `>= 2` / `< 2` in `purpose_screen.test_unit`;
-  - the bridges per side are `order[:2]` and `order[-2:]` in `purpose_bridge.py`;
-  - the per-half pass thresholds come from `step3_does_both` in `purpose_screen_prereg.json`, which
-    `purpose_screen.py` reads at import. Expose them as
-  arguments rather than editing the defaults, so the original result stays reproducible.
-- **Success criterion.** The gap stays positive with an interval excluding 0 in every setting.
+### Result
+
+| variant | bridge | non-bridge | shuffled | popularity | bridge − non-bridge (points) |
+|---|---|---|---|---|---|
+| baseline ($c = 2$, $b = 2$, margin 0.25) | 10.6% (73/688) | 4.8% (21/438) | 1.2% | 0.6% | +5.8 [+3.2, +8.5] |
+| cutoff $c = 1$ | 14.7% (101/688) | 1.8% (8/438) | 1.8% | 0.6% | +12.9 [+9.9, +15.7] |
+| cutoff $c = 3$ | 9.2% (63/688) | 5.5% (24/438) | 0.8% | 0.1% | +3.7 [+0.7, +6.7] |
+| bridges per side $b = 1$ | 12.5% (43/344) | 3.5% (12/344) | 1.5% | 0.9% | +9.0 [+6.2, +12.0] |
+| bridges per side $b = 3$ | 10.0% (95/947) | 2.3% (12/525) | 1.1% | 0.5% | +7.7 [+5.5, +10.1] |
+| margin 0.15 | 16.9% (116/688) | 8.0% (35/438) | 2.7% | 1.0% | +8.9 [+5.3, +12.5] |
+| margin 0.35 | 6.2% (43/688) | 1.8% (8/438) | 0.6% | 0.1% | +4.4 [+2.4, +6.7] |
+
+- **The success criterion is met.** The gap is positive with an interval excluding 0 in all six variants. Bridges
+  also beat the shuffled and popularity controls in every variant (full intervals in `results/bridge_robust.md`).
+- **The gap narrows as the context rule gets stricter**: +12.9 points at $c = 1$, +5.8 at $c = 2$, +3.7 at $c = 3$.
+  At $c = 3$ the lower end of the interval is +0.7, so the effect is real but small there.
+- **Reproduction check.** The baseline gives 73/688, against 75/688 in the original screen. 72 of the original 75
+  pass again. The 4 that differ all have an excess TV within 0.01 of the 0.25 margin in one half; excess TV is
+  measured against a permutation median, and the permutation seed differs between the two scripts.
 
 ---
 
-## E4. A coarser notion of "purpose" (CPU, can start now)
+## E4. A coarser notion of "purpose" (CPU, **done**)
 
 ### Why
 
@@ -157,24 +182,46 @@ experiment's rules into a `*_prereg.json` before running it, as we did for the s
   - If bridges still differ after tokens are grouped into categories, the claim of distinct purposes is stronger.
   - If they don't, we report the finding as "one function, two surface forms", which is also informative.
 
-### Design
+### How it was done
 
-- **Categories.** Map each of the 85,418 next-token classes to a coarse category with a fixed, written rule:
-  digits, number words, month names, LaTeX commands, math delimiters, punctuation, whitespace, pronouns,
-  verb-suffix pieces, other word pieces. Write the rule before looking at results.
-- **Test.** Re-score the 688 bridges and their controls with the same TV permutation test on categories instead of
-  tokens.
-- **Report.** The pass rates by unit type, and the share of the 75 token-level passes that survive.
+- **Categories.** Each next-token class is mapped to the first matching category in a fixed order, written in
+  `results/bridge_robust_prereg.json` before running: whitespace, digits, number words, calendar (months and
+  weekdays), LaTeX commands, math symbols, punctuation, pronouns, suffix pieces, function words, other. ("may" falls
+  in calendar because calendar comes first.)
+- **Test.** The same 688 bridges and their controls ($c = 2$, $b = 2$) are re-scored with the same per-half TV
+  permutation test and thresholds, on category labels instead of token classes
+  (`code/bridge_robust.py 2 category`).
+
+### Result
+
+| labels | bridge | non-bridge | shuffled | popularity | bridge − non-bridge (points) |
+|---|---|---|---|---|---|
+| tokens (E3 baseline) | 10.6% (73/688) | 4.8% (21/438) | 1.2% | 0.6% | +5.8 [+3.2, +8.5] |
+| categories | 7.3% (50/688) | 5.3% (23/438) | 0.9% | 0.4% | +2.0 [−0.6, +4.8] |
+
+- **On categories, bridges no longer beat non-bridges**: the gap is +2.0 points with an interval that includes 0.
+  Bridges still pass more often than the shuffled (+6.4 [+4.1, +8.9]) and popularity controls.
+- **36 of the 73 token-level bridge passes also pass on categories.** All 37 that fail do so because both sides have
+  the same top category. That includes the clearest examples: superscript vs subscript (both math symbols), "-ing"
+  vs "-ed" (both suffix pieces) and `$$` vs `$` (both math symbols).
+- **Survivors.** These include "two" vs "2" (number words vs digits, L22#712 and L28#8678), month names vs space or
+  function words (L26#2808, L27#8941), and "," vs "and" (L20#1257). Many survivors have "other" or "whitespace" as a
+  top category, which are the weakest categories, so this count is an upper bound on contexts that differ in kind.
+- **Interpretation (as pre-registered).** What is specific to bridges is mostly the choice between **neighbouring
+  outputs of one kind** (superscript vs subscript, two suffixes). Differences between kinds of output are about as
+  common for weakly linked members of the same merge. This is correlational, like E3.
 
 ---
 
 ## Order and dependencies
 
-1. **E3 and E4** need only CPU and the files already downloaded, so they can run in parallel now.
-2. **E1** needs a GPU.
-   - Build its job file first; it doesn't depend on E3 or E4.
-   - If E3 shows the gap disappears under some setting, also include the bridges that pass only under the original
-     setting, so the causal test isn't run on a fragile selection.
+1. **E3 and E4 are done** (above).
+2. **E1** needs a GPU. What E3 and E4 mean for it:
+   - Keep the original 75 passing bridges as the selection. E3 shows the selection is stable: 72 of 75 pass again,
+     and the differences are within 0.01 of the margin.
+   - Report results separately for the 36 bridges that also pass on categories. If E1 finds causal two-sided
+     effects only for bridges whose two sides are the same kind of output (e.g. superscript vs subscript), the
+     honest description is "one function with two outputs", not "two purposes".
 3. **E2** goes after E1, on the same jobs, if E1 shows any side-specific effect, or to check for redundancy if it
    doesn't.
 

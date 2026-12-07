@@ -315,7 +315,8 @@ controls are unchanged.
 
 **Sensitivity to the context cutoff** (from `results/audit_figures.md`, HPF example L25#9259). With cutoff 1 the
 contexts give "you" 136/426 vs "we" 56/183; with 2 (used) 198/630 vs 168/489; with 3 222/675 vs 227/685. The top
-tokens are stable but the counts are not. The bridge screen has not been run at other cutoffs (see §6 and `HANDOFF_MICHELLE.md`).
+tokens are stable but the counts are not. The bridge screen itself has since been rerun at other cutoffs and
+settings (§4.6): the gap holds in all of them.
 
 ### 4.4 Comparison with the mixed-membership screens (`results/REPORT.md`)
 
@@ -344,11 +345,59 @@ $\lvert h \cdot \partial \log \pi / \partial h \rvert$ on its contexts, so it ha
 That is a linear approximation, not a measurement. The set-level ablations (§3.4, §4.2, §4.4) suggest individual
 neurons are usually backed up by others.
 
+### 4.6 Robustness of the bridge result, and coarser purposes (`code/bridge_robust.py` → `results/bridge_robust.md`)
+
+**Design.** The rules were written to `results/bridge_robust_prereg.json` before running.
+- **Fixed input.** The 172 merges that entered step 1 of §4.3 are held fixed, and one setting is changed at a time.
+- **Settings varied (robustness).**
+  - The context cutoff $c \in \lbrace 1, 2, 3 \rbrace$: own side $\ge c$ other members firing, other side $< c$.
+  - Bridges per side $b \in \lbrace 1, 2, 3 \rbrace$: bridges are the top $b$ by cross-strength, and non-bridges
+    the bottom $b$ (used when the side has $\ge 2b$ members).
+  - The excess-TV margin $\in \lbrace 0.15, 0.25, 0.35 \rbrace$.
+- **Coarse purposes.** Each next-token class is mapped to one of 11 categories by a fixed ordered rule: whitespace,
+  digits, number words, calendar, LaTeX commands, math symbols, punctuation, pronouns, suffix pieces, function words,
+  other. The test is then rerun on categories ($c = 2$, $b = 2$, margin 0.25).
+- **Pre-registered criterion.** For robustness, bridge minus non-bridge stays positive with a 95% parent-bootstrap
+  interval excluding 0 in every variant.
+
+**Results** (95% parent-bootstrap intervals; shuffled and popularity intervals are in `results/bridge_robust.md`):
+
+| variant | bridge | non-bridge | shuffled | popularity | bridge − non-bridge (points) |
+|---|---|---|---|---|---|
+| baseline ($c = 2$, $b = 2$, margin 0.25) | 10.6% [7.8, 13.4] (73/688) | 4.8% [2.6, 6.9] (21/438) | 1.2% | 0.6% | +5.8 [+3.2, +8.5] |
+| $c = 1$ | 14.7% [11.8, 17.8] (101/688) | 1.8% [0.5, 3.5] (8/438) | 1.8% | 0.6% | +12.9 [+9.9, +15.7] |
+| $c = 3$ | 9.2% [6.4, 12.0] (63/688) | 5.5% [3.2, 8.1] (24/438) | 0.8% | 0.1% | +3.7 [+0.7, +6.7] |
+| $b = 1$ | 12.5% [9.0, 16.2] (43/344) | 3.5% [1.8, 5.3] (12/344) | 1.5% | 0.9% | +9.0 [+6.2, +12.0] |
+| $b = 3$ | 10.0% [7.6, 12.6] (95/947) | 2.3% [0.8, 3.9] (12/525) | 1.1% | 0.5% | +7.7 [+5.5, +10.1] |
+| margin 0.15 | 16.9% [13.4, 20.1] (116/688) | 8.0% [5.4, 10.7] (35/438) | 2.7% | 1.0% | +8.9 [+5.3, +12.5] |
+| margin 0.35 | 6.2% [4.1, 8.4] (43/688) | 1.8% [0.5, 3.7] (8/438) | 0.6% | 0.1% | +4.4 [+2.4, +6.7] |
+| **categories** | 7.3% [4.7, 10.2] (50/688) | 5.3% [2.6, 7.9] (23/438) | 0.9% | 0.4% | **+2.0 [−0.6, +4.8]** |
+
+**Reading the results:**
+- **Robust to the settings.** The pre-registered criterion is met: the gap is positive with an interval excluding 0
+  in all six variants. It narrows as the context rule gets stricter (+12.9, +5.8, +3.7 points for $c = 1, 2, 3$).
+- **Not robust to coarser purposes.** On categories, bridges pass at 7.3% against 5.3% for non-bridges, and the
+  interval includes 0. Bridges still beat shuffled labels (+6.4 points [+4.1, +8.9]) and popularity-matched
+  neurons.
+- **Which passes survive.** 36 of the 73 token-level bridge passes also pass on categories. All 37 that fail have the
+  same top category on both sides, including superscript vs subscript (both math symbols), "-ing" vs "-ed" (both
+  suffix pieces) and `$$` vs `$` (both math symbols). Survivors include "two" vs "2" (number words vs digits),
+  month names vs a space, and "," vs "and". Many survivors have "other" or "whitespace" as a top category, so 36 is
+  an upper bound on bridges whose two contexts differ in kind.
+- **Reproduction check.** The baseline here gives 73/688 against 75/688 in §4.3, with 72 of the original 75
+  passing again. The 4 that differ have an excess TV within 0.01 of the margin; the permutation seed differs
+  between the two scripts.
+- **What this means.** The bridge-specific signal is mostly about **neighbouring outputs of one kind** (which of
+  two suffixes, superscript or subscript). Two contexts that differ in the *kind* of next token are about as common
+  for weakly linked members of the same merge. All of this is correlational.
+
 ## 5. What the evidence supports
 
 1. **Correlational, replicated in both document halves.** Bridge neurons fire before different next tokens on the
    two children's prompts in 10.9% of cases, against 4.6% for non-bridges, 1.2% shuffled and 0.6%
-   popularity-matched.
+   popularity-matched. The gap holds when the context cutoff, the number of bridges per side or the pass margin
+   is changed (§4.6). It disappears when next tokens are grouped into coarse categories (+2.0 points [−0.6, +4.8]),
+   so it is mainly about neighbouring outputs of one kind.
 2. **Causal, set level.** A merged union is necessary where its part is not in 3.7% of rows, against 0.8% for
    grows, rising to 6.7% at $z \ge 384$. This is consistent with redundancy between the parts.
 3. **Not supported.** No claim that bridges or shared neurons "do two jobs" causally. Neither the bridge screen
@@ -361,12 +410,13 @@ neurons are usually backed up by others.
    followed by different tokens. It does not show the model *uses* the neuron for either. The causal follow-up is
    planned in `HANDOFF_MICHELLE.md`.
 2. **"Purpose" is coarse.** It means the actual next token in the text, not the model's prediction (which is not
-   stored locally), and not a semantic category. Many passes are neighbouring tokens.
+   stored locally). Many passes are neighbouring tokens, and on 11 coarse categories the bridge vs non-bridge gap is
+   not significant (§4.6). The categories are themselves a hand-written rule, and "other" is a large catch-all.
 3. **Step 1 was changed after pre-registration.** The certified version admitted 1 merge, so the main result uses
    the co-firing version. The change was recorded before running it (`results/purpose_bridge_prereg.json`).
 4. **The choice of settings.** The context cutoff of 2, two bridges per side and excess TV ≥ 0.25 were fixed in
-   advance but not varied. The audit shows one example's counts move with the cutoff while its top tokens stay the
-   same.
+   advance. Varying each one at a time keeps the gap positive (§4.6), but the size of the gap depends on them
+   (+3.7 to +12.9 points), and settings were not varied jointly.
 5. **Causal coverage.**
    - `causal_thr` capped assignments at 200 prompts per cluster, so rare events are measured with HT weights and
      wide intervals at high levels (e.g. 1.76% [0.47, 4.32] at $z = 384$).
@@ -393,6 +443,7 @@ The scripts read paths relative to their own folder (`blobs/`, `tier1/`, `out/`)
 | `purpose_screen.py` | `tier1/world`, held-out tokens | test functions; HPF/BKN screen (`certified` / `context`) |
 | `purpose_bridge.py` | `causal_thr/world`, census, `hpf_real`, held-out tokens | `out/purpose_bridge_{context,certified}.md/.json` (§4.3) |
 | `bridge_inspect.py` | `out/purpose_bridge_context.json` | top tokens per side for passing bridges |
+| `bridge_robust.py` (+ `bridge_robust_report.py`) | as `purpose_bridge.py`, plus `out/purpose_bridge_context.json` merges | `out/bridge_robust_c{1,2,3}_{token,category}.json`, then `out/bridge_robust.md` (§4.6) |
 | `step6_inputs.py` | screen outputs | `out/step6_jobs.json` (GPU job inputs) |
 | `remote_causal_thr/` | | GPU-side code: `causal_candidates.py` (candidate file) and `threshold_causal_report.py` (§3.4 table) |
 
@@ -408,6 +459,8 @@ listed is in `results/` or summarized above.
 4. `purpose_bridge.py` was run first with the pre-registered certified step 1 (1 merge entered), then, after the
    recorded deviation, with `context` (§4.3). `bridge_inspect.py` listed the top next tokens of the passing
    bridges.
+5. `bridge_robust.py` was run as `1 token`, `2 token`, `3 token` and `2 category`, and `bridge_robust_report.py`
+   combined them into the robustness and category tables (§4.6).
 
 ### Results (`results/`)
 
@@ -420,6 +473,8 @@ listed is in `results/` or summarized above.
 | `REPORT.md` | full report across HPF, BKN, Mixed-SCORE and the threshold hierarchy |
 | `audit_figures.md` | independent recomputation of every figure number (58/58 match) and the cutoff sensitivity |
 | `bridge_pass_table.md` | all 75 passing bridges (columns as in the §4.3 examples table) |
+| `bridge_robust_prereg.json` | §4.6 rules, written before running, including the category rule |
+| `bridge_robust.md`, `bridge_robust_summary.json` | §4.6 tables, the category survivors and why the rest fail |
 
 ### Data (not in the repo; project blob storage, same relative paths)
 
@@ -450,7 +505,7 @@ Ask Serena for access, and never put the access key in code, logs or commits. `b
 5. **Result 3: merges add necessity** (§4.2). Merge gain 3.7% vs grow 0.8%, rising with level, and robust to
    matching on neurons added. Interpreted as redundancy.
 6. **Result 4: bridge neurons** (§4.3). 10.9% vs 4.6% / 1.2% / 0.6%, the examples table, and the comparison with
-   HPF/BKN (§4.4).
+   HPF/BKN (§4.4). Then the robustness table (§4.6): the gap holds across settings but not on coarse categories.
 7. **Limitations** (§6) and **what the evidence supports** (§5).
 8. **Figures available.** Panel (b) of `figures/fig_overview_three.png` shows the L28#10623 merge. Its label
    "shared neuron" should read "bridge neuron", because the threshold hierarchy is a partition.
