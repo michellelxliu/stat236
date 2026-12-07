@@ -20,6 +20,22 @@ sections below and in `results/bridge_robust.md`. In short, the bridge vs non-br
 the robustness grid, but it does **not** survive grouping next tokens into coarse categories. **E1 and E2 (GPU)
 remain to be done.**
 
+**E1/E2 status (2026-12-07, Oscar's session).** The code, the pre-registration and the job are ready in
+[`e1_gpu/`](e1_gpu/README.md), and the runner has been validated. The full GPU run has **not** been done; no E1/E2
+results exist yet. What is left is to run it (one command, resumable) and then `e1_analyze.py`. Details, commands and
+cost are in `e1_gpu/README.md`. Three things to know first:
+- **Rules.** `e1_gpu/e1_prereg.json` fixes the design below, plus the choices the text leaves open (prompt sampling
+  seed, how (b) is filled, how non-bridges are scored). It was written before any result.
+- **Job reproduces the handoff.** The regenerated screen gives the same 75 bridges as `results/bridge_pass_table.md`
+  (75/688 vs 20/438). Capping at 200 per side gives 25,997 (bridge, prompt) pairs, as below: 22,679 distinct prompts
+  and 2.9M rows, with E2's alphas in the same pass. The 36 category survivors (E4, fixed rule) are in
+  `e1_gpu/job/category_pass.json`.
+- **Precision (important).** With the pipeline's bf16 target-position step, single-neuron KLs are mostly rounding
+  noise: CPU vs GPU per-row correlation was 0.45, and no-edit rows reached KL ~1e-3. The runner keeps the clean pass
+  in bf16 but runs the intervened rows' step in fp32, against a no-edit row through the same path. The primary KL is
+  that **paired KL** (CPU vs GPU correlation 0.9999). This is recorded as a deviation in the prereg. The same caveat
+  applies to the Cannon `necessity` / `shared` stages whenever they are used for single neurons.
+
 ---
 
 ## E1. Single-neuron ablation of the passing bridges (GPU, highest priority)
@@ -90,6 +106,10 @@ remain to be done.**
   fields per job: `neuron`, `prompts_X`, `prompts_Y`, `half`, `controls_cluster`, `controls_popularity`,
   `non_bridges`. Build it from `out/purpose_bridge_context.json` (passing units carry `parent`, `x`, `y`, `side`,
   `neuron`) and the `causal_thr` candidates.
+- **Built (2026-12-07).** `e1_gpu/e1_build.py` builds this job: `job/jobs.json` holds exactly these fields per bridge,
+  and `rows.npz` / `tokens.npz` are rebuilt locally because they are too big for git. Measured throughput is 3,500
+  prompts/h on one RTX 3060 Ti (8 GB) with layer streaming, about 6.5 h for the whole job. A first attempt there was
+  killed after 160 prompts for lack of host RAM; the runner needs about 20 GB host RAM.
 
 ---
 
@@ -255,7 +275,8 @@ remain to be done.**
      effects only for bridges whose two sides are the same kind of output (e.g. superscript vs subscript), the
      honest description is "one function with two outputs", not "two purposes".
 3. **E2** goes after E1, on the same jobs, if E1 shows any side-specific effect, or to check for redundancy if it
-   doesn't.
+   doesn't. In `e1_gpu/` the E2 rows (alpha 0.5, 2, 4 for the bridge, (a) and (b)) run in the same GPU pass as E1,
+   because they share the clean forward pass. `e1_analyze.py` reports E2 after the E1 tables; read it only after E1.
 
 **Constraints we have kept to:**
 - Don't put the blob access key or HF token in scripts, logs or commits; scripts read them from environment
