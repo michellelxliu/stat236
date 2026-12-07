@@ -1,0 +1,37 @@
+{
+ "written": "2026-12-06, before any screen results were computed",
+ "purpose": "A purpose is the distribution of the actual next token (decoded, whitespace-stripped, lower-cased) on the prompts in question. The model's own top-1 prediction is not stored locally; the actual next token is the proxy.",
+ "units": "Held-out prompts (977,991). A neuron fires on a prompt when it is in that prompt's top-5 attribution set in its layer.",
+ "halves": "Document = token sequence. Half = parity of a fixed integer hash of the sequence id. All prompts from one document fall in one half.",
+ "candidates": "Overlapping pairs (A, B, S = A & B) from Tier 1: mm-hpf and mm-bkn real pairs; controls from mm-hpf-random and mm-bkn-random covers (pairs of sets in one parent and draw that share >= 1 neuron).",
+ "step1_pair_distinct": {
+  "certified": "kl_drop >= 0.7 and kl_sub <= 0.2 (Tier 1 screen)",
+  "exclusive_prompts": "certified for A and not certified for B, and vice versa",
+  "min_exclusive_per_side": 10,
+  "excess_TV_min": 0.25,
+  "permutation_p_max": 0.05,
+  "n_perm": 200,
+  "note": "excess TV = observed TV minus median TV under label permutation; p from JS divergence"
+ },
+ "step2_contexts": "For neuron n and pair (A, B): A-private = A minus S minus {n}, B-private likewise. A firing prompt of n is an A-context if >= 2 A-private neurons fire and < 2 B-private fire; B-context symmetric; otherwise ambiguous (excluded).",
+ "step3_does_both": {
+  "per_half_min_contexts_each_side": 10,
+  "per_half_min_share_each_side": 0.2,
+  "per_half_permutation_p_max": 0.01,
+  "per_half_excess_TV_min": 0.25,
+  "n_perm": 200,
+  "pass": "all four conditions in both halves"
+ },
+ "step4_controls": {
+  "private": "for each real pair passing step 1, up to 3 random private neurons of A and up to 3 of B, same contexts (excluding the tested neuron from its own side)",
+  "random_cover": "shared neurons of random-cover pairs passing their own step 1",
+  "popularity_matched": "for each real shared-neuron unit, the neuron in the same layer, outside the parent, with the closest held-out firing count; same A/B contexts",
+  "main_contrast": "pass rate per (neuron, pair) unit, real minus random cover, 95% parent-bootstrap interval, separately for mm-hpf and mm-bkn"
+ },
+ "step5_attribution": {
+  "limitation": "stored attributions are magnitudes; the sign test cannot be run",
+  "comparable_size": "ratio of the neuron's median attribution in its weaker side to its stronger side >= 0.5, pooled over halves"
+ },
+ "secondary_context_step1_2026-12-07": "Secondary analysis, stated before running: step 1 uses held-out co-firing contexts of the private parts (>= 2 of A minus B fire and < 2 of B minus A, and vice versa) instead of certified prompts, same thresholds; this matches the bridge screen and admits many more pairs. Random-cover pairs passing step 1 are capped at 1,000 per method (uniform sample, seed 0) for run time. Steps 2-5 unchanged. The certified version stays the primary result.",
+ "step6_causal": "not run: no GPU, and 11.7 GB RAM cannot hold Llama-3.1-8B in bf16. Job inputs (neuron, A-only and B-only prompts, matched private neurons) are written for a GPU run."
+}
