@@ -18,9 +18,22 @@ experiment's rules into a `*_prereg.json` before running it, as we did for the s
 **Status (2026-12-07).** The two CPU experiments, **E3 and E4, are done**; their results are in the E3 and E4
 sections below and in `results/bridge_robust.md`. In short, the bridge vs non-bridge gap survives every setting in
 the robustness grid, but it does **not** survive grouping next tokens into coarse categories. **E1 and E2 (GPU)
-remain to be done.**
+are now done too** (next paragraph).
 
-**E1/E2 status (2026-12-07, Oscar's session).** The code, the pre-registration and the job are ready in
+**E1/E2 done (2026-12-07, Michelle's session).** The full run was done on Cannon `gpu_test` (4 A100 MIG slices),
+with all 2,933,583 rows evaluated exactly once, and analysed with `e1_analyze.py` under the pre-registered rules.
+Results are in [`e1_gpu/results/e1_results.md`](e1_gpu/results/e1_results.md). The run record (jobs, environment,
+deviations) is in [`e1_gpu/README.md`](e1_gpu/README.md), and the outputs are archived to Blob
+`stat236/full_v1_mm/simple_model_e1/`. In short:
+- **E1, controls (b):** 6 of 75 bridges are causally two-sided, against 0 of 256 non-bridges: +8.0 points
+  [+2.6, +14.5] (parent bootstrap). Another 27 bridges have an effect on one side only.
+- **By output kind:** 3 of the 36 bridges that also pass on categories (E4) are two-sided, and 3 of the other 39.
+  So the causal effect does not separate "two purposes" from "one function with two outputs".
+- **Control (c)** (same-layer popularity) is too weak to discriminate: 74 of 75 bridges and 40% of non-bridges beat it.
+- **E2:** 18 of 75 bridges show the two-purpose steering pattern. Where a bridge's two sides share their top-2
+  tokens, its own-side and other-side slopes are identical by construction.
+
+**E1/E2 status before the run (2026-12-07, Oscar's session; kept for the record).** The code, the pre-registration and the job are ready in
 [`e1_gpu/`](e1_gpu/README.md), and the runner has been validated. The full GPU run has **not** been done; no E1/E2
 results exist yet. What is left is to run it (one command, resumable) and then `e1_analyze.py`. Details, commands and
 cost are in `e1_gpu/README.md`. Three things to know first:
