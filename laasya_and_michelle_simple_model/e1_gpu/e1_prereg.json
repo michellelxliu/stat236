@@ -1,0 +1,26 @@
+{
+ "written": "2026-12-07, before any E1/E2 result was computed (Oscar's session, local RTX 3060 Ti)",
+ "source": "laasya_and_michelle_simple_model/HANDOFF_MICHELLE.md, sections E1 and E2 (branch laasya-and-michelle-simple-model, commit df4b5ac)",
+ "units": "The passing bridges of out/purpose_bridge_context.json (unit == 'bridge' and pass), regenerated with code/purpose_bridge.py context; expected 75 bridges from 46 merges in 41 parents (results/bridge_pass_table.md). If the regenerated set differs from the table, the table's 75 (by neuron, parent, merge) are used.",
+ "prompts": "For bridge n on side s of merge (X, Y): X-contexts = held-out prompts where n is in its layer's top 5, >= 2 of X's other members fire and < 2 of Y's (Y-contexts symmetric), exactly as purpose_screen.test_unit. Up to 200 per side, uniform sample without replacement, numpy default_rng(7) per bridge in table order. Halves from heldout_tokens half.",
+ "controls": {
+  "a_non_bridge": "the non-bridge units of the same merge (both sides, up to 4), evaluated on the bridge's prompts",
+  "b_cluster_parent": "19 neurons matched on held-out firing count (|freq - freq(n)| ascending): first all of the bridge's own cluster (own side minus n), then the rest of its parent; excluded: n, the other side's members, the (a) neurons. If fewer than 19 remain, filled with the closest-frequency neurons of the bridge's layer outside the parent that are not in (c). Any layer.",
+  "c_popularity": "19 neurons of the bridge's layer outside the parent (and outside X and Y), closest held-out firing count"
+ },
+ "intervention": "single-neuron edit at the target position only, residual-stream form as in eval/necessity.py: resid_post[L] at target += (alpha - 1) * W_down[:, n] * h_n, then layers L+1..31 at the target with the clean context K/V. alpha = 0 is zero-ablation (E1). E2 alphas {0.5, 2, 4} are run in the same pass for the bridge, (a) and (b); E2 is analysed after E1.",
+ "outcomes": "per (unit, prompt, alpha): KL(clean || intervened) at the target, intervened top-1 vs clean top-1, log-prob of each of the bridge's 4 token classes (top 2 classes of X-contexts and of Y-contexts from the screen; class = all token ids with the same normalised string, as next_tokens.py) intervened and clean",
+ "decision_rule_E1": {
+  "per_side": "on one side and one document half, a unit beats its controls when its one-sided rank p = (1 + #{controls with mean KL >= the unit's mean KL}) / 20 <= 0.05 (i.e. strictly above all 19), controls = the bridge's 19 (b) neurons on the same prompts",
+  "two_purpose": "beats controls on both sides in both halves (4 tests)",
+  "non_bridge_scoring": "each (a) non-bridge is scored the same way on the same bridge's prompts against the same 19 (b) controls; a non-bridge attached to several passing bridges is scored once per bridge",
+  "main_contrast": "share of bridges two-purpose minus share of non-bridges two-purpose, 95% bootstrap over parents (2000 draws)",
+  "secondary": "same contrast with (c) as the control set; KL distributions; top-1 flip rates; side-specific delta log-prob of the side's top class; results reported separately for the 36 bridges that also pass on categories (E4)"
+ },
+ "E2_readout": "per unit, side and alpha: delta log-prob of own-side top-2 classes and other-side top-2 classes; dose-response slope over alpha in {0, 0.5, 1, 2, 4}; two-purpose pattern = positive own-side slope on both sides exceeding the 95th percentile of the (b) controls' slopes",
+ "deviations_from_handoff": [
+  "Run on one RTX 3060 Ti (8 GB) with layer streaming (stream_eval.py) instead of Cannon MIG slices; numerics checked against the repo's Trunk/eval_rows path before the run (validate.py).",
+  "E2 rows computed in the same pass as E1 (they share the clean forward); E2 is only read after E1.",
+  "Precision (decided 2026-12-07 from validation, before any E1 result was looked at): the repo's bf16 target-position step left single-neuron KLs dominated by rounding (CPU vs GPU per-row correlation 0.45; no-edit rows gave KL up to ~1e-3 against the full-path clean logits). The clean full-sequence pass stays bf16 as in the harvest; the intervened rows' step (layers L+1..31 and the final norm/lm_head) runs in fp32 against the clean bf16 context K/V; and each prompt gets one no-edit row per layer through the same fp32 path. PRIMARY KL = kl_paired = KL(no-edit row of the same layer || edited row). The repo-style KL against the full-path clean logits is also stored (kl). Check: kl_paired CPU vs GPU correlation 0.9999, median relative difference 0.6% on 3 prompts / 329 rows. Top-1 flips are counted against the no-edit row; delta log-prob uses the no-edit row as the reference."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "written": "2026-12-07, before any bridge-screen results were computed",
+ "model": "Threshold hierarchy (single linkage on the z-score graph inside each Leiden parent). It is a partition, so there are no shared neurons; the analog is bridge neurons at merges.",
+ "merges": "Tested threshold clusters from the causal_thr world. A merge is a cluster U whose maximal proper subsets among tested clusters number >= 2; X and Y are its two largest children.",
+ "step1_pair_distinct": "Same rule as purpose_screen_prereg.json step1, using causal_thr certification (kl_drop >= 0.7, kl_sub <= 0.2): >= 10 exclusive certified prompts per side, excess TV >= 0.25, permutation p <= 0.05 (200 permutations).",
+ "bridge_definition": "Cross-strength of a neuron in X = its largest census z-score to any neuron of Y (and vice versa). Bridges = the 2 neurons with the highest cross-strength on each side (up to 4 per merge).",
+ "contexts": "Same as purpose_screen step 2 with A' = X minus the tested neuron and B' = Y minus the tested neuron.",
+ "pass_rule": "Same as purpose_screen step 3, in both document halves.",
+ "controls": {
+  "non_bridge": "the 2 neurons with the lowest cross-strength on each side of the same merge",
+  "shuffled_partition": "the same bridge neurons with X and Y members (other than the neuron) randomly reassigned, sizes kept, 20 draws",
+  "popularity_matched": "for each bridge, the neuron in the same layer outside the parent with the closest held-out firing count, same contexts"
+ },
+ "main_contrast": "pass rate of bridges minus non-bridges, 95% parent-bootstrap interval; shuffled and popularity rates reported alongside",
+ "attribution": "Same as purpose_screen step 5 (magnitude ratio >= 0.5; sign not available).",
+ "deviation_2026-12-07": "With the certified step 1, only 1 of 432 merges entered (causal_thr capped assignments at 200 prompts per cluster, so exclusive certified prompts are rare). Recorded before running the revised version: step 1 instead uses held-out co-firing contexts of the two children (>= 2 members of X fire and < 2 of Y, and vice versa), with the same thresholds (>= 10 per side, excess TV >= 0.25, p <= 0.05), as in the Mixed-SCORE variant. Steps 2-5 and the controls are unchanged. The certified version's result (1 merge) is reported alongside."
+}

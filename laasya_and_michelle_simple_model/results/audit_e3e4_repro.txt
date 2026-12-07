@@ -1,0 +1,5 @@
+counts old Counter({'shuffled': 13760, 'bridge': 688, 'popularity': 688, 'non_bridge': 438}) 
+counts new Counter({'shuffled': 13760, 'bridge': 688, 'popularity': 688, 'non_bridge': 438})
+bridge/non-bridge keys equal: True | popularity keys equal: True
+deterministic mismatches (must be 0): 0
+pass flips from permutation noise (unit, old, new): {('bridge', True, False): 3, ('non_bridge', False, True): 1, ('bridge', False, True): 1}
