@@ -268,12 +268,30 @@ arithmetic (parent 7, 236 neurons): K = 12; 7 of the 10 layer-18 neurons in one 
 in a stable one; the 7-neuron component recurred in 15 of 20 seeds, one short of the bar. Report it as a near-miss,
 not a recovery.
 
-### R5. Method 2 and agreement
-Fill from `collect.py` on the completed `fit_all_v2` (Method 2 finished on Cannon; `summary.json`, "agreement").
-Report: parents split real vs null; shared neurons real vs null; median Jaccard of shared sets between methods and
-the count at $\ge 0.5$; the fact that Method 2 calls more neurons shared (diffuse loadings; e.g. 63 of 243 in one
-parent) and the leakage $\varepsilon$ distribution. If the agreement numbers are not yet in the repo, run
-`scripts/mm/collect.py --fit <fit_all_v2>` and read `summary.json["agreement"]`.
+### R5. Method 2 and agreement between the methods (399 parents, 47 to 344 neurons, where both ran)
+Method 2 was fit on the 399 largest parents only (the small-parent run was cut for the deadline; say so). Numbers
+from `collect.py` on `fit_all_v2` (local summary, 2026-12-07).
+
+| | Method 1 (HPF) | Method 2 (count block model) |
+|---|---|---|
+| parents split (K > 1), real / null | 397 of 399 / (see R2) | 397 of 399 / 6 of 402 |
+| stable components, real / null | 619 / — | 1,983 / 2 |
+| anchorless components | 9 of 4,048 (all parents) | 1,239 of 1,981 |
+| shared neurons, real / null (of 34,825) | 820 / — | 15,065 (43%) / 46 |
+| shared at membership share 0.1 / 0.2 / 0.3 | — | 27,442 / 15,065 / 5,274 |
+| overlapping pairs | — | 3,299 |
+
+Agreement: 280 of 615 Method 1 components match a Method 2 block at Jaccard ≥ 0.5 (median 0.45); the shared sets
+themselves do not match (median Jaccard 0.05, none ≥ 0.5) because Method 2 calls 43% of neurons shared; 59% of
+Method 1's shared neurons are also Method 2 shared (median 67% per parent), only a mild enrichment over that base
+rate.
+
+Sentence to write: *The two methods agree on where the blocks are and that the margins null has none, but not on
+who is shared: the count model's memberships are diffuse (63% of its blocks have no anchor neuron), so its shared
+sets are not identifiable in the separability sense and should be read as soft memberships; Method 1's sparse,
+anchored components are the primary overlap estimate, and the causal test (R7) treats Method 2 pairs as the larger,
+weaker family.* Report Method 2's null (6 of 402 split, 2 stable components, 46 shared) as the evidence that its
+blocks are real even if its memberships are soft.
 
 ### R6. The threshold hierarchy agrees with the fits and merges the overlaps
 Sentence: *The model-free hierarchy finds the same sub-structure: 2,350 of 4,048 Method 1 components match a threshold
