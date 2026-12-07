@@ -1,8 +1,38 @@
 # E1/E2 GPU job (single-neuron ablation and steering of the 75 bridges)
 
-Status 2026-12-07 (Oscar's session): code written and validated, job built, full run **not done**. It was started on
+Status 2026-12-07: **full run done on Cannon** (see "Run record" below). Earlier (Oscar's session): code written and validated, job built. It was started on
 an RTX 3060 Ti (8 GB) and stopped after 160 of 22,679 prompts because the PC ran short of RAM. No results exist yet.
 Rules are in `e1_prereg.json`, written before any result was looked at.
+
+## Run record (2026-12-07, Michelle's session, Cannon)
+
+**Done.** All 2,933,583 rows evaluated exactly once (coverage check in `cannon/e1_analyze.sh`); analysis in
+`results/e1_results.md`, `results/e1_units.json`, `results/e1_analyze.log`. Shards, job files, pilot, screen outputs and
+logs archived to Blob `stat236/full_v1_mm/simple_model_e1/` (indexes `blob_index/full_v1_mm_simple_model_e1_*.json`).
+
+| step | Cannon job | where | notes |
+|---|---|---|---|
+| inputs | 66879506 (`test`, 4 min) | `cannon/e1_inputs.sh` | rebuilds the screen and the job from the netscratch run outputs (symlinked layout under `$WORK/simple_model_e1/code`) |
+| pilot | 66880077 (`gpu_test`, 4 × MIG 3g.20gb, 2 min) | `cannon/e1_gpu.sh`, `LIMIT=512` | 6,000 prompts/h per slice; separate `pilot/` dir |
+| full run, part 1 | 66882652 (`gpu_test`, 4 slices) | `cannon/e1_gpu.sh` | 67 of 355 shards, then suspended by FASRC with every gpu_test job (14:19 UTC); cancelled 15:43 UTC |
+| full run, part 2 | 66888725 (`gpu_test`, 4 slices, 44 min) | `cannon/e1_gpu.sh`, `NPARTS=4` | the other 288 shards, ~6,450 prompts/h per slice. A charged `gpu` copy (66888716) was queued in parallel during a GPU-partition outage and cancelled before it ran |
+| analysis | 66902858 (`test`) | `cannon/e1_analyze.sh` | coverage check, then `e1_analyze.py ... --category-pass job/category_pass.json` |
+| archive | 66903751 (`test`) | `cannon/e1_upload.sh` | azcopy + size/MD5 read-back verification per folder |
+
+Environment: Cannon venv torch 2.15.0+cu132, transformers 5.24.0, numpy 2.5.5; A100-SXM4-40GB MIG 3g.20gb slices.
+Model: the cached `meta-llama/Llama-3.1-8B` @ d04e592 (byte-identical to the NousResearch mirror @ 1f47e50 named above).
+
+What differs from Oscar's setup (none changes the computation):
+- `stream_eval.py`: `--part/--nparts` (shards split by index % nparts, file names unchanged), and a shim for
+  `create_causal_mask`, whose `past_key_values` argument is called `cache` in transformers 5.24 (the runner failed
+  otherwise).
+- **Screen regeneration gave 74 of the 75 passing bridges** (L16#1379, parent 167, did not pass again; a margin flip like
+  those in the E3 audit). As the prereg says, `e1_build.py` used the table's 75. In that fallback the rebuilt
+  `classes.json` / `jobs.json` had empty token classes for that bridge, so the committed `job/jobs.json` and
+  `job/classes.json` (identical otherwise) were used; the rebuilt copies are kept on Blob as `job/*.rebuilt.json`.
+  `rows.npz` / `tokens.npz` came from the rebuild (same counts: 25,997 pairs, 22,679 prompts, 2,933,583 rows).
+- Reading E2: when a bridge's X and Y top-2 classes are the same set (e.g. L27#10602, `201`/`200` on both sides),
+  "own" and "other" slopes are identical by construction.
 
 ## Files
 

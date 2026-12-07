@@ -30,6 +30,9 @@ from transformers import AutoModelForCausalLM
 from transformers.masking_utils import create_causal_mask
 
 D_MLP = 14336
+# transformers renamed create_causal_mask's past_key_values argument to cache (5.24 on Cannon has `cache`)
+import inspect as _inspect
+_CACHE_KW = "past_key_values" if "past_key_values" in _inspect.signature(create_causal_mask).parameters else "cache"
 
 
 def _rotate_half(x):
@@ -124,8 +127,8 @@ class Streamer:
             x = self.embed(ids).to(dev)
             pid = torch.arange(T, device=dev).unsqueeze(0)
             att = torch.ones(1, T, dtype=torch.long, device=dev)
-            mask = create_causal_mask(config=self.cfg, inputs_embeds=x, attention_mask=att, past_key_values=None,
-                                      position_ids=pid)
+            mask = create_causal_mask(config=self.cfg, inputs_embeds=x, attention_mask=att, position_ids=pid,
+                                      **{_CACHE_KW: None})
             cos, sin = self.rot(x, pid)
             hs.append(x); masks.append(mask); pes.append((cos, sin)); pids.append(pid); Ts.append(T)
             cos_ts.append(cos[:, T - 1:T]); sin_ts.append(sin[:, T - 1:T])
@@ -214,6 +217,8 @@ def main():
     ap.add_argument("--group", type=int, default=32, help="prompts per streamed layer pass")
     ap.add_argument("--limit", type=int, default=0, help="only the first N prompts (pilot)")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--part", type=int, default=0, help="this process's part (0-based); shards with index %% nparts == part")
+    ap.add_argument("--nparts", type=int, default=1, help="number of parallel processes (e.g. one per MIG slice)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     R = np.load(a.rows)
@@ -255,7 +260,7 @@ def main():
     t0 = time.monotonic(); done = 0
     for s0 in range(0, len(prompts), a.shard_size):
         f = out / f"shard_{s0 // a.shard_size:05d}.npz"
-        if f.exists():
+        if (s0 // a.shard_size) % a.nparts != a.part or f.exists():
             continue
         O = {k: [] for k in ("row_id", "prompt", "kl", "kl_paired", "top1", "top1_base", "clean_top1",
                              "cls_lp", "cls_lp_base", "clean_cls_lp", "noise_kl")}

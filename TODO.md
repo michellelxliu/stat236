@@ -3,6 +3,13 @@
 Running to-do list (newest first within each section). Detail lives in the linked files.
 
 ## Ongoing
+- 2026-12-07 — DONE 18:31 UTC: E1/E2 bridge ablation + steering (collaborators' handoff
+  `laasya_and_michelle_simple_model/HANDOFF_MICHELLE.md`; branch merged locally into main, not pushed). E1 (b controls): 6/75 bridges
+  causally two-sided vs 0/256 non-bridges, +0.080 [+0.026, +0.145]; category survivors 3/36 vs others 3/39. E2 pattern 18/75.
+  `e1_gpu/results/e1_results.md`; run record (jobs, deviations: 74/75 regenerated, committed classes used, Cannon not 3060 Ti)
+  in `e1_gpu/README.md`. gpu_test 66882652 (suspended by FASRC, 67 shards) + 66888725 (288 shards, 44 min); charged gpu 66888716
+  cancelled before it ran. Blob `stat236/full_v1_mm/simple_model_e1/` (5 indexes `blob_index/full_v1_mm_simple_model_e1_*.json`,
+  all verified). NEXT: interpret with collaborators; push (not done).
 - 2026-12-05 — DONE 2026-12-06 07:16 UTC: Causal test Tier 2 (user: "Start Tier 2 on gpu_test").
   Resubmitted as gpu_test 66515360 after the first two jobs hit 12 h (second slot held by other sessions). v2.1: 0 shared
   of 97 testable real pairs (mm-bkn 0/69, mm-hpf 0/28) vs random 0/165; mm-hpf S does less per neuron than random.

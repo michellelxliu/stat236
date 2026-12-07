@@ -1,0 +1,38 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/classes.json",
+  "bytes": 20435,
+  "md5_b64": "0S/mJ/i2kDHR7xX2VKHDEQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/classes.rebuilt.json",
+  "bytes": 20363,
+  "md5_b64": "uD2b9vpQecQMh1ugd/P2dA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/jobs.json",
+  "bytes": 339351,
+  "md5_b64": "tQlobeUI8WhBBCL1xGdOOA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/jobs.rebuilt.json",
+  "bytes": 339295,
+  "md5_b64": "OMjIHylQJ+6oAT2eN73yyA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/rows.npz",
+  "bytes": 108544297,
+  "md5_b64": "oS6jmJj2GDjgt7KL3c9nsA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/job/tokens.npz",
+  "bytes": 84651566,
+  "md5_b64": "1yYYs4U8etxH1RFA5xO0IQ==",
+  "verified": true
+ }
+]

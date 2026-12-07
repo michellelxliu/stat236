@@ -1,0 +1,158 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/GIT_COMMIT",
+  "bytes": 143,
+  "md5_b64": "Tl9Tykgg/qiR+QLXgOJzFA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/cpu_66879380.out",
+  "bytes": 3688,
+  "md5_b64": "7vluE8unEL+Wzpjj2LBMVA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/cpu_66879506.out",
+  "bytes": 2359,
+  "md5_b64": "qG1GMZ0+rohcI8iz59AbWg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/cpu_66902858.out",
+  "bytes": 10927,
+  "md5_b64": "bGZUjMHe/nbetVIQDLXMQg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/cpu_66903751.out",
+  "bytes": 60,
+  "md5_b64": "cVKZIKqwmrw2jbXYUhPbHQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_build.log",
+  "bytes": 424,
+  "md5_b64": "H4Nk/Hc9W9DLvgwLCWNyIQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66880077/gpus.txt",
+  "bytes": 672,
+  "md5_b64": "Mvk4cbHsdSdDlqk+QIz7Sw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66880077/part_0.log",
+  "bytes": 561,
+  "md5_b64": "IQ7vWTUhDPi8u5v1i4wvGw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66880077/part_1.log",
+  "bytes": 561,
+  "md5_b64": "Xo34Qx53UYVApvyOjavRXw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66880077/part_2.log",
+  "bytes": 561,
+  "md5_b64": "CgbxKB0+IGqa15NRdOYzDA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66880077/part_3.log",
+  "bytes": 561,
+  "md5_b64": "Y+lgPYOFRVOI90pyOolO7Q==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66882652/gpus.txt",
+  "bytes": 750,
+  "md5_b64": "Sid1Kl49EWfF6gh4ZyLPyw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66882652/part_0.log",
+  "bytes": 3446,
+  "md5_b64": "8oyldZpgFDDaINukTAoIUA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66882652/part_1.log",
+  "bytes": 3348,
+  "md5_b64": "V1u7sWml7leqdUaoZnEE0g==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66882652/part_2.log",
+  "bytes": 3397,
+  "md5_b64": "RdPP0MzdoeUBEIfFqfDm4A==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66882652/part_3.log",
+  "bytes": 3397,
+  "md5_b64": "1NU7V3o3GSdZF5jsj9c5dg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66888725/gpus.txt",
+  "bytes": 828,
+  "md5_b64": "+iS34y8KPCOi10Av70AdUQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66888725/part_0.log",
+  "bytes": 14585,
+  "md5_b64": "5M4QBSp1bQcEKLqenxcqFA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66888725/part_1.log",
+  "bytes": 14696,
+  "md5_b64": "bTWB9VxqHCWXWDqPYw9DPA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66888725/part_2.log",
+  "bytes": 14397,
+  "md5_b64": "iDBb0wtR2LuRsYde+68cNA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/e1_gpu_66888725/part_3.log",
+  "bytes": 14299,
+  "md5_b64": "aefV1zab1hbG8e0OyRqbig==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/gpu_66880077.out",
+  "bytes": 5454,
+  "md5_b64": "8FXPLSgu7wYok8IwXae8pg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/gpu_66882652.out",
+  "bytes": 5276,
+  "md5_b64": "v0MkP6GMe4Wy1S+333GxJA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/gpu_66888725.out",
+  "bytes": 6427,
+  "md5_b64": "J/AsoZrK5P2L5oM8aADWPw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/model_path",
+  "bytes": 141,
+  "md5_b64": "45kRYbtXOWa8/gY7BaSIMQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/simple_model_e1/run_logs/purpose_bridge_context.log",
+  "bytes": 986,
+  "md5_b64": "pvBWU/Fd2JH/cdvF6M+t8g==",
+  "verified": true
+ }
+]
