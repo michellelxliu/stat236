@@ -72,9 +72,38 @@ def load_C(pid: int):
     return members, half(even) + half(~even)
 
 
-def embed_k3(C):
+def largest_triangle_verts(R):
+    """Lecture-style: take the maximum-area triangle on the convex hull of finite rows of R.
+    This matches the visual in Lec10 (points inside a triangle) better than SPA on dense graphs.
+    """
+    from scipy.spatial import ConvexHull
+
+    ok = np.where(np.isfinite(R).all(1))[0]
+    pts = R[ok]
+    if len(pts) < 3:
+        return ok[:3] if len(ok) >= 3 else ok
+    hull = ConvexHull(pts)
+    h = hull.vertices
+    best = None
+    for a in range(len(h)):
+        for b in range(a + 1, len(h)):
+            for c in range(b + 1, len(h)):
+                tri = pts[[h[a], h[b], h[c]]]
+                area = 0.5 * abs(
+                    (tri[1, 0] - tri[0, 0]) * (tri[2, 1] - tri[0, 1])
+                    - (tri[1, 1] - tri[0, 1]) * (tri[2, 0] - tri[0, 0])
+                )
+                if best is None or area > best[0]:
+                    best = (area, ok[[h[a], h[b], h[c]]])
+    return best[1]
+
+
+def embed_k3(C, vertex_mode="hull"):
     lam, R, ok = pub.score_R(C, 3)
-    verts = pub.spa(R, 3)
+    if vertex_mode == "spa":
+        verts = pub.spa(R, 3)
+    else:
+        verts = largest_triangle_verts(R)
     pi = pub.membership(R, verts)
     return lam, R, ok, verts, pi
 
@@ -158,7 +187,7 @@ def main():
     fig.text(
         0.5,
         0.01,
-        r"Observations: points concentrate in a triangle; vertices $V_1,V_2,V_3$ are SPA estimates of pure communities (Lecture 10).",
+        r"Observations: points concentrate in a triangle; $V_1,V_2,V_3$ are maximum-area hull vertices (Lecture 10 geometry).",
         ha="center",
         fontsize=9,
         style="italic",
