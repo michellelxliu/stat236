@@ -1,0 +1,145 @@
+% Approach 2: Threshold hierarchy — integrated Methods + Results
+% Numbers from merge_check / merge_causal / purpose_bridge / bridge_robust (audited).
+
+\subsection{Approach 2: Threshold hierarchy}
+\label{sec:threshold-hierarchy}
+
+Where Approach~1 fits a mixed-membership model, Approach~2 is
+\textbf{model-free}. We reuse the pairwise $z$-scores already computed for
+the Leiden parents. Inside each parent we read clusters from a single-linkage
+tree while raising the $z$ cutoff. At every level we obtain a
+\textbf{partition} of that parent's neurons. This gives a baseline that does
+not depend on model fitting, a check on Approach~1, and a place to look for
+neurons with candidate multiple roles: a partition has no shared membership,
+but neurons that \emph{link} two clusters at a merge can be active in both
+children's contexts.
+
+\paragraph{Co-occurrence $z$-scores.}
+Following Shilov et al.~\cite{shilov2026largescaleneuroncommunitydiscovery},
+let $c_{ab}$ be the number of discovery prompts on which neurons $a$ and $b$
+both fire, and let $\mu_{ab}$ and $\sigma_{ab}$ be the mean and standard
+deviation of $c_{ab}$ under $20$ curveball shuffles of the prompt$\times$neuron
+indicator matrix (row and column margins fixed). Define
+\[
+z_{ab}
+=
+\frac{c_{ab}-\mu_{ab}}
+{\max\bigl(\sigma_{ab},\,\sqrt{\max(\mu_{ab},0.25)}\bigr)}.
+\]
+Thus $z_{ab}$ is co-firing in excess of what the two neurons' popularity
+predicts.
+
+\paragraph{Hierarchical structure.}
+Fix a parent $P$ and threshold $t$, and let $G_P(t)$ be the graph on $P$ with
+an edge $(a,b)$ when $z_{ab}\ge t$. The clusters at level $t$ are the
+connected components of $G_P(t)$ with singletons removed. We use
+\[
+t\in\{8,10,12,16,20,24,32,40,48,64,96,128,192,256,384,512\}.
+\]
+Raising $t$ deletes edges, so the clusters across levels form a tree; at each
+level they partition the neurons (no neuron belongs to two clusters). Sorting
+a parent's pairs by $z$ and merging with union--find builds the whole tree in
+one pass.
+
+The \textbf{children} of a cluster $U$ are its maximal proper subsets that are
+themselves clusters in the same parent. $U$ is a \textbf{merge} if it has at
+least two children; its two largest children are $X$ and $Y$, and its
+\textbf{merge level} is the highest $t$ at which $U$ is still a component.
+$U$ is a \textbf{grow} if it has exactly one child $X$ and $U\setminus X$
+consists only of former singletons; grows control for adding neurons without
+adding a second cluster. Within a merge, the \textbf{bridges} are the two
+neurons on each side with the strongest cross-side $z$; the
+\textbf{non-bridges} are the two weakest (only if the side has at least four
+neurons).
+
+\subsubsection{Tests and results}
+We evaluate the hierarchy with three tests. Parameters and outcomes are
+stated together below.
+
+\paragraph{Structural agreement with HPF.}
+\textit{Method.}
+For each HPF overlap with shared set $S=A\cap B\neq\emptyset$ and private
+parts $A'=A\setminus S$, $B'=B\setminus S$ in the same parent, we ask whether
+the hierarchy merges $A'$ with $B'$ and whether $S$ holds that merge. We
+report how often $A\cup B$ matches a threshold cluster (Jaccard $\ge 0.9$);
+how often deleting $S$ lowers the join level
+$z_{\mathrm{join}}(A',B')$ versus deleting $|S|$ random private neurons
+($20$ draws); whether deleting $S$ disconnects $A'$ from $B'$; and whether a
+direct $A'$--$B'$ edge remains.
+
+\textit{Result.}
+Of $898$ HPF overlaps, \textbf{433} ($48\%$) have union Jaccard $\ge 0.9$
+with a threshold cluster (median best Jaccard $0.87$; one nested pair
+excluded). On those $433$ merges, deleting $S$ lowers the join level in
+\textbf{40.0\%} $[35.6,\,44.6]$, versus \textbf{24.4\%} $[22.9,\,26.1]$ for
+size-matched private deletions. Median join level falls from $187.9$ with $S$
+to $167.7$ without. Deleting $S$ \textbf{never} disconnects a pair
+($0/433$), and \textbf{every} pair retains a direct private--private edge
+($433/433$; median best direct $z=167.7$). So $S$ raises the join level more
+often than random private neurons, but it is not the structural glue of the
+merge.
+
+\paragraph{Set-level causal effects.}
+\textit{Method.}
+On held-out prompts we score threshold clusters by necessity and sufficiency
+as in Shilov et al.: necessary if zero-ablating the set yields
+$\mathrm{KL}\ge 0.7$; certified if additionally some contiguous layer
+sub-span has layer necessity $\ge 0.7$ and sufficiency $\le 0.2$. A prompt is
+assigned when at least two members fire; clusters matching more than $200$
+prompts are capped at $200$ with Horvitz--Thompson weights ($2{,}283$ clusters
+in $231$ parents; $444{,}152$ pairs). We then compare merges to grows on
+paired (union, child, prompt) rows: the \textbf{gain} is the rate at which
+the union is necessary where the child is not ($95\%$ parent bootstrap).
+
+\textit{Result.}
+The HT-weighted certified rate is about \textbf{1\%} of matched prompts at
+every level $t$ (e.g.\ $0.7$--$0.9\%$ through $z=256$), so there is no level
+at which certification stops. On $6{,}584$ merge rows the necessity gain is
+\textbf{3.7\%} $[2.9,\,4.5]$, versus \textbf{0.8\%} $[0.5,\,1.1]$ on
+$9{,}485$ grow rows; the gap rises with merge level (about $1.6\%$ at
+$z=96$ to $6.7\%$ at $z\ge 384$). On $167$ prompts where the union and both
+largest children were tested, the union is certified while neither child is
+in \textbf{4.8\%} $[0.7,\,9.2]$. Merges therefore add set-level necessity
+beyond growing a cluster by a similar number of neurons; this is redundancy
+between parts, not evidence about single bridge neurons.
+
+\paragraph{Purpose screen for bridges.}
+\textit{Method.}
+We restrict to merges whose children $X$ and $Y$ already have distinct
+next-token distributions on held-out prompts (exclusive co-firing: at least
+two members of one child fire and fewer than two of the other; excess TV
+$\ge 0.25$, permutation $p\le 0.05$, $\ge 10$ contexts per side). On each such
+merge we test the two bridges and two non-bridges per side. For a neuron $n$,
+an $X$-context (resp.\ $Y$) is a held-out prompt where $n$ fires under that
+exclusive rule. In \emph{each} document half, next-token total variation must
+meet excess TV $\ge 0.25$ and permutation $p\le 0.01$ ($200$ side-label
+relabelings), with $\ge 10$ contexts per side and the smaller side $\ge 20\%$
+of firings; \textbf{both halves} must pass. Controls are non-bridges,
+$20$ shuffled partitions of $X\cup Y$ with the same sizes, and same-layer
+popularity-matched neurons outside the parent. The main contrast is the
+bridge pass rate minus the non-bridge rate ($95\%$ parent bootstrap). The
+screen is correlational.
+
+\textit{Result.}
+Of $432$ merges, \textbf{172} in $118$ parents enter the screen. Bridges pass
+at \textbf{10.9\%} $[8.0,\,13.8]$ ($75/688$), versus non-bridges
+\textbf{4.6\%} ($20/438$), shuffled partitions \textbf{1.2\%}
+($170/13{,}760$), and popularity \textbf{0.6\%} ($4/688$). Bridge minus
+non-bridge: \textbf{$+6.3$} points $[+3.5,\,+9.2]$. Typical passing examples
+are neighbouring outputs (e.g.\ \texttt{\^{}} vs.\ \texttt{\_}, \texttt{two}
+vs.\ \texttt{2}, \texttt{-ing} vs.\ \texttt{-ed}). Changing one setting at a
+time (cutoff $c\in\{1,2,3\}$, bridges per side $b\in\{1,2,3\}$, margin
+$\in\{0.15,0.25,0.35\}$) keeps every bridge--non-bridge interval above zero;
+the weakest is cutoff $3$ ($+3.7$ $[+0.7,\,+6.7]$). Grouping tokens into
+eleven coarse categories removes the gap ($+2.0$ $[-0.6,\,+4.8]$); $36$ of
+$73$ token-level passes survive, and $31$ of $37$ losses share the same top
+category on both sides. Thus bridges mark two fine-grained next-token
+contexts more often than controls, usually of the same kind---not two
+unrelated causal jobs.
+
+\paragraph{Summary.}
+The threshold hierarchy recovers nearly half of HPF overlaps as merges, but
+shared HPF neurons are not the merge glue; merges add set-level necessity
+relative to grows; and bridge neurons pass a two-context next-token screen
+more often than non-bridges, shuffled labels, and popularity matches, in a
+way that is robust to settings and collapses under coarse categories.
