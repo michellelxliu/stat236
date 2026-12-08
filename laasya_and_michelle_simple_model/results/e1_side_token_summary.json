@@ -1,0 +1,102 @@
+{
+  "n_bridges": 75,
+  "n_twosided_e1": 6,
+  "twosided": {
+    "n": 6,
+    "both_down": 1,
+    "both_down_strict": 1,
+    "x_down": 2,
+    "y_down": 3,
+    "median_dX": 0.0,
+    "median_dY": -0.0105,
+    "mean_min_side": -0.02566666666666667
+  },
+  "other": {
+    "n": 69,
+    "both_down": 20,
+    "both_down_strict": 20,
+    "x_down": 32,
+    "y_down": 33,
+    "median_dX": 0.0,
+    "median_dY": 0.0,
+    "mean_min_side": -0.04544927536231884
+  },
+  "share_both_down_twosided": {
+    "rate": 0.16666666666666666,
+    "ci": [
+      0.0,
+      0.5
+    ]
+  },
+  "share_both_down_other": {
+    "rate": 0.2898550724637681,
+    "ci": [
+      0.17721518987341772,
+      0.4189298169136878
+    ]
+  },
+  "diff_twosided_minus_other": {
+    "diff": -0.12318840579710147,
+    "ci": [
+      -0.39487295825771324,
+      0.2852519893899208
+    ]
+  },
+  "twosided_detail": [
+    {
+      "bridge": "L27#10602",
+      "parent": 1,
+      "dX": -0.0,
+      "dY": -0.029,
+      "both_down": false,
+      "topX": "201",
+      "topY": "200"
+    },
+    {
+      "bridge": "L25#38",
+      "parent": 48,
+      "dX": -0.01,
+      "dY": 0.023,
+      "both_down": false,
+      "topX": "are",
+      "topY": "be"
+    },
+    {
+      "bridge": "L28#8678",
+      "parent": 94,
+      "dX": -0.031,
+      "dY": -0.021,
+      "both_down": true,
+      "topX": "two",
+      "topY": "2"
+    },
+    {
+      "bridge": "L25#639",
+      "parent": 156,
+      "dX": 0.007,
+      "dY": 0.0,
+      "both_down": false,
+      "topX": ",",
+      "topY": "million"
+    },
+    {
+      "bridge": "L5#5645",
+      "parent": 163,
+      "dX": 0.0,
+      "dY": 0.011,
+      "both_down": false,
+      "topX": "example",
+      "topY": "the"
+    },
+    {
+      "bridge": "L23#6282",
+      "parent": 189,
+      "dX": 0.0,
+      "dY": -0.084,
+      "both_down": false,
+      "topX": "{",
+      "topY": "frac"
+    }
+  ],
+  "caveat": "Uses published *median* delta log-prob per bridge (e1_results.md), not per-prompt tests. Negative means ablation lowers that side's top-class log-prob. Zero-ish values (\u00b10.000) are effectively no movement. Per-prompt shards are on Blob/Cannon, not local."
+}

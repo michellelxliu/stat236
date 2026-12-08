@@ -1,0 +1,133 @@
+{
+  "n_parents_total": 4299,
+  "n_distinct_ends": 334,
+  "interior": {
+    "passes": 1064,
+    "n": 12463,
+    "rate": 0.08537270320147637,
+    "ci": [
+      0.06710165200833676,
+      0.10449712823140121
+    ]
+  },
+  "pure": {
+    "passes": 13,
+    "n": 2293,
+    "rate": 0.0056694286960314,
+    "ci": [
+      0.0017181946147410729,
+      0.010941195555793155
+    ]
+  },
+  "popularity": {
+    "passes": 27,
+    "n": 12463,
+    "rate": 0.002166412581240472,
+    "ci": [
+      0.00024819449735292195,
+      0.004666875177436794
+    ]
+  },
+  "interior_minus_pure": {
+    "diff": 0.07970327450544497,
+    "ci": [
+      0.0602581027589711,
+      0.10172239570456354
+    ]
+  },
+  "interior_minus_pop": {
+    "diff": 0.0832062906202359,
+    "ci": [
+      0.06524646921151324,
+      0.10241814384949821
+    ]
+  },
+  "parents_with_any_interior_pass": 147,
+  "by_size": [
+    {
+      "bin": "8-16",
+      "parents": 40,
+      "interior": "5/204",
+      "interior_rate": 0.024509803921568627,
+      "pure": "1/209",
+      "pure_rate": 0.004784688995215311,
+      "pop": "0/204",
+      "pop_rate": 0.0
+    },
+    {
+      "bin": "17-32",
+      "parents": 87,
+      "interior": "47/1151",
+      "interior_rate": 0.04083405734144222,
+      "pure": "0/518",
+      "pure_rate": 0.0,
+      "pop": "0/1151",
+      "pop_rate": 0.0
+    },
+    {
+      "bin": "33-64",
+      "parents": 108,
+      "interior": "148/3124",
+      "interior_rate": 0.04737516005121639,
+      "pure": "0/748",
+      "pure_rate": 0.0,
+      "pop": "0/3124",
+      "pop_rate": 0.0
+    },
+    {
+      "bin": "65-344+",
+      "parents": 99,
+      "interior": "864/7984",
+      "interior_rate": 0.10821643286573146,
+      "pure": "12/818",
+      "pure_rate": 0.014669926650366748,
+      "pop": "27/7984",
+      "pop_rate": 0.003381763527054108
+    }
+  ],
+  "note": "Fit Mixed-SCORE K=2 on each parent's train co-occurrence (rank<=5). Pure = membership >=0.9; interior = 0.2..0.8. Distinct ends: exclusive held-out contexts (cutoff 2), excess TV>=0.25, perm p<=0.05. No shuffled-interior control in this full run (unlike the 7-parent pilot). Pure neurons: up to 5 per end. Parent bootstrap B=2000.",
+  "pilot_7_parents_in_full_table": [
+    {
+      "parent": 1,
+      "interior": "10/140",
+      "pure": "4/9",
+      "pop": "0/140"
+    },
+    {
+      "parent": 7,
+      "interior": "15/207",
+      "pure": "0/8",
+      "pop": "0/207"
+    },
+    {
+      "parent": 51,
+      "interior": "1/84",
+      "pure": "0/9",
+      "pop": "0/84"
+    },
+    {
+      "parent": 69,
+      "interior": "0/54",
+      "pure": "0/8",
+      "pop": "0/54"
+    },
+    {
+      "parent": 104,
+      "interior": "1/78",
+      "pure": "0/5",
+      "pop": "0/78"
+    },
+    {
+      "parent": 139,
+      "interior": "0/54",
+      "pure": "0/9",
+      "pop": "0/54"
+    },
+    {
+      "parent": 212,
+      "interior": "2/50",
+      "pure": "0/7",
+      "pop": "0/50"
+    }
+  ]
+}

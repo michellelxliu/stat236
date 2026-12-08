@@ -155,11 +155,27 @@ No. Pairs whose shared neuron splits by next token are no more likely to pass th
 (all near the 5–7% chance rate, 0 pass the full shared test). A neuron can track different tokens on two sides
 without ablating it hurting both sides more than ablating private neurons.
 
-### 3.7 Mixed-SCORE variant (K = 2, 12 parents run locally)
+### 3.7 Mixed-SCORE variant (K = 2, all 4,299 parents)
 
-In 7 parents with two distinct ends, neurons in the interior of the simplex pass the purpose test at 4.2% (28/667),
-versus 0.5% for shuffled interiors and 0% popularity-matched. Pure-end neurons pass at 7.3% (4/55), so being in the
-interior is not more two-purpose than being at an end. Small sample, treat as exploratory.
+**Full run** (`check_each_parent.py` → `purpose_score_each.jsonl`, summary `purpose_score_all.md`).
+Fit Mixed-SCORE with $K=2$ on each parent's train co-occurrence (top-5 ranks). Pure ends =
+membership ≥ 0.9; interior = membership in $[0.2, 0.8]$. A parent enters the purpose screen when the two
+pure ends have distinct held-out next-token distributions (cutoff 2, excess TV ≥ 0.25, permutation $p$ ≤ 0.05).
+
+**334 / 4,299** parents have distinct ends. On those parents (parent bootstrap):
+
+| unit | passes / n | rate [95% CI] |
+|---|---|---|
+| interior | 1,064 / 12,463 | **8.5% [6.7, 10.4]** |
+| pure ends (≤5 per side) | 13 / 2,293 | 0.6% [0.2, 1.1] |
+| popularity | 27 / 12,463 | 0.2% [0.0, 0.5] |
+
+Interior − pure **+8.0** [+6.0, +10.2]; interior − popularity **+8.3** [+6.5, +10.2]. Rate rises with parent
+size (2.5% at 8–16 neurons → 10.8% at ≥65). Still **correlational**.
+
+**Pilot (7 parents, older):** interior 4.2% (28/667) vs shuffled 0.5% vs pure 7.3% (4/55) vs popularity 0%. The
+full run reverses the interior-vs-pure comparison; the pilot was under-powered on pure ends. Shuffled labels were
+not re-run on all 334 parents (CPU cost); the pilot shuffled rate was 0.5%.
 
 ### 3.8 Bridge neurons in the threshold hierarchy (simple model)
 

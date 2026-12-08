@@ -415,24 +415,51 @@ The only differences are:
 | original, §4.3 | 10.9% [8.0, 13.8] (75/688) | 4.6% (20/438) | 1.2% (170/13,760) | 0.6% (4/688) | +6.3 [+3.5, +9.2] |
 | E3 baseline | 10.6% [7.8, 13.4] (73/688) | 4.8% (21/438) | 1.2% (166/13,760) | 0.6% (4/688) | +5.8 [+3.2, +8.5] |
 
+### 4.7 Mixed-SCORE on all parents (`results/purpose_score_all.md`)
+
+The same correlational purpose screen, with $A$/$B$ = Mixed-SCORE pure ends ($K=2$, membership ≥ 0.9) and
+tested units = interior neurons (membership in $[0.2, 0.8]$), was run on **every** parent with a local train
+matrix (`code/check_each_parent.py`).
+
+| | |
+|---|---|
+| Parents scored | 4,299 |
+| Distinct pure ends (enter screen) | 334 |
+| Interior pass rate | **8.5% [6.7, 10.4]** (1,064 / 12,463) |
+| Pure-end pass rate (≤5 / side) | 0.6% [0.2, 1.1] (13 / 2,293) |
+| Popularity | 0.2% [0.0, 0.5] (27 / 12,463) |
+| Interior − pure | **+8.0** [+6.0, +10.2] |
+
+A 7-parent pilot had suggested interiors were *not* above pure ends (4.2% vs 7.3%); that comparison does **not**
+hold on the full set. Still correlational; shuffled labels were not re-run on all 334 parents.
+
+### 4.8 E1 side-token check (CPU, `results/e1_side_token.md`)
+
+Michelle's E1 run finds 6/75 bridges two-sided under the pre-registered KL rank test. Using the published
+*median* $\Delta\log\pi$ of each side's top class (no local shards): only **1 of those 6** (L28\#8678, `two` vs
+`2`) has both sides' top-class log-prob down under ablation. The other 69 bridges show both-sides-down in 20/69
+cases by the same median rule, so the E1 winners are **not** enriched for side-token necessity. Treat E1 as an
+exploratory KL probe, not evidence that bridges implement the two next-token contexts.
+
 ## 5. What the evidence supports
 
 1. **Correlational, replicated in both document halves.** Bridge neurons fire before different next tokens on the
    two children's prompts in 10.9% of cases, against 4.6% for non-bridges, 1.2% shuffled and 0.6%
    popularity-matched. The gap holds when the context cutoff, the number of bridges per side or the pass margin
    is changed (§4.6). It disappears when next tokens are grouped into coarse categories (+2.0 points [−0.6, +4.8]),
-   so it is mainly about neighbouring outputs of one kind.
+   so it is mainly about neighbouring outputs of one kind. Mixed-SCORE interiors show the same pattern at scale
+   (§4.7): 8.5% vs 0.6% pure / 0.2% popularity on 334 parents.
 2. **Causal, set level.** A merged union is necessary where its part is not in 3.7% of rows, against 0.8% for
    grows, rising to 6.7% at $z \ge 384$. This is consistent with redundancy between the parts.
-3. **Not supported.** No claim that bridges or shared neurons "do two jobs" causally. Neither the bridge screen
-   nor the shared-neuron ablation shows it. The two sides are usually close neighbours ("two" vs "2"), not
-   unrelated functions.
+3. **Not supported.** No claim that bridges or shared / interior neurons "do two jobs" causally. E1's two-sided
+   KL hits mostly do not move both sides' top tokens (§4.8). The two sides are usually close neighbours
+   ("two" vs "2"), not unrelated functions.
 
 ## 6. Limitations (state these in the report)
 
 1. **The bridge probe is correlational.** It shows a neuron is *active and attributed* in two contexts that are
-   followed by different tokens. It does not show the model *uses* the neuron for either. The causal follow-up is
-   planned in `HANDOFF_MICHELLE.md`.
+   followed by different tokens. It does not show the model *uses* the neuron for either. E1/E2 (GPU) and the
+   CPU side-token check (§4.8) do not upgrade this to a two-job causal claim.
 2. **"Purpose" is coarse.** It means the actual next token in the text, not the model's prediction (which is not
    stored locally). Many passes are neighbouring tokens, and on 11 coarse categories the bridge vs non-bridge gap is
    not significant (§4.6). The categories are themselves a hand-written rule, and "other" is a large catch-all.
@@ -496,6 +523,10 @@ listed is in `results/` or summarized above.
 | `purpose_bridge_context.md`, `purpose_bridge_certified.md` | §4.3 results for both versions of step 1 |
 | `purpose_bridge_prereg.json`, `purpose_screen_prereg.json` | rules fixed in advance, with the dated deviation notes |
 | `REPORT.md` | full report across HPF, BKN, Mixed-SCORE and the threshold hierarchy |
+| `purpose_score_all.md`, `purpose_score_all_summary.json` | §4.7 Mixed-SCORE on all 4,299 parents |
+| `purpose_score_each.md`, `purpose_score_each.jsonl` | per-parent Mixed-SCORE table / raw rows |
+| `purpose_score_pilot7.md` | older 7-parent pilot table |
+| `e1_side_token.md`, `e1_side_token_summary.json` | §4.8 CPU side-token check on E1 medians |
 | `audit_figures.md` | independent recomputation of every figure number (58/58 match) and the cutoff sensitivity |
 | `bridge_pass_table.md` | all 75 passing bridges (columns as in the §4.3 examples table) |
 | `bridge_robust_prereg.json` | §4.6 rules, written before running, including the category rule |
