@@ -1,0 +1,141 @@
+\subsection{Approach 3: Mixed-SCORE results}
+\label{sec:mixed-score-results}
+
+We summarize the Mixed-SCORE geometry in the style of Lecture~10
+(Ke, STAT~236) and then state how the purpose-screen numbers support a
+correlational mixed-membership claim. All community ids are from our
+$\gamma=32$ Leiden parents. The purpose screen is correlational
+(next-token total variation on held-out prompts); it is not a causal
+ablation test.
+
+\paragraph{Simplex geometry in the SCORE embedding.}
+Lecture~10 shows that, under DCMM, the rows of the SCORE matrix
+$\widehat R$ concentrate near a low-dimensional simplex whose vertices
+correspond to pure nodes, while mixed nodes fall in the interior.
+Figure~\ref{fig:score-triangles} plots $\widehat R$ for $K=3$ on four
+large parents (exploratory geometry). In each panel the successive-projection
+(SPA) vertices define a triangle; near-pure neurons ($\max_k\pi_{nk}\ge 0.9$)
+sit near the vertices and interior neurons fill the face. Eigenvalue ratios
+$\lambda_1/\lambda_2$ and $\lambda_2/\lambda_3$ are annotated for
+diagnostics only. These $K=3$ panels are for visualization in the lecture
+sense; the purpose screen below uses the pre-specified $K=2$ fit.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_score_triangles_k3.png}
+  \caption{\textbf{Lecture-style Mixed-SCORE geometry ($K=3$).}
+  Rows of $\widehat R=(\hat\xi_2/\hat\xi_1,\hat\xi_3/\hat\xi_1)$ for four
+  Leiden parents, with the SPA simplex outlined. Near-pure neurons
+  (triangles) lie near vertices; interior points (gold) fill the
+  simplex, matching the DCMM picture in Lecture~10. Main analysis uses
+  $K=2$; $K=3$ is shown for geometry only.}
+  \label{fig:score-triangles}
+\end{figure}
+
+\paragraph{The $K=2$ analysis embedding.}
+For the pre-registered analysis we fix $K=2$, so the simplex is an
+interval and $\widehat R\in\mathbb{R}^{n}$. Figure~\ref{fig:score-segments}
+shows the SCORE coordinate for four parents that enter the purpose screen,
+including parents~89 and~205 (which also host hierarchy bridges such as
+superscript vs.\ subscript and \texttt{\$\$} vs.\ \texttt{\$}). Pure ends
+($\pi\ge 0.9$) occupy the extremes; interior neurons
+($0.2\le\pi\le 0.8$) occupy the middle of the segment.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_score_segments_k2.png}
+  \caption{\textbf{Analysis embedding ($K=2$).}
+  SCORE coordinate $R=\hat\xi_2/\hat\xi_1$ with pure A/B and interior
+  labels used in the purpose screen. Parents~89 and~205 overlap with
+  clear hierarchy-bridge examples.}
+  \label{fig:score-segments}
+\end{figure}
+
+\paragraph{Who enters the screen.}
+Of $4{,}299$ parents, $334$ ($7.8\%$) have two pure ends with distinct
+held-out next-token distributions (excess TV $\ge 0.25$, permutation
+$p\le 0.05$). Most of the remainder fail because the ends have too few
+exclusive contexts ($\approx 3{,}019$) or are not token-distinct ($927$).
+Among the $334$, $147$ have at least one interior neuron that passes the
+purpose screen.
+
+\paragraph{Purpose-screen rates support mixed membership as two contexts.}
+On the $334$ entering parents we test whether interior neurons fire before
+different next-token distributions on the two pure ends' contexts, in
+\emph{both} document halves (same rule as Approaches~1--2).
+Figure~\ref{fig:score-support} and Table~\ref{tab:score-purpose} give the
+result.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_score_results_support.png}
+  \caption{\textbf{How the results support the claim.}
+  Left: purpose-screen pass rates with $95\%$ parent-bootstrap intervals.
+  Right: the supporting chain from Lecture~10 geometry to the correlational
+  two-context finding.}
+  \label{fig:score-support}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Mixed-SCORE purpose screen ($K=2$), $334$ parents with distinct ends.
+  Intervals are $95\%$ parent bootstrap.}
+  \label{tab:score-purpose}
+  \begin{tabular}{lrrr}
+    \hline
+    Unit & Passes$/n$ & Rate & $95\%$ CI \\
+    \hline
+    Interior & $1{,}064/12{,}463$ & $8.5\%$ & $[6.7,\,10.4]$ \\
+    Pure ends ($\le 5$/side) & $13/2{,}293$ & $0.6\%$ & $[0.2,\,1.1]$ \\
+    Popularity (outside parent) & $27/12{,}463$ & $0.2\%$ & $[0.0,\,0.5]$ \\
+    \hline
+    Interior $-$ pure (points) & & $+8.0$ & $[+6.0,\,+10.2]$ \\
+    Interior $-$ popularity (points) & & $+8.3$ & $[+6.5,\,+10.2]$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{How these results are supported.}
+\begin{enumerate}
+\item \textbf{Geometry matches the lecture picture.}
+  Under DCMM, pure nodes sit at simplex vertices and mixed nodes in the
+  interior (Lecture~10;~\cite{jin2017mixedscore}). Our within-parent SCORE
+  embeddings show the same organization empirically
+  (Figures~\ref{fig:score-triangles}--\ref{fig:score-segments}), even though
+  the usual DCMM Bernoulli assumptions do not hold for dense co-occurrence
+  counts (Section~\ref{sec:mixed-score}).
+
+\item \textbf{Interior neurons, not pure ends, carry the two-context signal.}
+  If Mixed-SCORE were only recovering two disconnected blocks, pure-end
+  neurons would be the ones that look ``two-sided'' when tested against the
+  other end. Instead, interiors pass at $8.5\%$ while pure ends pass at
+  $0.6\%$ (Table~\ref{tab:score-purpose}). That is exactly the mixed-membership
+  prediction: neurons with mass on both ends are the ones that fire in both
+  contexts with different next tokens.
+
+\item \textbf{The signal is not explained by firing frequency outside the parent.}
+  Popularity-matched neurons outside the parent pass at $0.2\%$. So the
+  elevated interior rate is not a generic property of high-firing neurons.
+
+\item \textbf{Agreement with Approaches~1--2.}
+  The same correlational pattern---units between two sides split next
+  tokens more often than controls---appears for HPF/BKN shared neurons and
+  for hierarchy bridges. Mixed-SCORE therefore supplies a third
+  construction on the \emph{same} Leiden parents, not a conflicting story.
+  Several high-rate SCORE parents (e.g.\ $89$, $205$) also host the
+  clearest hierarchy bridges.
+
+\item \textbf{What is not supported.}
+  These results do \textbf{not} show that interior neurons implement two
+  causal jobs. Soft memberships are not ablation sets, and we do not run
+  necessity/sufficiency on SCORE communities. A seven-parent pilot with a
+  shuffled-interior control ($0.5\%$ pass) is consistent with a low null
+  rate, but that shuffle was not repeated on all $334$ parents.
+\end{enumerate}
+
+\paragraph{One-sentence takeaway.}
+Mixed-SCORE recovers lecture-style simplex (interval) geometry inside Leiden
+parents, and the neurons in the interior of that geometry are the ones that
+correlationally track two next-token contexts---supporting mixed membership
+as a descriptive account of two output contexts, without a causal
+certification for Approach~3.
