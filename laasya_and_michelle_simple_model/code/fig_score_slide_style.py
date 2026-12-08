@@ -221,30 +221,58 @@ def main():
     )
     save(fig, "fig_score_triangle_parent18")
 
-    # ---- K=2 segment in slide style (two ends, one cloud on a line) ----
-    fig, axes = plt.subplots(2, 2, figsize=(8.6, 5.2))
+    # ---- K=2 segment: clean, red vs blue like the project's side-A / side-B figures ----
+    # Colors from fig_bars.py (next-token bar figure)
+    RED, BLUE = "#F5372B", "#611DEE"
+    RED_FILL, BLUE_FILL = "#FBB3AE", "#AABAE1"
+    GRAY = "#C8C8C8"
+    LINE = "#202020"
+
+    fig, axes = plt.subplots(2, 2, figsize=(8.4, 4.6), sharey=True)
     for ax, pid in zip(axes.ravel(), [89, 205, 18, 98]):
         members, C = load_C(pid)
         lam, R, ok = pub.score_R(C, 2)[:3]
         verts = pub.spa(R, 2)
-        t = R[ok, 0]
-        ax.scatter(t, np.zeros_like(t), s=16, c=POINT, linewidths=0, alpha=0.75, zorder=2)
-        ax.plot([R[verts[0], 0], R[verts[1], 0]], [0, 0], color=TRI, lw=1.6, zorder=1)
-        ax.scatter(R[verts, 0], [0, 0], s=55, c=VERT, edgecolors=INK, linewidths=0.8, zorder=3)
-        ax.text(R[verts[0], 0], 0.08, r"$V_1$", color=VERT, ha="center", fontsize=11)
-        ax.text(R[verts[1], 0], 0.08, r"$V_2$", color=VERT, ha="center", fontsize=11)
-        ax.set_ylim(-0.25, 0.25)
+        # order vertices so left = smaller R (side A / red), right = larger R (side B / blue)
+        order = np.argsort(R[verts, 0])
+        vA, vB = int(verts[order[0]]), int(verts[order[1]])
+        pi = pub.membership(R, np.array([vA, vB]))
+        finite = np.isfinite(R).all(1) & np.isfinite(pi).all(1)
+        t = R[:, 0]
+        pureA = finite & (pi[:, 0] >= 0.9)
+        pureB = finite & (pi[:, 1] >= 0.9)
+        mid = finite & (pi[:, 0] >= 0.2) & (pi[:, 0] <= 0.8)
+        other = finite & ~(pureA | pureB | mid)
+
+        ax.plot([t[vA], t[vB]], [0, 0], color=LINE, lw=1.0, zorder=1)
+        if other.any():
+            ax.scatter(t[other], np.zeros(other.sum()), s=10, c=GRAY, linewidths=0, zorder=2, alpha=0.7)
+        if mid.any():
+            ax.scatter(t[mid], np.zeros(mid.sum()), s=14, c="#E8E0D5", edgecolors=LINE, linewidths=0.25, zorder=3)
+        ax.scatter(t[pureA], np.zeros(pureA.sum()), s=22, c=RED_FILL, edgecolors=RED, linewidths=0.6, zorder=4)
+        ax.scatter(t[pureB], np.zeros(pureB.sum()), s=22, c=BLUE_FILL, edgecolors=BLUE, linewidths=0.6, zorder=4)
+        ax.scatter([t[vA]], [0], s=70, c=RED, edgecolors=LINE, linewidths=0.7, zorder=5)
+        ax.scatter([t[vB]], [0], s=70, c=BLUE, edgecolors=LINE, linewidths=0.7, zorder=5)
+        ax.text(t[vA], 0.12, "A", color=RED, ha="center", va="bottom", fontsize=11, weight="bold")
+        ax.text(t[vB], 0.12, "B", color=BLUE, ha="center", va="bottom", fontsize=11, weight="bold")
+
+        ax.set_ylim(-0.22, 0.28)
         ax.set_yticks([])
-        ax.set_xlabel(r"$\hat\xi_2\,/\,\hat\xi_1$", fontsize=11)
-        ax.set_title(rf"Parent {pid} ($n={len(members)}$, $K=2$)", fontsize=11)
+        ax.set_xlabel(r"$\hat\xi_2\,/\,\hat\xi_1$", fontsize=10)
+        ax.set_title(rf"Parent {pid}  ($n={len(members)}$)", fontsize=10, pad=4)
         for s in ("top", "right", "left"):
             ax.spines[s].set_visible(False)
-        ax.spines["bottom"].set_position(("data", 0))
-    fig.suptitle(
-        r"Assuming $K=2$, the simplex is a line segment; we plot the rows of $\widehat R$",
-        fontsize=12,
-        y=1.01,
-    )
+        ax.tick_params(axis="x", labelsize=8)
+
+    from matplotlib.lines import Line2D
+
+    handles = [
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=RED_FILL, markeredgecolor=RED, markersize=8, label="pure A"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE_FILL, markeredgecolor=BLUE, markersize=8, label="pure B"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="#E8E0D5", markeredgecolor=LINE, markersize=7, label="interior"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.02))
+    fig.suptitle(r"$K=2$: rows of $\widehat R$ on the line segment between sides A and B", fontsize=12, y=1.02)
     fig.tight_layout()
     save(fig, "fig_score_segments_k2")
 
