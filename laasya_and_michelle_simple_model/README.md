@@ -17,5 +17,5 @@ Layout:
 - **`e1_gpu/`**: Cannon runner + `results/e1_results.md`.
 - **`figures/`**: overview figures.
 
-The data (several GB) stay on the project's blob storage; paths are listed in `SIMPLE_MODEL_FOR_LAASYA.md` ยง7. No
+The data (several GB) stay on the project's blob storage; paths are listed in `SIMPLE_MODEL_FOR_LAASYA.md` ง7. No
 credentials are stored in this folder.

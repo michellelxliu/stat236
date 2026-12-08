@@ -1,0 +1,277 @@
+{
+  "funnel": {
+    "total": 4299,
+    "pureA_and_B": 4280,
+    "ends_enough_prompts": 4280,
+    "distinct": 334,
+    "any_interior_pass": 147
+  },
+  "note_counts": [
+    [
+      "ends do not predict different tokens",
+      927
+    ],
+    [
+      "ends have 0 and 0 exclusive prompts",
+      837
+    ],
+    [
+      "(ok / screened)",
+      334
+    ],
+    [
+      "unreadable BadZipFile",
+      19
+    ],
+    [
+      "ends have 0 and 27 exclusive prompts",
+      19
+    ],
+    [
+      "ends have 0 and 23 exclusive prompts",
+      18
+    ],
+    [
+      "ends have 31 and 0 exclusive prompts",
+      18
+    ],
+    [
+      "ends have 0 and 21 exclusive prompts",
+      17
+    ],
+    [
+      "ends have 25 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 21 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 43 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 0 and 17 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 22 and 0 exclusive prompts",
+      14
+    ],
+    [
+      "ends have 12 and 0 exclusive prompts",
+      13
+    ],
+    [
+      "ends have 33 and 0 exclusive prompts",
+      13
+    ]
+  ],
+  "not_distinct_notes": [
+    [
+      "ends do not predict different tokens",
+      927
+    ],
+    [
+      "ends have 0 and 0 exclusive prompts",
+      837
+    ],
+    [
+      "unreadable BadZipFile",
+      19
+    ],
+    [
+      "ends have 0 and 27 exclusive prompts",
+      19
+    ],
+    [
+      "ends have 0 and 23 exclusive prompts",
+      18
+    ],
+    [
+      "ends have 31 and 0 exclusive prompts",
+      18
+    ],
+    [
+      "ends have 0 and 21 exclusive prompts",
+      17
+    ],
+    [
+      "ends have 25 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 21 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 43 and 0 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 0 and 17 exclusive prompts",
+      15
+    ],
+    [
+      "ends have 22 and 0 exclusive prompts",
+      14
+    ]
+  ],
+  "layer_corr_median": -0.026322454873953616,
+  "layer_corr_mean": -0.01076776427566363,
+  "density_median": 0.9994350282485875,
+  "ends_extv_median": 0.32961547925988977,
+  "top_interior_parents": [
+    {
+      "parent": 98,
+      "n": 102,
+      "interior": "33/42",
+      "rate": 0.786,
+      "pure": "0/10",
+      "ends_extv": 0.438,
+      "pureA": 22,
+      "pureB": 21
+    },
+    {
+      "parent": 89,
+      "n": 106,
+      "interior": "38/53",
+      "rate": 0.717,
+      "pure": "0/10",
+      "ends_extv": 0.63,
+      "pureA": 11,
+      "pureB": 24
+    },
+    {
+      "parent": 167,
+      "n": 77,
+      "interior": "27/46",
+      "rate": 0.587,
+      "pure": "0/10",
+      "ends_extv": 0.432,
+      "pureA": 7,
+      "pureB": 13
+    },
+    {
+      "parent": 122,
+      "n": 91,
+      "interior": "38/65",
+      "rate": 0.585,
+      "pure": "0/9",
+      "ends_extv": 0.366,
+      "pureA": 4,
+      "pureB": 8
+    },
+    {
+      "parent": 205,
+      "n": 71,
+      "interior": "25/50",
+      "rate": 0.5,
+      "pure": "0/8",
+      "ends_extv": 0.652,
+      "pureA": 4,
+      "pureB": 4
+    },
+    {
+      "parent": 313,
+      "n": 54,
+      "interior": "17/39",
+      "rate": 0.436,
+      "pure": "0/8",
+      "ends_extv": 0.549,
+      "pureA": 3,
+      "pureB": 5
+    },
+    {
+      "parent": 18,
+      "n": 183,
+      "interior": "53/132",
+      "rate": 0.402,
+      "pure": "0/10",
+      "ends_extv": 0.72,
+      "pureA": 7,
+      "pureB": 7
+    },
+    {
+      "parent": 26,
+      "n": 169,
+      "interior": "50/128",
+      "rate": 0.391,
+      "pure": "0/10",
+      "ends_extv": 0.486,
+      "pureA": 7,
+      "pureB": 5
+    },
+    {
+      "parent": 144,
+      "n": 85,
+      "interior": "19/50",
+      "rate": 0.38,
+      "pure": "0/10",
+      "ends_extv": 0.521,
+      "pureA": 9,
+      "pureB": 11
+    },
+    {
+      "parent": 5,
+      "n": 281,
+      "interior": "65/180",
+      "rate": 0.361,
+      "pure": "0/10",
+      "ends_extv": 0.438,
+      "pureA": 14,
+      "pureB": 23
+    },
+    {
+      "parent": 85,
+      "n": 107,
+      "interior": "23/67",
+      "rate": 0.343,
+      "pure": "0/10",
+      "ends_extv": 0.458,
+      "pureA": 7,
+      "pureB": 15
+    },
+    {
+      "parent": 40,
+      "n": 144,
+      "interior": "38/119",
+      "rate": 0.319,
+      "pure": "0/10",
+      "ends_extv": 0.499,
+      "pureA": 5,
+      "pureB": 8
+    },
+    {
+      "parent": 339,
+      "n": 52,
+      "interior": "7/24",
+      "rate": 0.292,
+      "pure": "0/9",
+      "ends_extv": 0.581,
+      "pureA": 4,
+      "pureB": 12
+    },
+    {
+      "parent": 140,
+      "n": 86,
+      "interior": "15/52",
+      "rate": 0.288,
+      "pure": "0/9",
+      "ends_extv": 0.559,
+      "pureA": 7,
+      "pureB": 4
+    },
+    {
+      "parent": 466,
+      "n": 43,
+      "interior": "6/21",
+      "rate": 0.286,
+      "pure": "0/9",
+      "ends_extv": 0.367,
+      "pureA": 4,
+      "pureB": 10
+    }
+  ]
+}
