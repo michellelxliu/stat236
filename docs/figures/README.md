@@ -1,8 +1,8 @@
 # Figures
 
-Presentation assets for the shared-neuron work. The source of truth for all definitions is
-`docs/shared_neuron_case_studies.md` (typology) and `docs/methods/shared-neuron-function-test.md`
-(the test and the specificity index ψ).
+Presentation assets for the shared-neuron work. The typology and the underlying test (the
+specificity index ψ, the member comparison) are defined in the project's working notes; the
+figures record the result, not the definitions.
 
 - `shared-neuron-typology.svg`: the four observed shared-neuron types in one row (1d, 1r, 2d, 3),
   each drawn as two overlapping sub-communities with the shared neuron in the overlap and arrows
