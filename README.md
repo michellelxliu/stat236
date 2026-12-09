@@ -1,16 +1,16 @@
-# Stat 236 project — overlapping neuron communities in Llama-3.1-8B
+# Stat 236 — Mixed-membership neuron communities (Llama-3.1-8B)
 
-Project root: the running to-do list and the Azure Blob indexes. Other parts live elsewhere:
+Code, figures, and result artifacts for the paper *Mechanistic Interpretability Using Mixed Membership Models*.
 
-| Path | What | Where it is kept |
-|---|---|---|
-| `TODO.md` | Running to-do list | this repo |
-| `blob_index/` | Indexes of Azure Blob uploads (URLs without SAS, sizes, MD5s) | this repo |
-| `neuron-communities/` | Code | [michellelxliu/neuron-communities](https://github.com/michellelxliu/neuron-communities) (fork of goodfire-ai) |
-| `external/arithmetic-wild/` | Upstream reference code | [goodfire-ai/arithmetic-wild](https://github.com/goodfire-ai/arithmetic-wild) |
-| `h100_stage/` | Data staged for the H100 box | Azure Blob container `stat236` (not in git) |
+| Path | Contents |
+|---|---|
+| `laasya_and_michelle_simple_model/` | Threshold hierarchy, bridge purpose screen, Mixed-SCORE screen, E1 ablation follow-up |
+| `results/` | HPF causal / consistency / shared-neuron role outputs |
+| `blob_index/` | Indexes of large Azure Blob artifacts (no credentials) |
+| `scripts/` | Blob helpers and verification |
 
-New collaborators: start with [`docs/ORIENTATION.md`](docs/ORIENTATION.md) (design choices, work so far, what is open),
-then [`docs/OSCARS_WORK.md`](docs/OSCARS_WORK.md) (the mixed-membership results of 2026-11-30 to 12-03 and what is left).
+**Figure used in the paper:** `laasya_and_michelle_simple_model/figures/fig_score_segments_k2.pdf`
 
-To set up a checkout, clone this repo, then clone the two code repos into the paths above.
+Heavy raw data stay on Azure Blob (see `blob_index/`). Do not commit secrets (`.env`, SAS URLs).
+
+Fitting / harvest code for the co-occurrence graph also lives in [michellelxliu/neuron-communities](https://github.com/michellelxliu/neuron-communities).
