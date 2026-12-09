@@ -1,0 +1,35 @@
+{
+ "T1_frac_negative_on_you_side": 0.707936507936508,
+ "T1_frac_negative_all": 0.32870599900842834,
+ "T2_median_auc_abs": 0.9224856395458627,
+ "T2_median_auc_signed": 0.581331284403626,
+ "T2_n_auc": 104,
+ "T2_abs_beats_best_signed": 82,
+ "T3_spearman_hratio_fireratio": [
+  0.6927756958859949,
+  3.718535745115536e-16
+ ],
+ "T3_spearman_hratio_sharediff": [
+  0.6520217646431239,
+  6.52824025939948e-14
+ ],
+ "T3_spearman_fireratio_sharediff": [
+  0.8372511103261132,
+  1.705965594950889e-28
+ ],
+ "L25_9259": {
+  "habsA": 0.26471702938988095,
+  "habsB": 0.25469508882924335,
+  "hA": -0.14477345300099206,
+  "hB": 0.2382752588190184,
+  "fireA": 1.0,
+  "fireB": 1.0,
+  "log_h_ratio": 0.03859419357845286,
+  "log_fire_ratio": 0.0,
+  "auc_abs": NaN,
+  "auc_signed": NaN
+ },
+ "rank_abs_log_h_ratio_closest_to_0": 5,
+ "rank_abs_log_fire_ratio_closest_to_0": 1,
+ "n_neurons": 105
+}

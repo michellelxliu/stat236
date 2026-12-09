@@ -1,0 +1,458 @@
+{
+ "candidate": "L27#5107",
+ "pair": "0-2",
+ "private_A": [
+  "L21#28",
+  "L24#7817",
+  "L25#2160",
+  "L25#2832",
+  "L26#11425",
+  "L26#13150",
+  "L26#13373",
+  "L27#6151",
+  "L28#1966",
+  "L28#10782",
+  "L29#5995",
+  "L29#12428"
+ ],
+ "private_B": [
+  "L21#10346",
+  "L22#4047",
+  "L22#9149",
+  "L24#2721",
+  "L25#2637",
+  "L25#6511",
+  "L26#966",
+  "L28#11032",
+  "L29#8981"
+ ],
+ "counts": {
+  "A": 214,
+  "B": 244,
+  "neither_both": 600
+ },
+ "next_candidate_fires": {
+  "A": {
+   "ers": 0.364,
+   "er": 0.266,
+   "ing": 0.028,
+   "mer": 0.014,
+   "ants": 0.009,
+   "ters": 0.009,
+   "ier": 0.009,
+   "ery": 0.009,
+   ".": 0.009,
+   "ering": 0.009,
+   "ter": 0.009,
+   "ergarten": 0.009,
+   "n": 214
+  },
+  "B": {
+   "izer": 0.029,
+   "mer": 0.025,
+   "ler": 0.025,
+   "izers": 0.025,
+   "lers": 0.02,
+   "ators": 0.016,
+   "akers": 0.016,
+   "ton": 0.016,
+   "elling": 0.016,
+   "ener": 0.016,
+   "asting": 0.012,
+   "fer": 0.012,
+   "n": 244
+  },
+  "neither_both": {
+   "ers": 0.102,
+   "er": 0.053,
+   "ing": 0.035,
+   "ier": 0.02,
+   "ler": 0.017,
+   "ter": 0.017,
+   "ners": 0.017,
+   "or": 0.012,
+   "fer": 0.012,
+   "ings": 0.012,
+   "isors": 0.012,
+   "ater": 0.01,
+   "n": 600
+  }
+ },
+ "target_top": {
+  "A": [
+   [
+    " football",
+    10
+   ],
+   [
+    " astronom",
+    4
+   ],
+   [
+    " labor",
+    4
+   ],
+   [
+    " midfield",
+    3
+   ],
+   [
+    " Travel",
+    3
+   ],
+   [
+    " ranch",
+    3
+   ],
+   [
+    " preschool",
+    3
+   ],
+   [
+    " bystand",
+    2
+   ],
+   [
+    " worship",
+    2
+   ],
+   [
+    "dress",
+    2
+   ],
+   [
+    "ion",
+    2
+   ],
+   [
+    " outfield",
+    2
+   ]
+  ],
+  "B": [
+   [
+    " synthes",
+    4
+   ],
+   [
+    " sk",
+    4
+   ],
+   [
+    "ank",
+    4
+   ],
+   [
+    " smugg",
+    3
+   ],
+   [
+    " ro",
+    3
+   ],
+   [
+    " swim",
+    3
+   ],
+   [
+    "t",
+    3
+   ],
+   [
+    "ou",
+    3
+   ],
+   [
+    " plot",
+    2
+   ],
+   [
+    " div",
+    2
+   ],
+   [
+    "ag",
+    2
+   ],
+   [
+    "er",
+    2
+   ]
+  ]
+ },
+ "class_cover_A": {
+  "cls_a": 0.631,
+  "cls_b": 0.0
+ },
+ "class_cover_B": {
+  "cls_a": 0.0,
+  "cls_b": 0.098
+ },
+ "split_without_candidate": {
+  "A": {
+   "ers": 0.178,
+   "er": 0.157,
+   "ing": 0.025,
+   "ert": 0.017,
+   "ors": 0.016,
+   "ery": 0.014,
+   "era": 0.014,
+   "or": 0.014,
+   "of": 0.012,
+   "ern": 0.012,
+   "player": 0.011,
+   "erg": 0.01,
+   "n": 972
+  },
+  "B": {
+   "ators": 0.021,
+   "ists": 0.014,
+   "ist": 0.014,
+   "ator": 0.011,
+   "ors": 0.011,
+   "and": 0.009,
+   "or": 0.007,
+   "ologists": 0.006,
+   "isors": 0.006,
+   "york": 0.005,
+   "immers": 0.005,
+   "players": 0.005,
+   "n": 1450
+  }
+ },
+ "balance": [
+  {
+   "neuron": "L27#5107",
+   "group": "shared",
+   "fires": 1058,
+   "share_A": 0.1492,
+   "share_B": 0.1498,
+   "balance": 0.996,
+   "loading_k0": 0.365,
+   "loading_k2": 0.635
+  },
+  {
+   "neuron": "L22#4047",
+   "group": "B",
+   "fires": 1066,
+   "share_A": 0.1143,
+   "share_B": 0.1092,
+   "balance": 0.955,
+   "loading_k0": 0.11,
+   "loading_k2": 0.384
+  },
+  {
+   "neuron": "L29#5995",
+   "group": "A",
+   "fires": 251,
+   "share_A": 0.2224,
+   "share_B": 0.1709,
+   "balance": 0.768,
+   "loading_k0": 0.769,
+   "loading_k2": 0.231
+  },
+  {
+   "neuron": "L24#2721",
+   "group": "B",
+   "fires": 494,
+   "share_A": 0.0599,
+   "share_B": 0.1273,
+   "balance": 0.471,
+   "loading_k0": 0.001,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L24#7817",
+   "group": "A",
+   "fires": 583,
+   "share_A": 0.2472,
+   "share_B": 0.1044,
+   "balance": 0.423,
+   "loading_k0": 0.878,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L26#11425",
+   "group": "A",
+   "fires": 753,
+   "share_A": 0.2318,
+   "share_B": 0.0906,
+   "balance": 0.391,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L29#8981",
+   "group": "B",
+   "fires": 1175,
+   "share_A": 0.0591,
+   "share_B": 0.1672,
+   "balance": 0.354,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  },
+  {
+   "neuron": "L26#13150",
+   "group": "A",
+   "fires": 624,
+   "share_A": 0.3087,
+   "share_B": 0.109,
+   "balance": 0.353,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L26#13373",
+   "group": "A",
+   "fires": 750,
+   "share_A": 0.2512,
+   "share_B": 0.0841,
+   "balance": 0.335,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L25#2637",
+   "group": "B",
+   "fires": 2227,
+   "share_A": 0.0341,
+   "share_B": 0.1115,
+   "balance": 0.306,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  },
+  {
+   "neuron": "L25#2832",
+   "group": "A",
+   "fires": 1092,
+   "share_A": 0.1339,
+   "share_B": 0.0386,
+   "balance": 0.288,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L25#2160",
+   "group": "A",
+   "fires": 693,
+   "share_A": 0.1569,
+   "share_B": 0.0447,
+   "balance": 0.285,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L21#28",
+   "group": "A",
+   "fires": 248,
+   "share_A": 0.1961,
+   "share_B": 0.0551,
+   "balance": 0.281,
+   "loading_k0": 0.954,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L27#6151",
+   "group": "A",
+   "fires": 678,
+   "share_A": 0.2239,
+   "share_B": 0.0618,
+   "balance": 0.276,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L28#1966",
+   "group": "A",
+   "fires": 947,
+   "share_A": 0.2244,
+   "share_B": 0.061,
+   "balance": 0.272,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L28#10782",
+   "group": "A",
+   "fires": 402,
+   "share_A": 0.2374,
+   "share_B": 0.0622,
+   "balance": 0.262,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L22#9149",
+   "group": "B",
+   "fires": 446,
+   "share_A": 0.0443,
+   "share_B": 0.171,
+   "balance": 0.259,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  },
+  {
+   "neuron": "L21#10346",
+   "group": "B",
+   "fires": 988,
+   "share_A": 0.0244,
+   "share_B": 0.0979,
+   "balance": 0.249,
+   "loading_k0": 0.0,
+   "loading_k2": 0.355
+  },
+  {
+   "neuron": "L29#12428",
+   "group": "A",
+   "fires": 811,
+   "share_A": 0.1977,
+   "share_B": 0.0486,
+   "balance": 0.246,
+   "loading_k0": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L25#6511",
+   "group": "B",
+   "fires": 1349,
+   "share_A": 0.0253,
+   "share_B": 0.1123,
+   "balance": 0.226,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  },
+  {
+   "neuron": "L28#11032",
+   "group": "B",
+   "fires": 884,
+   "share_A": 0.0285,
+   "share_B": 0.1408,
+   "balance": 0.202,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  },
+  {
+   "neuron": "L26#966",
+   "group": "B",
+   "fires": 867,
+   "share_A": 0.0178,
+   "share_B": 0.167,
+   "balance": 0.107,
+   "loading_k0": 0.0,
+   "loading_k2": 1.0
+  }
+ ],
+ "balance_rank_candidate": 1,
+ "matched_A": {
+  "with": 1588,
+  "without": 1453,
+  "added_by_candidate": 135,
+  "share": 0.085
+ },
+ "matched_B": {
+  "with": 2222,
+  "without": 1961,
+  "added_by_candidate": 261,
+  "share": 0.117
+ }
+}

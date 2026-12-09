@@ -1,0 +1,41 @@
+parent 29: 167 neurons; HPF components k0=11, k3=59, k4=47, k5=15; unassigned 41
+L25#9259 in components: [3, 4]; A=k3 private 58, B=k4 private 46; A∩B = ['L25#9259']
+
+## 1. Figure numbers
+fires on 2017 prompts; A-side 630, B-side 489, neither/both 898
+A-side top: [('you', 198), ('it', 32), ('i', 31), ('the', 21), ('your', 16), ('there', 11)]
+B-side top: [('we', 168), ('the', 42), ('it', 14), ('then', 12), ('if', 11), ('that', 10)]
+  'you': A (198, 629), B (1, 488)
+  'we': A (6, 629), B (168, 488)
+you/we by side: [[198, 6], [1, 168]] Fisher p = 4.6e-98
+
+## 2. Same contexts WITHOUT the neuron firing (does the split need the neuron?)
+A-side, neuron silent: n=6883; 'you' 1651/6880 (24.0%); 'we' 34/6880 (0.5%); top [('you', 1651), ('the', 756), ('your', 583), ('it', 231)]
+B-side, neuron silent: n=6599; 'you' 32/6591 (0.5%); 'we' 745/6591 (11.3%); top [('the', 1043), ('we', 745), ('our', 359), (',', 204)]
+A-side, neuron fires: 'you' 198/629 (31.5%); 'we' 6/629 (1.0%)
+B-side, neuron fires: 'you' 1/488 (0.2%); 'we' 168/488 (34.4%)
+
+## 3. Baselines
+all prompts: 'you' 0.30%, 'we' 0.20%
+all 2017 prompts where L25#9259 fires: 'you' 353/2014 (17.5%), 'we' 356/2014 (17.7%); top [('we', 356), ('you', 353), ('i', 111), ('the', 110), ('it', 74), ('they', 35)]
+neither/both (898): top [('we', 182), ('you', 154), ('i', 71), ('the', 47), ('it', 28), ('they', 22)]
+
+## 4. Is the shared neuron special? Same split for every member of A or B
+members of A∪B (minus the shared neuron) with >= 50 prompts on both sides: 18 of 104
+  L24#4439 (in B): A-side n=73 you 31.5%; B-side n=896 we 36.5%
+  L26#9485 (in A): A-side n=3105 you 39.0%; B-side n=1714 we 26.2%
+  L27#11684 (in A): A-side n=3688 you 35.2%; B-side n=86 we 25.6%
+  L28#14162 (in B): A-side n=72 you 26.4%; B-side n=2644 we 23.5%
+  L20#8111 (in B): A-side n=110 you 28.2%; B-side n=110 we 22.7%
+  L26#7496 (in B): A-side n=134 you 56.0%; B-side n=518 we 20.8%
+  L25#7511 (in B): A-side n=926 you 21.9%; B-side n=2843 we 20.3%
+  L19#14 (in B): A-side n=72 you 31.9%; B-side n=417 we 18.9%
+  L24#10325 (in A): A-side n=2585 you 33.3%; B-side n=649 we 18.5%
+  L26#9146 (in A): A-side n=2414 you 31.1%; B-side n=83 we 18.1%
+  L18#11647 (in B): A-side n=52 you 21.2%; B-side n=450 we 11.6%
+  L18#12655 (in A): A-side n=348 you 34.2%; B-side n=73 we 9.6%
+  median over these: A-side 'you' 31.7%, B-side 'we' 18.3%
+
+## 5. 'Pronoun cluster': next tokens where community 29 is active (>= 2 of its 167 members fire)
+active on 36477 prompts; next token is a pronoun on 12928/36433 (35.5%); top [('the', 3646), ('you', 2541), ('it', 1766), (',', 1754), ('we', 1515), ('he', 1386), ('they', 1219), ('that', 1086), ('i', 998), ('your', 807), ('to', 699), ('a', 670)]
+baseline over all prompts: pronoun 2.6%

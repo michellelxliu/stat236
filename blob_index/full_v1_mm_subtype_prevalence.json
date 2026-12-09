@@ -1,0 +1,114 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/INPUT/prevalence.json",
+  "bytes": 128280,
+  "md5_b64": "kJxdPZl86kPJ9RCLxhXx8A==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/INPUT/prevalence.md",
+  "bytes": 1669,
+  "md5_b64": "4ZN//3vUnzVvC95cddG2dA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/MODEL/prevalence.json",
+  "bytes": 128916,
+  "md5_b64": "cNaxNTH8msjF0NOPDrhE8Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/MODEL/prevalence.md",
+  "bytes": 1726,
+  "md5_b64": "mHO0Rhkb6fatMqXMi521eA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/PREREG.md",
+  "bytes": 5277,
+  "md5_b64": "clpnBnHQy4G6nqbjB5Yn2Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/README.md",
+  "bytes": 9653,
+  "md5_b64": "Cv5rSXNj3vlfVR4t6n/yGA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/consistency.json",
+  "bytes": 61222,
+  "md5_b64": "gukXc+hFtieVlvLc3iGHSA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/crit_INPUT.json",
+  "bytes": 96647,
+  "md5_b64": "7n2/lGELcxgl1a22AyiZDw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/crit_MODEL.json",
+  "bytes": 97362,
+  "md5_b64": "KuKSL95i73CZ/nDoQR+P7w==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/exploratory/passing_pairs.json",
+  "bytes": 8546,
+  "md5_b64": "6J/QAiT8jt8Yd2ni5+rUpw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/exploratory/passing_pairs.md",
+  "bytes": 4317,
+  "md5_b64": "Z/j6Vb8u1D8WBUPLd4hFbg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/pairs.json",
+  "bytes": 102556,
+  "md5_b64": "ASUVybtAGJ+EmnXXaEfrww==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/scripts/subtype_prevalence.py",
+  "bytes": 12898,
+  "md5_b64": "6U51/XFpw/L2YFCtNr8mTg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/scripts/subtype_prevalence_consistency.py",
+  "bytes": 4105,
+  "md5_b64": "O8WVQhw0sI/DFYdiDCkJqQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/scripts/subtype_prevalence_explore.py",
+  "bytes": 5658,
+  "md5_b64": "aBLSBDKRVcLUeNOTVAO++Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_prevalence/README.v2.md",
+  "bytes": 10128,
+  "md5_b64": "PxwjVtopyTZqz3uo+KgYfw==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

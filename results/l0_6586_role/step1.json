@@ -1,0 +1,517 @@
+{
+ "candidate": "L0#6586",
+ "private_A": [
+  "L0#9038",
+  "L0#10237",
+  "L2#5346",
+  "L3#2939",
+  "L5#964",
+  "L10#3449",
+  "L14#4609",
+  "L16#10432",
+  "L17#12077",
+  "L17#13770",
+  "L18#3771",
+  "L19#11645",
+  "L22#2299",
+  "L23#13737",
+  "L25#11455",
+  "L29#2467"
+ ],
+ "private_B": [
+  "L14#660",
+  "L17#10472",
+  "L18#563",
+  "L18#2711",
+  "L18#4398",
+  "L20#1384",
+  "L20#4720",
+  "L22#5613",
+  "L23#659",
+  "L24#13001",
+  "L26#10260"
+ ],
+ "counts": {
+  "A": 68,
+  "B": 107,
+  "neither_both": 266
+ },
+ "next_class_candidate_fires": {
+  "A": {
+   "capitalised word (name)": 0.485,
+   "other": 0.25,
+   "punctuation": 0.221,
+   "lower-case continuation (word piece)": 0.044,
+   "n": 68
+  },
+  "B": {
+   "lower-case continuation (word piece)": 0.888,
+   "other": 0.103,
+   "capitalised word (name)": 0.009,
+   "n": 107
+  },
+  "neither_both": {
+   "capitalised word (name)": 0.323,
+   "lower-case continuation (word piece)": 0.297,
+   "punctuation": 0.211,
+   "other": 0.165,
+   "end": 0.004,
+   "n": 266
+  }
+ },
+ "target_top": {
+  "A": [
+   [
+    " St",
+    22
+   ],
+   [
+    " Street",
+    17
+   ],
+   [
+    ".",
+    17
+   ],
+   [
+    " Saint",
+    6
+   ],
+   [
+    " street",
+    4
+   ],
+   [
+    " saint",
+    1
+   ],
+   [
+    " Streets",
+    1
+   ]
+  ],
+  "B": [
+   [
+    " st",
+    31
+   ],
+   [
+    " St",
+    17
+   ],
+   [
+    "-st",
+    16
+   ],
+   [
+    "st",
+    13
+   ],
+   [
+    "St",
+    7
+   ],
+   [
+    " ST",
+    6
+   ],
+   [
+    " Ste",
+    6
+   ],
+   [
+    "ST",
+    6
+   ],
+   [
+    " str",
+    2
+   ],
+   [
+    ".st",
+    1
+   ]
+  ]
+ },
+ "split_without_candidate": {
+  "A": {
+   "capitalised word (name)": 0.474,
+   "other": 0.225,
+   "lower-case continuation (word piece)": 0.225,
+   "punctuation": 0.076,
+   "n": 475
+  },
+  "B": {
+   "lower-case continuation (word piece)": 0.843,
+   "other": 0.115,
+   "punctuation": 0.025,
+   "capitalised word (name)": 0.017,
+   "n": 523
+  }
+ },
+ "split_without_candidate_targets": {
+  "A": [
+   [
+    " San",
+    58
+   ],
+   [
+    ".",
+    22
+   ],
+   [
+    " of",
+    18
+   ],
+   [
+    " S",
+    14
+   ],
+   [
+    " Holy",
+    14
+   ],
+   [
+    " St",
+    13
+   ],
+   [
+    " Santa",
+    11
+   ],
+   [
+    " Saint",
+    9
+   ]
+  ],
+  "B": [
+   [
+    "ost",
+    20
+   ],
+   [
+    " Str",
+    18
+   ],
+   [
+    "st",
+    17
+   ],
+   [
+    " st",
+    15
+   ],
+   [
+    "ast",
+    15
+   ],
+   [
+    "est",
+    14
+   ],
+   [
+    "yst",
+    13
+   ],
+   [
+    "ist",
+    13
+   ]
+  ]
+ },
+ "balance": [
+  {
+   "neuron": "L14#660",
+   "group": "B",
+   "fires": 369,
+   "share_A": 0.2132,
+   "share_B": 0.2238,
+   "balance": 0.953,
+   "loading_share_c0": 0.143,
+   "loading_share_c1": 0.609
+  },
+  {
+   "neuron": "L0#10237",
+   "group": "A",
+   "fires": 231,
+   "share_A": 0.1166,
+   "share_B": 0.124,
+   "balance": 0.941,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L0#6586",
+   "group": "shared",
+   "fires": 441,
+   "share_A": 0.1783,
+   "share_B": 0.2115,
+   "balance": 0.843,
+   "loading_share_c0": 0.725,
+   "loading_share_c1": 0.275
+  },
+  {
+   "neuron": "L18#4398",
+   "group": "B",
+   "fires": 356,
+   "share_A": 0.0957,
+   "share_B": 0.0711,
+   "balance": 0.743,
+   "loading_share_c0": 0.163,
+   "loading_share_c1": 0.836
+  },
+  {
+   "neuron": "L17#12077",
+   "group": "A",
+   "fires": 334,
+   "share_A": 0.1299,
+   "share_B": 0.0871,
+   "balance": 0.67,
+   "loading_share_c0": 0.998,
+   "loading_share_c1": 0.001
+  },
+  {
+   "neuron": "L22#2299",
+   "group": "A",
+   "fires": 339,
+   "share_A": 0.1685,
+   "share_B": 0.1129,
+   "balance": 0.67,
+   "loading_share_c0": 0.942,
+   "loading_share_c1": 0.057
+  },
+  {
+   "neuron": "L22#5613",
+   "group": "B",
+   "fires": 176,
+   "share_A": 0.0874,
+   "share_B": 0.1398,
+   "balance": 0.625,
+   "loading_share_c0": 0.025,
+   "loading_share_c1": 0.973
+  },
+  {
+   "neuron": "L2#5346",
+   "group": "A",
+   "fires": 540,
+   "share_A": 0.2528,
+   "share_B": 0.1513,
+   "balance": 0.599,
+   "loading_share_c0": 1.0,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L20#4720",
+   "group": "B",
+   "fires": 215,
+   "share_A": 0.0622,
+   "share_B": 0.1093,
+   "balance": 0.569,
+   "loading_share_c0": 0.001,
+   "loading_share_c1": 0.998
+  },
+  {
+   "neuron": "L25#11455",
+   "group": "A",
+   "fires": 352,
+   "share_A": 0.1509,
+   "share_B": 0.0839,
+   "balance": 0.556,
+   "loading_share_c0": 0.998,
+   "loading_share_c1": 0.001
+  },
+  {
+   "neuron": "L16#10432",
+   "group": "A",
+   "fires": 525,
+   "share_A": 0.201,
+   "share_B": 0.1074,
+   "balance": 0.534,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L18#563",
+   "group": "B",
+   "fires": 1508,
+   "share_A": 0.0506,
+   "share_B": 0.0955,
+   "balance": 0.53,
+   "loading_share_c0": 0.0,
+   "loading_share_c1": 1.0
+  },
+  {
+   "neuron": "L24#13001",
+   "group": "B",
+   "fires": 869,
+   "share_A": 0.0822,
+   "share_B": 0.1582,
+   "balance": 0.52,
+   "loading_share_c0": 0.0,
+   "loading_share_c1": 1.0
+  },
+  {
+   "neuron": "L0#9038",
+   "group": "A",
+   "fires": 360,
+   "share_A": 0.31,
+   "share_B": 0.152,
+   "balance": 0.49,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L17#13770",
+   "group": "A",
+   "fires": 184,
+   "share_A": 0.2442,
+   "share_B": 0.1181,
+   "balance": 0.484,
+   "loading_share_c0": 0.758,
+   "loading_share_c1": 0.001
+  },
+  {
+   "neuron": "L18#3771",
+   "group": "A",
+   "fires": 427,
+   "share_A": 0.1775,
+   "share_B": 0.0745,
+   "balance": 0.42,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L23#13737",
+   "group": "A",
+   "fires": 391,
+   "share_A": 0.2222,
+   "share_B": 0.0879,
+   "balance": 0.396,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L19#11645",
+   "group": "A",
+   "fires": 217,
+   "share_A": 0.2519,
+   "share_B": 0.0989,
+   "balance": 0.392,
+   "loading_share_c0": 0.998,
+   "loading_share_c1": 0.001
+  },
+  {
+   "neuron": "L29#2467",
+   "group": "A",
+   "fires": 367,
+   "share_A": 0.0966,
+   "share_B": 0.0367,
+   "balance": 0.379,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L14#4609",
+   "group": "A",
+   "fires": 297,
+   "share_A": 0.3039,
+   "share_B": 0.101,
+   "balance": 0.332,
+   "loading_share_c0": 0.998,
+   "loading_share_c1": 0.001
+  },
+  {
+   "neuron": "L20#1384",
+   "group": "B",
+   "fires": 1150,
+   "share_A": 0.0265,
+   "share_B": 0.0859,
+   "balance": 0.309,
+   "loading_share_c0": 0.0,
+   "loading_share_c1": 0.469
+  },
+  {
+   "neuron": "L5#964",
+   "group": "A",
+   "fires": 432,
+   "share_A": 0.2025,
+   "share_B": 0.0608,
+   "balance": 0.3,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L18#2711",
+   "group": "B",
+   "fires": 290,
+   "share_A": 0.0466,
+   "share_B": 0.1603,
+   "balance": 0.29,
+   "loading_share_c0": 0.0,
+   "loading_share_c1": 0.999
+  },
+  {
+   "neuron": "L17#10472",
+   "group": "B",
+   "fires": 197,
+   "share_A": 0.0466,
+   "share_B": 0.1695,
+   "balance": 0.275,
+   "loading_share_c0": 0.001,
+   "loading_share_c1": 0.998
+  },
+  {
+   "neuron": "L3#2939",
+   "group": "A",
+   "fires": 449,
+   "share_A": 0.1506,
+   "share_B": 0.033,
+   "balance": 0.219,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L23#659",
+   "group": "B",
+   "fires": 241,
+   "share_A": 0.042,
+   "share_B": 0.227,
+   "balance": 0.185,
+   "loading_share_c0": 0.001,
+   "loading_share_c1": 0.998
+  },
+  {
+   "neuron": "L10#3449",
+   "group": "A",
+   "fires": 413,
+   "share_A": 0.1143,
+   "share_B": 0.0192,
+   "balance": 0.168,
+   "loading_share_c0": 0.999,
+   "loading_share_c1": 0.0
+  },
+  {
+   "neuron": "L26#10260",
+   "group": "B",
+   "fires": 167,
+   "share_A": 0.0307,
+   "share_B": 0.2222,
+   "balance": 0.138,
+   "loading_share_c0": 0.001,
+   "loading_share_c1": 0.998
+  }
+ ],
+ "balance_rank_candidate": 3,
+ "matched_A": {
+  "with": 884,
+  "without": 810,
+  "added_by_candidate": 74,
+  "share": 0.084
+ },
+ "matched_B": {
+  "with": 945,
+  "without": 897,
+  "added_by_candidate": 48,
+  "share": 0.051
+ }
+}

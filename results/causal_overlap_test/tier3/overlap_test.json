@@ -1,0 +1,89 @@
+{
+ "world": "/tmp/claude-1000/-home-michellelxliu-stat236/88d787d1-7f2c-41b3-a6cc-03e243056db5/scratchpad/tier_cmp/tier3/world",
+ "name": "Tier 3 (594 parents of 17-64 neurons, not in Tier 2)",
+ "perms": 10000,
+ "sources": {
+  "mm-hpf": {
+   "eligible_pairs": 68,
+   "sharing_pairs": 1,
+   "parents": 65,
+   "strata_with_both_kinds": 0,
+   "pairs_in_mixed_strata": 0,
+   "overlap": {
+    "mean_sharing": 1.0,
+    "mean_nonsharing": 0.05970149253731343,
+    "T1_diff": 0.9402985074626866,
+    "T1_p": 1.0,
+    "T2_rho": 0.4336585079213105,
+    "T2_p": 1.0
+   },
+   "excess": {
+    "mean_sharing": 3.613188976377952,
+    "mean_nonsharing": 0.04376204948946479,
+    "T1_diff": 3.5694269268884873,
+    "T1_p": 1.0,
+    "T2_rho": 0.27421963556562073,
+    "T2_p": 1.0
+   },
+   "by_n_shared": [
+    {
+     "n_shared": "0",
+     "pairs": 67,
+     "overlap_rate": 0.05970149253731343,
+     "mean_excess": 0.04376204948946479,
+     "co_explained": 5,
+     "explained_either": 288
+    },
+    {
+     "n_shared": "1",
+     "pairs": 1,
+     "overlap_rate": 1.0,
+     "mean_excess": 3.613188976377952,
+     "co_explained": 34,
+     "explained_either": 760
+    }
+   ]
+  },
+  "mm-hpf-random": {
+   "eligible_pairs": 158,
+   "sharing_pairs": 3,
+   "parents": 74,
+   "strata_with_both_kinds": 0,
+   "pairs_in_mixed_strata": 0,
+   "overlap": {
+    "mean_sharing": 0.3333333333333333,
+    "mean_nonsharing": 0.04516129032258064,
+    "T1_diff": 0.28817204301075267,
+    "T1_p": 1.0,
+    "T2_rho": 0.17938565012155808,
+    "T2_p": 1.0
+   },
+   "excess": {
+    "mean_sharing": 1.7981308411214953,
+    "mean_nonsharing": 0.04607437605812756,
+    "T1_diff": 1.7520564650633679,
+    "T1_p": 1.0,
+    "T2_rho": 0.13633251259269907,
+    "T2_p": 1.0
+   },
+   "by_n_shared": [
+    {
+     "n_shared": "0",
+     "pairs": 155,
+     "overlap_rate": 0.04516129032258064,
+     "mean_excess": 0.04607437605812756,
+     "co_explained": 8,
+     "explained_either": 429
+    },
+    {
+     "n_shared": "1",
+     "pairs": 3,
+     "overlap_rate": 0.3333333333333333,
+     "mean_excess": 1.7981308411214953,
+     "co_explained": 10,
+     "explained_either": 1113
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "tier1": {
+  "testable_parents": 34,
+  "eligible_siblings": 76
+ },
+ "tier2": {
+  "testable_parents": 78,
+  "eligible_siblings": 157
+ },
+ "A": {
+  "prompts": 22779,
+  "tokens": 19612387,
+  "len_mean": 860.9854251723078,
+  "len_max": 4096,
+  "over_2048": 2596
+ },
+ "B_rest": {
+  "prompts": 45180,
+  "tokens": 39934375,
+  "len_mean": 883.8949756529438,
+  "len_max": 4096,
+  "over_2048": 5494
+ },
+ "rule": "A: prompts certified (necessary and sufficient, released-code rule) for any mm-hpf, mm-hpf-random or parent set in the Tier 1 or Tier 2 world. B_rest: prompts tested for >= 2 eligible mm-hpf siblings of the same parent (sibling certified on >= 5 prompts; parent with >= 2 such siblings), minus A. Prompt ids are kept rows of the shared held-out manifest (dedup_kept.npz md5 e558a5f0..., manifest.npz md5 081cfbb7..., identical in both worlds)."
+}

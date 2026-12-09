@@ -1,0 +1,2 @@
+model /n/netscratch/hoffman_lab/Lab/michelleliu/stat236/hf/hub/models--meta-llama--Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b (meta-llama/Llama-3.1-8B @ d04e592bb4f6aa9cfee91e2e20afa771667e1d4b); job 66972916; 2026-12-08T00:01:39Z; git 90af6cbcd67507b4f423195fa308fecedbc5af5e + uncommitted e1_gpu/cannon (NPARTS>devices), stream_eval --part/--nparts and create_causal_mask shim; host holygpu7c26202.rc.fas.harvard.edu
+torch 2.15.0+cu132 transformers 5.24.0

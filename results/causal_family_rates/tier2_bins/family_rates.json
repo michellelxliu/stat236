@@ -1,0 +1,1297 @@
+{
+ "world": "/tmp/claude-1000/-home-michellelxliu-stat236/88d787d1-7f2c-41b3-a6cc-03e243056db5/scratchpad/tier_cmp/tier2/world",
+ "name": "Tier 2 (772 parents <= 64 neurons with a pair)",
+ "excluded_parents": [],
+ "bins": {
+  "parents of 8-16 neurons": {
+   "families": {
+    "mm-hpf": {
+     "clusters": 678,
+     "tested": 678,
+     "median_size": 6.0,
+     "parents": 323,
+     "matched_prompts_ht": 232192.7742549181,
+     "nec_rate": 0.012404236131584017,
+     "cert_rate": 0.007116952735923606,
+     "cert_rate_ci95": [
+      0.005228258875764548,
+      0.009440880324644796
+     ],
+     "cert_prompts_ht": 1652.5049999952316,
+     "pairs_tested": 210846,
+     "certified_pairs": 1652,
+     "share_clusters_pass": 0.4896755162241888,
+     "share_parents_pass": 0.7523219814241486,
+     "rates": {
+      "necessity": {
+       "rate": 0.012404236131584017,
+       "ci95": [
+        0.009310484617536509,
+        0.016007593180880686
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5737517941795883,
+       "ci95": [
+        0.5293912969240033,
+        0.6130411078285405
+       ]
+      },
+      "certification": {
+       "rate": 0.007116952735923606,
+       "ci95": [
+        0.005228258875764548,
+        0.009440880324644796
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5737517941795883,
+       "ci95": [
+        0.5293912969240033,
+        0.6130411078285405
+       ]
+      }
+     }
+    },
+    "mm-hpf-private": {
+     "clusters": 647,
+     "tested": 647,
+     "median_size": 4.0,
+     "parents": 322,
+     "matched_prompts_ht": 154792.88684749603,
+     "nec_rate": 0.014029168549544474,
+     "cert_rate": 0.007978402788086368,
+     "cert_rate_ci95": [
+      0.005611511464093233,
+      0.010358286335476514
+     ],
+     "cert_prompts_ht": 1235.0,
+     "pairs_tested": 151208,
+     "certified_pairs": 1235,
+     "share_clusters_pass": 0.40030911901081917,
+     "share_parents_pass": 0.639751552795031,
+     "rates": {
+      "necessity": {
+       "rate": 0.014029168549544474,
+       "ci95": [
+        0.010626636620478505,
+        0.017543414108735538
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5687010431096022,
+       "ci95": [
+        0.5147379869799464,
+        0.6119694856365581
+       ]
+      },
+      "certification": {
+       "rate": 0.007978402788086368,
+       "ci95": [
+        0.005611511464093233,
+        0.010358286335476514
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5687010431096022,
+       "ci95": [
+        0.5147379869799464,
+        0.6119694856365581
+       ]
+      }
+     }
+    },
+    "mm-hpf-random": {
+     "clusters": 2034,
+     "tested": 2034,
+     "median_size": 6.0,
+     "parents": 323,
+     "matched_prompts_ht": 612672.0624200106,
+     "nec_rate": 0.010764540941287306,
+     "cert_rate": 0.006355910019205901,
+     "cert_rate_ci95": [
+      0.00463204061097146,
+      0.008413465543727518
+     ],
+     "cert_prompts_ht": 3894.088500022888,
+     "pairs_tested": 559160,
+     "certified_pairs": 3894,
+     "share_clusters_pass": 0.4296951819075713,
+     "share_parents_pass": 0.7739938080495357,
+     "rates": {
+      "necessity": {
+       "rate": 0.010764540941287306,
+       "ci95": [
+        0.008194223526065657,
+        0.013752591231317408
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5904487756489328,
+       "ci95": [
+        0.5452897362439574,
+        0.6319320573403078
+       ]
+      },
+      "certification": {
+       "rate": 0.006355910019205901,
+       "ci95": [
+        0.00463204061097146,
+        0.008413465543727518
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5904487756489328,
+       "ci95": [
+        0.5452897362439574,
+        0.6319320573403078
+       ]
+      }
+     }
+    },
+    "parent": {
+     "clusters": 323,
+     "tested": 323,
+     "median_size": 11.0,
+     "parents": 323,
+     "matched_prompts_ht": 233989.24628078938,
+     "nec_rate": 0.013212472579131567,
+     "cert_rate": 0.008040846018479245,
+     "cert_rate_ci95": [
+      0.005848899123189424,
+      0.010735461048635698
+     ],
+     "cert_prompts_ht": 1881.471499323845,
+     "pairs_tested": 198665,
+     "certified_pairs": 1879,
+     "share_clusters_pass": 0.8111455108359134,
+     "share_parents_pass": 0.8111455108359134,
+     "rates": {
+      "necessity": {
+       "rate": 0.013212472579131567,
+       "ci95": [
+        0.009736503092684529,
+        0.017144326713412893
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.608579958847321,
+       "ci95": [
+        0.5712580575990406,
+        0.6420892346372231
+       ]
+      },
+      "certification": {
+       "rate": 0.008040846018479245,
+       "ci95": [
+        0.005848899123189424,
+        0.010735461048635698
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.608579958847321,
+       "ci95": [
+        0.5712580575990406,
+        0.6420892346372231
+       ]
+      }
+     }
+    }
+   },
+   "contrasts": {
+    "necessity": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 323,
+      "diff": 0.0016396951902967107,
+      "ci95": [
+       0.000790908885557475,
+       0.002786272773698361
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 181,
+      "parents_b_higher": 117
+     },
+     "mm-hpf - parent": {
+      "parents": 323,
+      "diff": -0.0008082364475475497,
+      "ci95": [
+       -0.0018627308384700613,
+       5.0361137963774426e-05
+      ],
+      "p_boot": 0.07,
+      "B_valid": 1000,
+      "parents_a_higher": 62,
+      "parents_b_higher": 235
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 322,
+      "diff": 0.0016018646545646158,
+      "ci95": [
+       -0.0006098865337977145,
+       0.003766184582871979
+      ],
+      "p_boot": 0.218,
+      "B_valid": 1000,
+      "parents_a_higher": 146,
+      "parents_b_higher": 145
+     }
+    },
+    "sufficiency": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 285,
+      "diff": -0.016359968059187158,
+      "ci95": [
+       -0.03653241385582118,
+       0.004317882292065743
+      ],
+      "p_boot": 0.11,
+      "B_valid": 1000,
+      "parents_a_higher": 116,
+      "parents_b_higher": 123
+     },
+     "mm-hpf - parent": {
+      "parents": 290,
+      "diff": -0.036999365823044306,
+      "ci95": [
+       -0.05550184734497143,
+       -0.018847628409005574
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 75,
+      "parents_b_higher": 150
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 262,
+      "diff": -0.010250037160989822,
+      "ci95": [
+       -0.038450442862073116,
+       0.013041176393097776
+      ],
+      "p_boot": 0.388,
+      "B_valid": 1000,
+      "parents_a_higher": 82,
+      "parents_b_higher": 92
+     }
+    },
+    "certification": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 323,
+      "diff": 0.0007610427167177051,
+      "ci95": [
+       0.00023807803961751586,
+       0.0014119031575460465
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 159,
+      "parents_b_higher": 106
+     },
+     "mm-hpf - parent": {
+      "parents": 323,
+      "diff": -0.0009238932825556389,
+      "ci95": [
+       -0.0016907376682225282,
+       -0.0003331378067097089
+      ],
+      "p_boot": 0.004,
+      "B_valid": 1000,
+      "parents_a_higher": 57,
+      "parents_b_higher": 209
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 322,
+      "diff": 0.0008482148815266875,
+      "ci95": [
+       -0.0006456605215018317,
+       0.002311670274167905
+      ],
+      "p_boot": 0.316,
+      "B_valid": 1000,
+      "parents_a_higher": 130,
+      "parents_b_higher": 116
+     }
+    },
+    "sufficiency (sets <= 24 member layers)": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 285,
+      "diff": -0.016359968059187158,
+      "ci95": [
+       -0.03653241385582118,
+       0.004317882292065743
+      ],
+      "p_boot": 0.11,
+      "B_valid": 1000,
+      "parents_a_higher": 116,
+      "parents_b_higher": 123
+     },
+     "mm-hpf - parent": {
+      "parents": 290,
+      "diff": -0.036999365823044306,
+      "ci95": [
+       -0.05550184734497143,
+       -0.018847628409005574
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 75,
+      "parents_b_higher": 150
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 262,
+      "diff": -0.010250037160989822,
+      "ci95": [
+       -0.038450442862073116,
+       0.013041176393097776
+      ],
+      "p_boot": 0.388,
+      "B_valid": 1000,
+      "parents_a_higher": 82,
+      "parents_b_higher": 92
+     }
+    }
+   }
+  },
+  "parents of 17-32 neurons": {
+   "families": {
+    "mm-hpf": {
+     "clusters": 458,
+     "tested": 458,
+     "median_size": 10.0,
+     "parents": 211,
+     "matched_prompts_ht": 419395.0097951889,
+     "nec_rate": 0.01225383914346742,
+     "cert_rate": 0.005680179643208314,
+     "cert_rate_ci95": [
+      0.004802506895759498,
+      0.006577160637886379
+     ],
+     "cert_prompts_ht": 2382.2389971017838,
+     "pairs_tested": 388752,
+     "certified_pairs": 2292,
+     "share_clusters_pass": 0.7379912663755459,
+     "share_parents_pass": 0.933649289099526,
+     "rates": {
+      "necessity": {
+       "rate": 0.01225383914346742,
+       "ci95": [
+        0.010288927155856886,
+        0.014259727907057278
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.4635428600543076,
+       "ci95": [
+        0.41623835668356896,
+        0.5158484704710299
+       ]
+      },
+      "certification": {
+       "rate": 0.005680179643208314,
+       "ci95": [
+        0.004802506895759498,
+        0.006577160637886379
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.4635428600543076,
+       "ci95": [
+        0.41623835668356896,
+        0.5158484704710299
+       ]
+      }
+     }
+    },
+    "mm-hpf-private": {
+     "clusters": 452,
+     "tested": 452,
+     "median_size": 8.0,
+     "parents": 210,
+     "matched_prompts_ht": 333239.16490471363,
+     "nec_rate": 0.010843071247727617,
+     "cert_rate": 0.005080807360517634,
+     "cert_rate_ci95": [
+      0.00428797576867001,
+      0.005917238941412902
+     ],
+     "cert_prompts_ht": 1693.1240018606186,
+     "pairs_tested": 314094,
+     "certified_pairs": 1640,
+     "share_clusters_pass": 0.668141592920354,
+     "share_parents_pass": 0.9,
+     "rates": {
+      "necessity": {
+       "rate": 0.010843071247727617,
+       "ci95": [
+        0.009230591260729067,
+        0.012583968002702343
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.4685764064846866,
+       "ci95": [
+        0.41841541917689773,
+        0.5223709712972604
+       ]
+      },
+      "certification": {
+       "rate": 0.005080807360517634,
+       "ci95": [
+        0.00428797576867001,
+        0.005917238941412902
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.4685764064846866,
+       "ci95": [
+        0.41841541917689773,
+        0.5223709712972604
+       ]
+      }
+     }
+    },
+    "mm-hpf-random": {
+     "clusters": 1374,
+     "tested": 1374,
+     "median_size": 10.0,
+     "parents": 211,
+     "matched_prompts_ht": 1125820.7955553532,
+     "nec_rate": 0.009893057625362774,
+     "cert_rate": 0.004639733983080458,
+     "cert_rate_ci95": [
+      0.003852335745246831,
+      0.005456177548026995
+     ],
+     "cert_prompts_ht": 5223.509003996849,
+     "pairs_tested": 1040172,
+     "certified_pairs": 4699,
+     "share_clusters_pass": 0.6222707423580786,
+     "share_parents_pass": 0.9478672985781991,
+     "rates": {
+      "necessity": {
+       "rate": 0.009893057625362774,
+       "ci95": [
+        0.008225312416042118,
+        0.011780219731131563
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.4689888767235722,
+       "ci95": [
+        0.42209052067266833,
+        0.5192014197500332
+       ]
+      },
+      "certification": {
+       "rate": 0.004639733983080458,
+       "ci95": [
+        0.003852335745246831,
+        0.005456177548026995
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.4689888767235722,
+       "ci95": [
+        0.42209052067266833,
+        0.5192014197500332
+       ]
+      }
+     }
+    },
+    "parent": {
+     "clusters": 211,
+     "tested": 211,
+     "median_size": 22.0,
+     "parents": 211,
+     "matched_prompts_ht": 426216.109615922,
+     "nec_rate": 0.01949646862159232,
+     "cert_rate": 0.009891587645170058,
+     "cert_rate_ci95": [
+      0.00819633308624881,
+      0.011645666807470843
+     ],
+     "cert_prompts_ht": 4215.954004049301,
+     "pairs_tested": 322350,
+     "certified_pairs": 3104,
+     "share_clusters_pass": 0.9620853080568721,
+     "share_parents_pass": 0.9620853080568721,
+     "rates": {
+      "necessity": {
+       "rate": 0.01949646862159232,
+       "ci95": [
+        0.015935130026899995,
+        0.023558751856686863
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5073527846071128,
+       "ci95": [
+        0.47279129309751927,
+        0.5451979622864432
+       ]
+      },
+      "certification": {
+       "rate": 0.009891587645170058,
+       "ci95": [
+        0.00819633308624881,
+        0.011645666807470843
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5073527846071128,
+       "ci95": [
+        0.47279129309751927,
+        0.5451979622864432
+       ]
+      }
+     }
+    }
+   },
+   "contrasts": {
+    "necessity": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 211,
+      "diff": 0.0023607815181046453,
+      "ci95": [
+       0.0012115699151213756,
+       0.0035069641933429627
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 161,
+      "parents_b_higher": 46
+     },
+     "mm-hpf - parent": {
+      "parents": 211,
+      "diff": -0.0072426294781248995,
+      "ci95": [
+       -0.010211831241406656,
+       -0.0047713814153383044
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 24,
+      "parents_b_higher": 184
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 210,
+      "diff": -0.001426536606570902,
+      "ci95": [
+       -0.0024444694889810916,
+       -0.0005647628645922935
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 87,
+      "parents_b_higher": 119
+     }
+    },
+    "sufficiency": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 205,
+      "diff": -0.005732622571672008,
+      "ci95": [
+       -0.029371042119176308,
+       0.019021243824820587
+      ],
+      "p_boot": 0.656,
+      "B_valid": 1000,
+      "parents_a_higher": 95,
+      "parents_b_higher": 105
+     },
+     "mm-hpf - parent": {
+      "parents": 205,
+      "diff": -0.044139842381417604,
+      "ci95": [
+       -0.06940987879692072,
+       -0.017368596930944353
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 70,
+      "parents_b_higher": 122
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 201,
+      "diff": 0.005005258882922026,
+      "ci95": [
+       -0.016587944984758143,
+       0.02984548087249744
+      ],
+      "p_boot": 0.722,
+      "B_valid": 1000,
+      "parents_a_higher": 86,
+      "parents_b_higher": 86
+     }
+    },
+    "certification": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 211,
+      "diff": 0.0010404456601278561,
+      "ci95": [
+       0.0003849544683807853,
+       0.0016751581643843312
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 138,
+      "parents_b_higher": 65
+     },
+     "mm-hpf - parent": {
+      "parents": 211,
+      "diff": -0.004211408001961744,
+      "ci95": [
+       -0.005705901931851685,
+       -0.002923853497474332
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 28,
+      "parents_b_higher": 178
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 210,
+      "diff": -0.0006066817560086988,
+      "ci95": [
+       -0.0010600056927221998,
+       -0.00020727625324328469
+      ],
+      "p_boot": 0.012,
+      "B_valid": 1000,
+      "parents_a_higher": 87,
+      "parents_b_higher": 113
+     }
+    },
+    "sufficiency (sets <= 24 member layers)": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 205,
+      "diff": -0.005732622571672008,
+      "ci95": [
+       -0.029371042119176308,
+       0.019021243824820587
+      ],
+      "p_boot": 0.656,
+      "B_valid": 1000,
+      "parents_a_higher": 95,
+      "parents_b_higher": 105
+     },
+     "mm-hpf - parent": {
+      "parents": 205,
+      "diff": -0.044139842381417604,
+      "ci95": [
+       -0.06940987879692072,
+       -0.017368596930944353
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 70,
+      "parents_b_higher": 122
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 201,
+      "diff": 0.005005258882922026,
+      "ci95": [
+       -0.016587944984758143,
+       0.02984548087249744
+      ],
+      "p_boot": 0.722,
+      "B_valid": 1000,
+      "parents_a_higher": 86,
+      "parents_b_higher": 86
+     }
+    }
+   }
+  },
+  "parents of 33-64 neurons": {
+   "families": {
+    "mm-hpf": {
+     "clusters": 364,
+     "tested": 364,
+     "median_size": 15.0,
+     "parents": 193,
+     "matched_prompts_ht": 785795.9505752325,
+     "nec_rate": 0.009494636642818115,
+     "cert_rate": 0.004937297669104991,
+     "cert_rate_ci95": [
+      0.0038370905277280635,
+      0.006210635029701732
+     ],
+     "cert_prompts_ht": 3879.7085151672363,
+     "pairs_tested": 544567,
+     "certified_pairs": 3001,
+     "share_clusters_pass": 0.760989010989011,
+     "share_parents_pass": 0.8601036269430051,
+     "rates": {
+      "necessity": {
+       "rate": 0.009494636642818115,
+       "ci95": [
+        0.007488869519566246,
+        0.01182742799232028
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5200091225017691,
+       "ci95": [
+        0.4698782712792458,
+        0.570700809266368
+       ]
+      },
+      "certification": {
+       "rate": 0.004937297669104991,
+       "ci95": [
+        0.0038370905277280635,
+        0.006210635029701732
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5200091225017691,
+       "ci95": [
+        0.4698782712792458,
+        0.570700809266368
+       ]
+      }
+     }
+    },
+    "mm-hpf-private": {
+     "clusters": 364,
+     "tested": 364,
+     "median_size": 12.0,
+     "parents": 193,
+     "matched_prompts_ht": 660255.8166222572,
+     "nec_rate": 0.008652634104626971,
+     "cert_rate": 0.00447838235590406,
+     "cert_rate_ci95": [
+      0.0033954627837162916,
+      0.005727696811151054
+     ],
+     "cert_prompts_ht": 2956.8779995441437,
+     "pairs_tested": 496144,
+     "certified_pairs": 2380,
+     "share_clusters_pass": 0.739010989010989,
+     "share_parents_pass": 0.8756476683937824,
+     "rates": {
+      "necessity": {
+       "rate": 0.008652634104626971,
+       "ci95": [
+        0.0068193744626445455,
+        0.010687733412039446
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5175744520976865,
+       "ci95": [
+        0.4610634005295056,
+        0.5710551660270269
+       ]
+      },
+      "certification": {
+       "rate": 0.00447838235590406,
+       "ci95": [
+        0.0033954627837162916,
+        0.005727696811151054
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5175744520976865,
+       "ci95": [
+        0.4610634005295056,
+        0.5710551660270269
+       ]
+      }
+     }
+    },
+    "mm-hpf-random": {
+     "clusters": 1092,
+     "tested": 1092,
+     "median_size": 15.0,
+     "parents": 193,
+     "matched_prompts_ht": 2005170.3775895834,
+     "nec_rate": 0.006140395918746315,
+     "cert_rate": 0.0032187010495317017,
+     "cert_rate_ci95": [
+      0.002515281212417251,
+      0.004081103461670956
+     ],
+     "cert_prompts_ht": 6454.043998837471,
+     "pairs_tested": 1437806,
+     "certified_pairs": 4702,
+     "share_clusters_pass": 0.6135531135531136,
+     "share_parents_pass": 0.8549222797927462,
+     "rates": {
+      "necessity": {
+       "rate": 0.006140395918746315,
+       "ci95": [
+        0.004711702642801124,
+        0.008127367674458826
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5241846115663604,
+       "ci95": [
+        0.4818518100470745,
+        0.5787280963023764
+       ]
+      },
+      "certification": {
+       "rate": 0.0032187010495317017,
+       "ci95": [
+        0.002515281212417251,
+        0.004081103461670956
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5241846115663604,
+       "ci95": [
+        0.4818518100470745,
+        0.5787280963023764
+       ]
+      }
+     }
+    },
+    "parent": {
+     "clusters": 238,
+     "tested": 238,
+     "median_size": 51.0,
+     "parents": 238,
+     "matched_prompts_ht": 1350025.4141042233,
+     "nec_rate": 0.01832746335631691,
+     "cert_rate": 0.01020437666915707,
+     "cert_rate_ci95": [
+      0.006346163048852276,
+      0.016335879862125435
+     ],
+     "cert_prompts_ht": 13776.167838454247,
+     "pairs_tested": 475450,
+     "certified_pairs": 4300,
+     "share_clusters_pass": 0.8445378151260504,
+     "share_parents_pass": 0.8445378151260504,
+     "rates": {
+      "necessity": {
+       "rate": 0.01832746335631691,
+       "ci95": [
+        0.013247160421816881,
+        0.025798494704396033
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5567806341099537,
+       "ci95": [
+        0.4362897688650323,
+        0.6602625625518439
+       ]
+      },
+      "certification": {
+       "rate": 0.01020437666915707,
+       "ci95": [
+        0.006346163048852276,
+        0.016335879862125435
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.6281262378245559,
+       "ci95": [
+        0.5444186786728895,
+        0.7020789547041139
+       ]
+      }
+     }
+    },
+    "mm-bkn": {
+     "clusters": 663,
+     "tested": 663,
+     "median_size": 23.0,
+     "parents": 167,
+     "matched_prompts_ht": 1834539.055027008,
+     "nec_rate": 0.0082829296915652,
+     "cert_rate": 0.004626675560545834,
+     "cert_rate_ci95": [
+      0.003535585726579605,
+      0.006076195600747859
+     ],
+     "cert_prompts_ht": 8487.817010760307,
+     "pairs_tested": 1182693,
+     "certified_pairs": 5579,
+     "share_clusters_pass": 0.7918552036199095,
+     "share_parents_pass": 0.9401197604790419,
+     "rates": {
+      "necessity": {
+       "rate": 0.0082829296915652,
+       "ci95": [
+        0.006605634389793036,
+        0.010454862759950358
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5585796007972084,
+       "ci95": [
+        0.513879929173929,
+        0.5998014484293976
+       ]
+      },
+      "certification": {
+       "rate": 0.004626675560545834,
+       "ci95": [
+        0.003535585726579605,
+        0.006076195600747859
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5644802208778714,
+       "ci95": [
+        0.5225940676652943,
+        0.6050144435378618
+       ]
+      }
+     }
+    },
+    "mm-bkn-private": {
+     "clusters": 583,
+     "tested": 583,
+     "median_size": 5.0,
+     "parents": 167,
+     "matched_prompts_ht": 374714.33152520657,
+     "nec_rate": 0.004710044033730296,
+     "cert_rate": 0.002286822063404884,
+     "cert_rate_ci95": [
+      0.0016293941990325168,
+      0.003035860002861554
+     ],
+     "cert_prompts_ht": 856.9050008058548,
+     "pairs_tested": 329502,
+     "certified_pairs": 800,
+     "share_clusters_pass": 0.2933104631217839,
+     "share_parents_pass": 0.6347305389221557,
+     "rates": {
+      "necessity": {
+       "rate": 0.004710044033730296,
+       "ci95": [
+        0.003516097873013713,
+        0.0060132597209091405
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.4855203151028186,
+       "ci95": [
+        0.39509868768945383,
+        0.5829323382693415
+       ]
+      },
+      "certification": {
+       "rate": 0.002286822063404884,
+       "ci95": [
+        0.0016293941990325168,
+        0.003035860002861554
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.4855203151028186,
+       "ci95": [
+        0.39509868768945383,
+        0.5829323382693415
+       ]
+      }
+     }
+    },
+    "mm-bkn-random": {
+     "clusters": 1989,
+     "tested": 1989,
+     "median_size": 23.0,
+     "parents": 167,
+     "matched_prompts_ht": 5486689.64048934,
+     "nec_rate": 0.006697976000416853,
+     "cert_rate": 0.0038480546392059348,
+     "cert_rate_ci95": [
+      0.002699713853239584,
+      0.005496930884969792
+     ],
+     "cert_prompts_ht": 21113.081524968147,
+     "pairs_tested": 3521976,
+     "certified_pairs": 13178,
+     "share_clusters_pass": 0.7370537958773253,
+     "share_parents_pass": 0.9640718562874252,
+     "rates": {
+      "necessity": {
+       "rate": 0.006697976000416853,
+       "ci95": [
+        0.004933006560086259,
+        0.009283409182689144
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5745100667674009,
+       "ci95": [
+        0.5328991979995633,
+        0.6096875246004246
+       ]
+      },
+      "certification": {
+       "rate": 0.0038480546392059348,
+       "ci95": [
+        0.002699713853239584,
+        0.005496930884969792
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5755092525082375,
+       "ci95": [
+        0.5347353958421893,
+        0.6097800215959445
+       ]
+      }
+     }
+    }
+   },
+   "contrasts": {
+    "necessity": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 193,
+      "diff": 0.0033542407240718004,
+      "ci95": [
+       0.002048690772949141,
+       0.004935576657738392
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 145,
+      "parents_b_higher": 39
+     },
+     "mm-hpf - parent": {
+      "parents": 193,
+      "diff": -0.011020666490307352,
+      "ci95": [
+       -0.02099440795291243,
+       -0.00518270972237161
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 31,
+      "parents_b_higher": 157
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 193,
+      "diff": -0.0008420025381911441,
+      "ci95": [
+       -0.0017270611227878827,
+       -0.00012281195935717125
+      ],
+      "p_boot": 0.026,
+      "B_valid": 1000,
+      "parents_a_higher": 59,
+      "parents_b_higher": 90
+     },
+     "mm-bkn - mm-bkn-random": {
+      "parents": 167,
+      "diff": 0.0015849536911483478,
+      "ci95": [
+       0.0008544941960244387,
+       0.002294712297502101
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 138,
+      "parents_b_higher": 28
+     },
+     "mm-bkn - parent": {
+      "parents": 167,
+      "diff": -0.009862915778332948,
+      "ci95": [
+       -0.019366308249363046,
+       -0.004582790149812679
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 13,
+      "parents_b_higher": 150
+     }
+    },
+    "sufficiency": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 171,
+      "diff": -0.005402705055266854,
+      "ci95": [
+       -0.05079025626084706,
+       0.035927922272737826
+      ],
+      "p_boot": 0.77,
+      "B_valid": 1000,
+      "parents_a_higher": 79,
+      "parents_b_higher": 85
+     },
+     "mm-hpf - parent": {
+      "parents": 174,
+      "diff": -0.04402482568403643,
+      "ci95": [
+       -0.19586276158284074,
+       0.12554443431425027
+      ],
+      "p_boot": 0.704,
+      "B_valid": 1000,
+      "parents_a_higher": 68,
+      "parents_b_higher": 100
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 175,
+      "diff": -0.002517006426299151,
+      "ci95": [
+       -0.02160822094721897,
+       0.01582908545078456
+      ],
+      "p_boot": 0.812,
+      "B_valid": 1000,
+      "parents_a_higher": 69,
+      "parents_b_higher": 60
+     },
+     "mm-bkn - mm-bkn-random": {
+      "parents": 163,
+      "diff": -0.015836825619267025,
+      "ci95": [
+       -0.045427305764256236,
+       0.015024871031611117
+      ],
+      "p_boot": 0.346,
+      "B_valid": 1000,
+      "parents_a_higher": 86,
+      "parents_b_higher": 74
+     },
+     "mm-bkn - parent": {
+      "parents": 159,
+      "diff": -0.010776239653383812,
+      "ci95": [
+       -0.14633291344838417,
+       0.1611259242321651
+      ],
+      "p_boot": 0.97,
+      "B_valid": 1000,
+      "parents_a_higher": 86,
+      "parents_b_higher": 72
+     }
+    },
+    "certification": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 193,
+      "diff": 0.0017185966195732896,
+      "ci95": [
+       0.0008720025713699782,
+       0.0027337425063980085
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 132,
+      "parents_b_higher": 43
+     },
+     "mm-hpf - parent": {
+      "parents": 193,
+      "diff": -0.006630999994509776,
+      "ci95": [
+       -0.01576705388459929,
+       -0.0017481863785881624
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 42,
+      "parents_b_higher": 138
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 193,
+      "diff": -0.0004589153132009312,
+      "ci95": [
+       -0.0008962577837803728,
+       -6.332338846951981e-05
+      ],
+      "p_boot": 0.036,
+      "B_valid": 1000,
+      "parents_a_higher": 60,
+      "parents_b_higher": 81
+     },
+     "mm-bkn - mm-bkn-random": {
+      "parents": 167,
+      "diff": 0.0007786209213398992,
+      "ci95": [
+       0.00036057993757145155,
+       0.00118520855211095
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 135,
+      "parents_b_higher": 28
+     },
+     "mm-bkn - parent": {
+      "parents": 167,
+      "diff": -0.0057161158660835355,
+      "ci95": [
+       -0.014277738073329617,
+       -0.0008497545240853035
+      ],
+      "p_boot": 0.004,
+      "B_valid": 1000,
+      "parents_a_higher": 36,
+      "parents_b_higher": 124
+     }
+    },
+    "sufficiency (sets <= 24 member layers)": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 171,
+      "diff": -0.005402705055266854,
+      "ci95": [
+       -0.05079025626084706,
+       0.035927922272737826
+      ],
+      "p_boot": 0.77,
+      "B_valid": 1000,
+      "parents_a_higher": 79,
+      "parents_b_higher": 85
+     },
+     "mm-hpf - parent": {
+      "parents": 160,
+      "diff": -0.13541816972142273,
+      "ci95": [
+       -0.24225578072681478,
+       -0.030106539749394527
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 54,
+      "parents_b_higher": 100
+     },
+     "mm-hpf-private - mm-hpf": {
+      "parents": 175,
+      "diff": -0.002517006426299151,
+      "ci95": [
+       -0.02160822094721897,
+       0.01582908545078456
+      ],
+      "p_boot": 0.812,
+      "B_valid": 1000,
+      "parents_a_higher": 69,
+      "parents_b_higher": 60
+     },
+     "mm-bkn - mm-bkn-random": {
+      "parents": 163,
+      "diff": -0.01093581820047207,
+      "ci95": [
+       -0.03481625559473645,
+       0.015215766185083128
+      ],
+      "p_boot": 0.452,
+      "B_valid": 1000,
+      "parents_a_higher": 86,
+      "parents_b_higher": 74
+     },
+     "mm-bkn - parent": {
+      "parents": 140,
+      "diff": -0.11429067261073977,
+      "ci95": [
+       -0.20646455446618425,
+       -0.014369867951176587
+      ],
+      "p_boot": 0.002,
+      "B_valid": 1000,
+      "parents_a_higher": 67,
+      "parents_b_higher": 72
+     }
+    }
+   }
+  }
+ }
+}

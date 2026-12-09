@@ -1,0 +1,37 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/scripts_v2/causal_family_rates.py",
+  "bytes": 10935,
+  "md5_b64": "cB0VkLnHWZrWE+IK7ce4Vw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier3/family_rates.json",
+  "bytes": 3966,
+  "md5_b64": "Y4x3o0vAmdfIwJTfXiIZDQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier3/family_rates.md",
+  "bytes": 2254,
+  "md5_b64": "QgnNRlgzAQpotEJ6sD7SKg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier3_bins/family_rates.json",
+  "bytes": 7691,
+  "md5_b64": "ei7WzHKrAhXvBa7NTb5GQw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier3_bins/family_rates.md",
+  "bytes": 3776,
+  "md5_b64": "hfP5fwkzNhnEwq8BqeoWGQ==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

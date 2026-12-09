@@ -1,0 +1,5 @@
+A (59): matched with neuron 10287, without 9883; added only by the neuron 404 (3.9%)
+   all matched: you 22.9% we 5.4% | added by the neuron: you 0.5% we 28.2% top [('we', 114), ('the', 38), ('i', 20), ('it', 12), ('they', 9)]
+B (47): matched with neuron 9760, without 9458; added only by the neuron 302 (3.1%)
+   all matched: you 6.1% we 13.6% | added by the neuron: you 20.9% we 1.0% top [('you', 63), ('i', 35), ('it', 13), ('the', 9), ('there', 9)]
+neuron's own firing prompts: subject pronoun next 0.468 [('we', 356), ('you', 353), ('i', 111), ('the', 110), ('it', 74), ('they', 35), ('a', 31), ('there', 30)]

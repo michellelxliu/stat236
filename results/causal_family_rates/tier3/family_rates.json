@@ -1,0 +1,165 @@
+{
+ "world": "/tmp/claude-1000/-home-michellelxliu-stat236/88d787d1-7f2c-41b3-a6cc-03e243056db5/scratchpad/tier_cmp/tier3/world",
+ "name": "Tier 3 (594 parents of 17-64 neurons with >= 1 sub-community, not in Tier 2)",
+ "excluded_parents": [],
+ "bins": {
+  "all parents": {
+   "families": {
+    "mm-hpf": {
+     "clusters": 749,
+     "tested": 749,
+     "median_size": 6.0,
+     "parents": 594,
+     "matched_prompts_ht": 526914.4092831612,
+     "nec_rate": 0.015702004749328022,
+     "cert_rate": 0.009220289778424163,
+     "cert_rate_ci95": [
+      0.0049082225566696655,
+      0.016938757865615633
+     ],
+     "cert_prompts_ht": 4858.303542017937,
+     "pairs_tested": 482556,
+     "certified_pairs": 3999,
+     "share_clusters_pass": 0.5567423230974633,
+     "share_parents_pass": 0.6111111111111112,
+     "rates": {
+      "necessity": {
+       "rate": 0.015702004749328022,
+       "ci95": [
+        0.009552197984414005,
+        0.026378221061759077
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5872046229522858,
+       "ci95": [
+        0.48922276186609,
+        0.6493710613551724
+       ]
+      },
+      "certification": {
+       "rate": 0.009220289778424163,
+       "ci95": [
+        0.0049082225566696655,
+        0.016938757865615633
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5872046229522858,
+       "ci95": [
+        0.48922276186609,
+        0.6493710613551724
+       ]
+      }
+     }
+    },
+    "mm-hpf-random": {
+     "clusters": 2247,
+     "tested": 2246,
+     "median_size": 6.0,
+     "parents": 594,
+     "matched_prompts_ht": 1143492.1957268715,
+     "nec_rate": 0.012326935816328148,
+     "cert_rate": 0.006818850158923834,
+     "cert_rate_ci95": [
+      0.0026671647793446674,
+      0.01488299089900895
+     ],
+     "cert_prompts_ht": 7797.301940560341,
+     "pairs_tested": 1041919,
+     "certified_pairs": 5412,
+     "share_clusters_pass": 0.333926981300089,
+     "share_parents_pass": 0.569023569023569,
+     "rates": {
+      "necessity": {
+       "rate": 0.012326935816328148,
+       "ci95": [
+        0.005489533156618104,
+        0.02549922142856543
+       ]
+      },
+      "sufficiency": {
+       "rate": 0.5531666799052889,
+       "ci95": [
+        0.4578353668710922,
+        0.5908342374914517
+       ]
+      },
+      "certification": {
+       "rate": 0.006818850158923834,
+       "ci95": [
+        0.0026671647793446674,
+        0.01488299089900895
+       ]
+      },
+      "sufficiency (sets <= 24 member layers)": {
+       "rate": 0.5531666799052889,
+       "ci95": [
+        0.4578353668710922,
+        0.5908342374914517
+       ]
+      }
+     }
+    }
+   },
+   "contrasts": {
+    "necessity": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 594,
+      "diff": 0.0033750689329998737,
+      "ci95": [
+       0.0004106338614538915,
+       0.005403523896991937
+      ],
+      "p_boot": 0.022,
+      "B_valid": 1000,
+      "parents_a_higher": 347,
+      "parents_b_higher": 130
+     }
+    },
+    "sufficiency": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 365,
+      "diff": 0.037956560244460036,
+      "ci95": [
+       0.006807906439894592,
+       0.06906636862765124
+      ],
+      "p_boot": 0.02,
+      "B_valid": 1000,
+      "parents_a_higher": 185,
+      "parents_b_higher": 144
+     }
+    },
+    "certification": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 594,
+      "diff": 0.0024014396195003295,
+      "ci95": [
+       0.0014852905031465006,
+       0.003275598151325722
+      ],
+      "p_boot": 0.001,
+      "B_valid": 1000,
+      "parents_a_higher": 302,
+      "parents_b_higher": 112
+     }
+    },
+    "sufficiency (sets <= 24 member layers)": {
+     "mm-hpf - mm-hpf-random": {
+      "parents": 365,
+      "diff": 0.037956560244460036,
+      "ci95": [
+       0.006807906439894592,
+       0.06906636862765124
+      ],
+      "p_boot": 0.02,
+      "B_valid": 1000,
+      "parents_a_higher": 185,
+      "parents_b_higher": 144
+     }
+    }
+   }
+  }
+ }
+}
