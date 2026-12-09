@@ -1,0 +1,30 @@
+% Typology of shared neurons as a 2x2 grid, plus the passenger null row.
+% Source of truth: docs/shared_neuron_case_studies.md (fixed 2026-12-08, after cases 1-5).
+% Requires: \usepackage{booktabs, multirow}
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Distinctive} & \textbf{Redundant} \\
+ & (no private member matches it) & (a member does it as well or better) \\
+\midrule
+\textbf{Switch} & \textbf{Type 1d}, the ``special'' verdict & \textbf{Type 1r} \\
+($\psi < 0$ in both contexts; & L26\#9502, L27\#6280 & L25\#9259, beaten by \\
+judged on $\psi^*$) & & private member L25\#7511 \\
+\addlinespace
+\textbf{Context-free} & \textbf{Type 2d}, strongest generic & \textbf{Type 2r} \\
+(all $\Delta$'s $< 0$, $\psi \approx 0$; & unit in its parent: L27\#5107 & no case yet \\
+judged on class mass) & (rank 1 of 20 on $\Delta$mass) & \\
+\addlinespace
+\textbf{No reliable effect} & \multicolumn{2}{c}{\textbf{Type 3, passenger}: L0\#6586 (neither axis applies)} \\
+\bottomrule
+\end{tabular}
+\caption{Typology of shared neurons by causal effect, after five case studies. Rows give the
+function read from the specificity index $\psi$ under ablation: a switch favours its own context's
+token class in both contexts, a context-free unit lowers both classes and the shared class mass
+with no context preference, and a passenger shows no reliable effect. Columns give distinctiveness
+relative to the parent's private members, judged on the two-sided measure $\psi^*$ (the unit's
+weaker side) for switches and on the class-mass effect for context-free units. Encoding (sign-coded
+vs magnitude-coded, read from the activation $h$) is an orthogonal annotation, not a cell.}
+\label{tab:shared-neuron-typology}
+\end{table}
