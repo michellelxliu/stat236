@@ -1,0 +1,11 @@
+{
+  "n_uniform_evaluated": 4000,
+  "n_pilot_extra_evaluated": 350,
+  "n_total_prompts_evaluated": 4350,
+  "n_pairs_evaluated": 166181,
+  "n_subspans_evaluated": 453844,
+  "tau_screen": 0.3,
+  "screen_note": "Subspans tested only if whole-community KL >= 0.3 in either mode and member layer count <= 24; missed subspan-only effects are outside reported coverage.",
+  "precision": "tf32",
+  "wall_seconds": 4627.37
+}

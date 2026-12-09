@@ -1,0 +1,13 @@
+{
+  "n_prompts": 50,
+  "n_pairs": 1870,
+  "n_subspans": 6406,
+  "elapsed_seconds": 50.75,
+  "sec_per_prompt": 1.015,
+  "projected_4000_min": 67.7,
+  "projected_5000_min": 84.6,
+  "projected_6000_min": 101.5,
+  "zero_nec_screen_rate": 0.012834224598930482,
+  "mean_nec_screen_rate": 0.012834224598930482,
+  "either_0p3_screen_rate": 0.03208556149732621
+}
