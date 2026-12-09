@@ -114,7 +114,9 @@ class Streamer:
 
     @torch.no_grad()
     def run_group(self, toks: list[torch.Tensor], rows: list[list[tuple[int, int, float]]], chunk: int = 512):
-        """toks[i]: (T_i,) ids; rows[i]: list of (row_id, neuron_global, alpha) for prompt i.
+        """toks[i]: (T_i,) ids; rows[i]: list of (row_id, neuron_global, alpha[, value]) for prompt i.
+        value (optional, NaN = unused): set the neuron's activation to value instead of scaling it by alpha.
+        After the call, self.last_h maps row_id -> the neuron's clean activation h_n on that prompt.
 
         Returns clean_logits list (V,) float32 per prompt and {row_id: logits (V,) float32} on CPU... as tensors on dev.
         """
@@ -133,9 +135,11 @@ class Streamer:
             hs.append(x); masks.append(mask); pes.append((cos, sin)); pids.append(pid); Ts.append(T)
             cos_ts.append(cos[:, T - 1:T]); sin_ts.append(sin[:, T - 1:T])
         by_layer = [defaultdict(list) for _ in range(P)]
+        self.last_h = {}
         for i, rs in enumerate(rows):
-            for rid, n, a in rs:
-                by_layer[i][n // D_MLP].append((rid, n % D_MLP, a))
+            for r in rs:
+                rid, n, a = r[:3]; v = r[3] if len(r) > 3 else float("nan")
+                by_layer[i][n // D_MLP].append((rid, n % D_MLP, a, v))
         active_h = [None] * P          # (B, d) bf16 rows already started
         active_id = [[] for _ in range(P)]
         neg = torch.finfo(torch.float32).min
@@ -175,13 +179,18 @@ class Streamer:
                         mlp = layer.mlp
                         x_t = mx[0, T - 1]
                         neur = (mlp.act_fn(mlp.gate_proj(x_t)) * mlp.up_proj(x_t)).float()
-                        idx = torch.as_tensor([n for _, n, _ in rl], device=dev)
-                        al = torch.as_tensor([a for _, _, a in rl], device=dev, dtype=torch.float32)
+                        idx = torch.as_tensor([r[1] for r in rl], device=dev)
+                        al = torch.as_tensor([r[2] for r in rl], device=dev, dtype=torch.float32)
+                        vv_ = torch.as_tensor([r[3] for r in rl], device=dev, dtype=torch.float32)
                         Wc = mlp.down_proj.weight[:, idx].float()          # (d, R)
-                        delta = (Wc * (neur[idx] * (al - 1.0))[None, :]).T   # (R, d)
+                        hn = neur[idx]
+                        coef = torch.where(torch.isnan(vv_), hn * (al - 1.0), vv_ - hn)   # alpha scaling or set-to-value
+                        delta = (Wc * coef[None, :]).T   # (R, d)
+                        for r, h_ in zip(rl, hn.tolist()):
+                            self.last_h[r[0]] = h_
                         new = rp_t[None, :] + delta                          # fp32 rows
                         active_h[i] = new if active_h[i] is None else torch.cat([active_h[i], new], 0)
-                        active_id[i] += [rid for rid, _, _ in rl]
+                        active_id[i] += [r[0] for r in rl]
                     hs[i] = out
             finally:
                 hk.remove(); hv.remove(); hm.remove()
@@ -223,6 +232,7 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     R = np.load(a.rows)
     rid, rp, rn, ra, rc = R["row_id"], R["prompt"], R["neuron"], R["alpha"], R["cls_set"]
+    rv = R["value"].astype(np.float32) if "value" in R.files else np.full(len(rid), np.nan, np.float32)
     Tk = np.load(a.tokens)
     tp, toff, tids = Tk["prompt"], Tk["offsets"], Tk["ids"]
     tpos = {int(p): i for i, p in enumerate(tp)}
@@ -234,7 +244,7 @@ def main():
     if a.limit:
         prompts = prompts[: a.limit]
     order = np.argsort(rp, kind="stable")
-    rid, rp, rn, ra, rc = rid[order], rp[order], rn[order], ra[order], rc[order]
+    rid, rp, rn, ra, rc, rv = rid[order], rp[order], rn[order], ra[order], rc[order], rv[order]
     st = np.searchsorted(rp, prompts); en = np.searchsorted(rp, prompts, side="right")
     print(f"{len(prompts):,} prompts, {int((en - st).sum()):,} rows, shards of {a.shard_size}", flush=True)
     S = Streamer(a.model, a.device)
@@ -263,7 +273,7 @@ def main():
         if (s0 // a.shard_size) % a.nparts != a.part or f.exists():
             continue
         O = {k: [] for k in ("row_id", "prompt", "kl", "kl_paired", "top1", "top1_base", "clean_top1",
-                             "cls_lp", "cls_lp_base", "clean_cls_lp", "noise_kl")}
+                             "cls_lp", "cls_lp_base", "clean_cls_lp", "noise_kl", "h")}
         idx = list(range(s0, min(s0 + a.shard_size, len(prompts))))
         for g0 in range(0, len(idx), a.group):
             gi = idx[g0:g0 + a.group]
@@ -271,9 +281,9 @@ def main():
             for j in gi:
                 p = int(prompts[j]); k = tpos[p]
                 toks.append(torch.as_tensor(tids[toff[k]:toff[k + 1]].astype(np.int64)))
-                rs = [(int(rid[r]), int(rn[r]), float(ra[r])) for r in range(st[j], en[j])]
-                layers = sorted({n // D_MLP for _, n, _ in rs})
-                rs += [(-(L + 1), L * D_MLP, 1.0) for L in layers]   # no-edit baseline per layer (same path)
+                rs = [(int(rid[r]), int(rn[r]), float(ra[r]), float(rv[r])) for r in range(st[j], en[j])]
+                layers = sorted({r[1] // D_MLP for r in rs})
+                rs += [(-(L + 1), L * D_MLP, 1.0, float("nan")) for L in layers]   # no-edit baseline per layer (same path)
                 rows.append(rs)
             clean, inter = S.run_group(toks, rows)
             for gj, j in enumerate(gi):
@@ -304,6 +314,7 @@ def main():
                 O["cls_lp"].append(pick(all_cls(lpr).cpu().numpy(), sets_rows))
                 O["cls_lp_base"].append(pick(all_cls(lpb).cpu().numpy(), sets_rows))
                 O["clean_cls_lp"].append(pick(all_cls(blp[None]).cpu().numpy().repeat(len(rr), 0), sets_rows))
+                O["h"].append(np.array([S.last_h[int(r)] for r in rr], np.float32))
             done += len(gi)
             el = time.monotonic() - t0
             print(f"  {done:,}/{len(prompts):,} prompts, {el / 60:.1f} min, {done / el * 3600:,.0f} prompts/h", flush=True)

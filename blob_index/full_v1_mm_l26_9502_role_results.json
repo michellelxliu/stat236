@@ -1,0 +1,51 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/README.md",
+  "bytes": 6707,
+  "md5_b64": "nfjer9AZ1tovMYXA5Fx36Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/gpu/results.json",
+  "bytes": 53963,
+  "md5_b64": "OSp31lXCQtP99VcA0uUB5Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/gpu/results.md",
+  "bytes": 5019,
+  "md5_b64": "ZIIHg+DD3v4yXKKfLmh4yg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/l26_9502_step1.py",
+  "bytes": 4927,
+  "md5_b64": "bpE7J7zR3ChLsdZBN/9mcw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/l26_9502_unit_comparison.py",
+  "bytes": 3149,
+  "md5_b64": "xQbNcJRMiECJlqMS8x+Zgw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/step1.json",
+  "bytes": 9068,
+  "md5_b64": "/VfYBxNoDWtEMJ0kX0BnpA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l26_9502_role_results/unit_comparison.csv",
+  "bytes": 3219,
+  "md5_b64": "BrYq43p/8h3p/8ZpcCeocQ==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

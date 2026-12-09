@@ -1,0 +1,70 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/README.md",
+  "verified": true,
+  "status": "exists",
+  "note": "older README version (kept; first writer wins); current text is README.v2.md"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/README.v2.md",
+  "bytes": 4130,
+  "md5_b64": "hutHakCYqSKvcElatT6vMA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/fig1_check.json",
+  "bytes": 11045,
+  "md5_b64": "xd5vd5Uy5AXnq+bf+/WRcQ==",
+  "verified": true,
+  "status": "exists"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/fig1_check.txt",
+  "bytes": 2755,
+  "md5_b64": "vx3Vu+Ifkw2x5oQmJywu6w==",
+  "verified": true,
+  "status": "exists"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/fig1_community29_check.py",
+  "bytes": 7195,
+  "md5_b64": "JveoEF/kBt2SsOESQuoE6A==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/fig1_membership_counterfactual.py",
+  "bytes": 2221,
+  "md5_b64": "yj4gIAurhkuUEvNR6rPSEg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/membership_counterfactual.txt",
+  "bytes": 615,
+  "md5_b64": "3ZwZfvH6DSTAk9MVu/QGbg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/p_29.json",
+  "bytes": 7168,
+  "md5_b64": "ldsgiJpdGt6gVbj8v2GXAA==",
+  "verified": true,
+  "status": "exists"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/post29.npz",
+  "bytes": 874069,
+  "md5_b64": "BOZT2NDHMOPs+Ce9z2TsqA==",
+  "verified": true,
+  "status": "exists"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/fig1_community29_check/scripts/fig1_community29_check.py",
+  "bytes": 7195,
+  "md5_b64": "JveoEF/kBt2SsOESQuoE6A==",
+  "verified": true
+ }
+]

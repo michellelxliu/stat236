@@ -1,0 +1,44 @@
+parent 1 real: m=302 K=10 stable=3; feucht (any set) in parent: 9
+  feucht set sizes in parent: addition 8, hours 9, months 1, weekdays 1
+  stable comp 2 (size 40, recurrence 0.8): feucht (any set) 0 []
+  stable comp 6 (size 17, recurrence 0.85): feucht (any set) 0 []
+  stable comp 8 (size 49, recurrence 0.8): feucht (any set) 0 []
+  shared neurons 13; known among them: feucht (any set) 0
+parent 7 real: m=236 K=12 stable=3; feucht (any set) in parent: 10
+  feucht set sizes in parent: addition 10, hours 10, months 10, weekdays 10
+  stable comp 1 (size 14, recurrence 0.95): feucht (any set) 0 []
+  stable comp 3 (size 50, recurrence 0.8): feucht (any set) 3 ['L18:10297', 'L18:8859', 'L18:8887']
+  stable comp 6 (size 55, recurrence 0.95): feucht (any set) 2 ['L18:10099', 'L18:8409']
+  shared neurons 11; known among them: feucht (any set) 0
+parent 107 real: m=98 K=12 stable=3; a/an in parent: 1
+  stable comp 4 (size 24, recurrence 0.85): a/an 1 ['L13:3604']
+  stable comp 6 (size 6, recurrence 0.9): a/an 0 []
+  stable comp 11 (size 4, recurrence 0.9): a/an 0 []
+  shared neurons 0; known among them: a/an 0
+parent 507 real: m=41 K=3 stable=0; feucht (any set) in parent: 4
+  feucht set sizes in parent: addition 4, hours 4, months 3, weekdays 3
+  shared neurons 0; known among them: feucht (any set) 0
+parent 615 real: m=35 K=3 stable=2; a/an in parent: 5
+  stable comp 0 (size 7, recurrence 0.85): a/an 0 []
+  stable comp 1 (size 24, recurrence 0.85): a/an 5 ['L12:14182', 'L14:11888', 'L2:5664', 'L5:3846', 'L8:13390']
+  shared neurons 1; known among them: a/an 0
+parent 638 real: m=34 K=3 stable=0; feucht (any set) in parent: 1
+  feucht set sizes in parent: addition 1, hours 0, months 0, weekdays 0
+  shared neurons 0; known among them: feucht (any set) 0
+parent 1 null: m=302 K=1 stable=0; feucht (any set) in parent: 9
+  feucht set sizes in parent: addition 8, hours 9, months 1, weekdays 1
+  shared neurons 0; known among them: feucht (any set) 0
+parent 7 null: m=236 K=1 stable=0; feucht (any set) in parent: 10
+  feucht set sizes in parent: addition 10, hours 10, months 10, weekdays 10
+  shared neurons 0; known among them: feucht (any set) 0
+parent 107 null: m=98 K=1 stable=0; a/an in parent: 1
+  shared neurons 0; known among them: a/an 0
+parent 507 null: m=41 K=1 stable=0; feucht (any set) in parent: 4
+  feucht set sizes in parent: addition 4, hours 4, months 3, weekdays 3
+  shared neurons 0; known among them: feucht (any set) 0
+parent 615 null: m=35 K=16 stable=4; a/an in parent: 5
+  stable comp 8 (size 2, recurrence 0.85): a/an 0 []
+  shared neurons 0; known among them: a/an 0
+parent 638 null: m=34 K=1 stable=0; feucht (any set) in parent: 1
+  feucht set sizes in parent: addition 1, hours 0, months 0, weekdays 0
+  shared neurons 0; known among them: feucht (any set) 0

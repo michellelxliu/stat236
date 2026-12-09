@@ -1,0 +1,65 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/README.md",
+  "bytes": 9531,
+  "md5_b64": "q+3UIIgS0MiVifUJz3zN2Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/code/analyze.py",
+  "bytes": 10539,
+  "md5_b64": "FjWkQJnqnAtMbhy5/PhK0Q==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/code/build.py",
+  "bytes": 9566,
+  "md5_b64": "k3g13eg4yHMSuru48Qr1cQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/code/hosted_particle.sh",
+  "bytes": 2980,
+  "md5_b64": "hZwjGe9blgbQSnyGDBa0Dg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/code/run.py",
+  "bytes": 9395,
+  "md5_b64": "ReIr4dTKPy+/inoUfs/2oA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/code/sentences.json",
+  "bytes": 10798,
+  "md5_b64": "jmW09t/3eBgjTsE51quExQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/plan/2026-12-07-hosted-particle-test.md",
+  "bytes": 10147,
+  "md5_b64": "XmlMw5iMTMe5tBqYmPJJCQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/results.json",
+  "bytes": 141647,
+  "md5_b64": "VfotXKXwxb1m5dZzMGTwgg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/hosted_particle_results/results.md",
+  "bytes": 7062,
+  "md5_b64": "Z4DztOII4vOMKaEq7NEmfg==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/README.md",
+  "bytes": 5291,
+  "md5_b64": "vAUzHeqd5WhughacXdck7g==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/gpu/results.json",
+  "bytes": 23531,
+  "md5_b64": "Ykxc+ck1knK9bSq8BHxPRw==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/gpu/results.md",
+  "bytes": 4072,
+  "md5_b64": "S1N1jhtLFK6De3azdKVleA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/shared_neuron_step1.py",
+  "bytes": 5525,
+  "md5_b64": "44zlyHB6i48u15fQb1ySCA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/shared_neuron_unit_comparison.py",
+  "bytes": 3304,
+  "md5_b64": "+G7N6Fj+zjWYDf9dCjn8Sg==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/step1.json",
+  "bytes": 6753,
+  "md5_b64": "OodPLH+XH15OzG6x01LkTQ==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/l27_5107_role_results/unit_comparison.csv",
+  "bytes": 2139,
+  "md5_b64": "en3CGh5e+R06Rl2eiJiGfA==",
+  "verified": true,
+  "status": "uploaded"
+ }
+]

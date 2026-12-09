@@ -1,0 +1,54 @@
+## 1. certified/tested by target-token class
+set | saint_word | St_cap | st_other | other | all
+parent:0 | 4/89 | 34/132 | 30/118 | 10/1649 | 78/1988
+mm-hpf:0 | 13/149 | 3/197 | 0/82 | 2/456 | 18/884
+mm-hpf:1 | 0/27 | 0/191 | 16/190 | 3/537 | 19/945
+mm-hpf:2 | 0/16 | 1/110 | 0/114 | 3/1178 | 4/1418
+mm-hpf-random:0 | 3/137 | 13/212 | 14/179 | 3/901 | 33/1429
+mm-hpf-random:1 | 1/75 | 0/185 | 0/155 | 0/197 | 1/612
+mm-hpf-random:1000 | 0/66 | 8/204 | 23/179 | 5/1553 | 36/2002
+mm-hpf-random:1001 | 1/138 | 2/197 | 2/145 | 2/708 | 7/1188
+mm-hpf-random:1002 | 0/49 | 0/137 | 0/29 | 0/79 | 0/294
+mm-hpf-random:2 | 0/7 | 0/40 | 0/50 | 0/47 | 0/144
+mm-hpf-random:2000 | 2/127 | 5/209 | 6/182 | 2/1443 | 15/1961
+mm-hpf-random:2001 | 0/99 | 1/202 | 1/151 | 0/321 | 2/773
+mm-hpf-random:2002 | 0/19 | 0/46 | 0/15 | 0/32 | 0/112
+
+## 1b. label x token class among certified prompts, sub-communities 0 and 1
+mm-hpf:0 {'St_cap': {'other': 0, 'title': 3}, 'other': {'other': 2, 'title': 0}, 'saint_word': {'other': 0, 'title': 13}}
+mm-hpf:1 {'other': {'fragment': 3}, 'st_other': {'fragment': 16}}
+parent:0 {'St_cap': {'fragment': 19, 'other': 0, 'title': 15}, 'other': {'fragment': 4, 'other': 6, 'title': 0}, 'saint_word': {'fragment': 0, 'other': 0, 'title': 4}, 'st_other': {'fragment': 30, 'other': 0, 'title': 0}}
+
+## 2. coverage of the parent's certified prompts
+parent certified prompts: 78
+parent certified by token class: {'St_cap': 34, 'st_other': 30, 'other': 10, 'saint_word': 4}
+mm-hpf:0: explains 8 of parent's 78; on ' St' 2; distinct certified overall 18
+mm-hpf:1: explains 12 of parent's 78; on ' St' 0; distinct certified overall 19
+mm-hpf:2: explains 3 of parent's 78; on ' St' 0; distinct certified overall 4
+mm-hpf-random:0: explains 20 of parent's 78; on ' St' 7; distinct certified overall 33
+mm-hpf-random:1: explains 1 of parent's 78; on ' St' 0; distinct certified overall 1
+mm-hpf-random:1000: explains 26 of parent's 78; on ' St' 6; distinct certified overall 36
+mm-hpf-random:1001: explains 3 of parent's 78; on ' St' 1; distinct certified overall 7
+mm-hpf-random:1002: explains 0 of parent's 78; on ' St' 0; distinct certified overall 0
+mm-hpf-random:2: explains 0 of parent's 78; on ' St' 0; distinct certified overall 0
+mm-hpf-random:2000: explains 10 of parent's 78; on ' St' 3; distinct certified overall 15
+mm-hpf-random:2001: explains 2 of parent's 78; on ' St' 1; distinct certified overall 2
+mm-hpf-random:2002: explains 0 of parent's 78; on ' St' 0; distinct certified overall 0
+subs 0+1 cover 20 ; subs 0+1+2 cover 23
+random cover draw 0 (['mm-hpf-random:0', 'mm-hpf-random:1', 'mm-hpf-random:2']): covers 20 of parent's; distinct 33
+random cover draw 1 (['mm-hpf-random:1000', 'mm-hpf-random:1001', 'mm-hpf-random:1002']): covers 28 of parent's; distinct 42
+random cover draw 2 (['mm-hpf-random:2000', 'mm-hpf-random:2001', 'mm-hpf-random:2002']): covers 12 of parent's; distinct 17
+real cover distinct certified: 41
+
+## 3. paired: prompts tested by both sub 0 and sub 1
+co-tested prompts: 346 by label {'fragment': 166, 'title': 122, 'other': 58} by token {'St_cap': 175, 'st_other': 82, 'other': 62, 'saint_word': 27}
+title: n=122 cert sub0=8 sub1=0 (discordant 8 vs 0, two-sided exact sign p=0.00781); necessary sub0=12 sub1=1
+fragment: n=166 cert sub0=0 sub1=10 (discordant 0 vs 10, two-sided exact sign p=0.00195); necessary sub0=3 sub1=21
+other: n=58 cert sub0=1 sub1=0 (discordant 1 vs 0, two-sided exact sign p=1); necessary sub0=5 sub1=0
+' St' co-tested: 175 cert sub0 3 sub1 0
+
+## 4. size-matched random subsets vs sub-communities, by label
+sub 0 title: 16/246 vs random 5/235, 0/172, 3/227 (pooled 8/634; two-sided Fisher p=7.1e-05)
+sub 0 fragment: 0/169 vs random 28/544, 36/698, 12/559 (pooled 76/1801; two-sided Fisher p=0.0014)
+sub 1 title: 0/125 vs random 1/174, 2/226, 1/201 (pooled 4/601; two-sided Fisher p=1)
+sub 1 fragment: 19/611 vs random 0/275, 4/402, 1/349 (pooled 5/1026; two-sided Fisher p=4.3e-05)

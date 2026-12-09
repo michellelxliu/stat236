@@ -1,0 +1,68 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/PREREG.md",
+  "bytes": 5458,
+  "md5_b64": "U33JiVUoNmCRCr8hibpBFw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/README.md",
+  "bytes": 7421,
+  "md5_b64": "SSo3ogFGpmAbH2gxJGQ9wg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/exploratory.json",
+  "bytes": 671,
+  "md5_b64": "xYOahdC9SIg6qDCzVwLrSw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/inputs/heldout_tokens.npz",
+  "bytes": 14734008,
+  "md5_b64": "qDmP/5l5YKqhQkoo3ACSCg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/tier1/claim.json",
+  "bytes": 16374,
+  "md5_b64": "xkOfiq5Z2YW+tz0vhRR3Yw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/tier1/claim.md",
+  "bytes": 3557,
+  "md5_b64": "/5EsvpufmeWZPSnS63HO5w==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/tier2/claim.json",
+  "bytes": 29507,
+  "md5_b64": "54JZaZ0cN5E1E4R1tLwVqw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/tier2/claim.md",
+  "bytes": 3549,
+  "md5_b64": "+Aa5XANxTbpxeNyJ0j33Gg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/scripts/heldout_token_ids.py",
+  "bytes": 4186,
+  "md5_b64": "N9rog1kJbGkpr849vzxCrQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/scripts/subtype_claim_test.py",
+  "bytes": 17051,
+  "md5_b64": "GnRijw5c7hpiFNb95PH1Eg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/subtype_claim/scripts/subtype_claim_exploratory.py",
+  "bytes": 3471,
+  "md5_b64": "GdlHwJlNIkh9YmxYbmLJsQ==",
+  "verified": true
+ }
+]

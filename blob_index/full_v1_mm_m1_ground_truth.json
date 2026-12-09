@@ -1,0 +1,20 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/m1_ground_truth/scripts/m1_ground_truth_check.py",
+  "bytes": 3153,
+  "md5_b64": "wR8sUbItbYWSykfvImUXRg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/m1_ground_truth/README.md",
+  "bytes": 801,
+  "md5_b64": "begHEUNbXzKp++5855ECDg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/m1_ground_truth/ground_truth.txt",
+  "bytes": 2806,
+  "md5_b64": "w3SLm3jGMoz6a1z2aZz6WA==",
+  "verified": true
+ }
+]

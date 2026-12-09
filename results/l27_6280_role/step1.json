@@ -1,0 +1,524 @@
+{
+ "candidate": "L27#6280",
+ "pair": "1-2",
+ "private_A": [
+  "L21#178",
+  "L21#7723",
+  "L22#8494",
+  "L22#13910",
+  "L23#14148",
+  "L25#839",
+  "L25#5092",
+  "L26#6248",
+  "L29#10454"
+ ],
+ "private_B": [
+  "L6#6127",
+  "L9#5505",
+  "L15#12473",
+  "L17#3769",
+  "L17#8409",
+  "L18#8772",
+  "L19#185",
+  "L19#3923",
+  "L19#6482",
+  "L20#1226",
+  "L20#7589",
+  "L21#10792",
+  "L21#12743",
+  "L23#7416",
+  "L24#1379",
+  "L25#9092",
+  "L27#10096",
+  "L29#2851"
+ ],
+ "counts": {
+  "A": 146,
+  "B": 146,
+  "neither_both": 292
+ },
+ "next_candidate_fires": {
+  "A": {
+   "likely": 0.185,
+   "not": 0.041,
+   "common": 0.027,
+   "to": 0.027,
+   "unlikely": 0.027,
+   "probably": 0.021,
+   "possible": 0.021,
+   "the": 0.021,
+   "i": 0.014,
+   "forced": 0.014,
+   "probable": 0.014,
+   "than": 0.014,
+   "n": 146
+  },
+  "B": {
+   "probability": 0.26,
+   "the": 0.048,
+   "chance": 0.034,
+   "risk": 0.027,
+   "odds": 0.027,
+   "": 0.027,
+   "value": 0.021,
+   "p": 0.021,
+   "spread": 0.014,
+   "chances": 0.014,
+   "set": 0.014,
+   "abilities": 0.014,
+   "n": 146
+  },
+  "neither_both": {
+   "likely": 0.079,
+   "probability": 0.062,
+   "not": 0.038,
+   "likelihood": 0.027,
+   "the": 0.021,
+   "a": 0.021,
+   "risk": 0.021,
+   "event": 0.021,
+   "chances": 0.014,
+   "also": 0.01,
+   "number": 0.01,
+   "chance": 0.01,
+   "n": 292
+  }
+ },
+ "target_top": {
+  "A": [
+   [
+    " is",
+    32
+   ],
+   [
+    " more",
+    18
+   ],
+   [
+    " are",
+    17
+   ],
+   [
+    " most",
+    6
+   ],
+   [
+    " not",
+    5
+   ],
+   [
+    " it",
+    4
+   ],
+   [
+    " less",
+    4
+   ],
+   [
+    " was",
+    4
+   ],
+   [
+    " seems",
+    4
+   ],
+   [
+    " the",
+    4
+   ],
+   [
+    " would",
+    3
+   ],
+   [
+    ",",
+    3
+   ]
+  ],
+  "B": [
+   [
+    " the",
+    54
+   ],
+   [
+    " a",
+    7
+   ],
+   [
+    " with",
+    5
+   ],
+   [
+    " The",
+    4
+   ],
+   [
+    " and",
+    3
+   ],
+   [
+    " Ch",
+    3
+   ],
+   [
+    "%",
+    2
+   ],
+   [
+    " greatest",
+    2
+   ],
+   [
+    " Prob",
+    2
+   ],
+   [
+    " is",
+    2
+   ],
+   [
+    " Joint",
+    2
+   ],
+   [
+    " of",
+    2
+   ]
+  ]
+ },
+ "class_cover_A": {
+  "cls_a": 0.212,
+  "cls_b": 0.0
+ },
+ "class_cover_B": {
+  "cls_a": 0.0,
+  "cls_b": 0.349
+ },
+ "split_without_candidate": {
+  "A": {
+   "likely": 0.06,
+   "be": 0.036,
+   "will": 0.028,
+   "more": 0.026,
+   "are": 0.026,
+   "is": 0.025,
+   "may": 0.023,
+   "to": 0.022,
+   "can": 0.019,
+   "not": 0.019,
+   "probably": 0.017,
+   "the": 0.014,
+   "n": 646
+  },
+  "B": {
+   "of": 0.069,
+   "the": 0.063,
+   "risk": 0.044,
+   "a": 0.026,
+   "": 0.021,
+   "is": 0.018,
+   "opportunity": 0.016,
+   "p": 0.015,
+   "are": 0.015,
+   "chance": 0.015,
+   "that": 0.015,
+   "to": 0.014,
+   "n": 1918
+  }
+ },
+ "balance": [
+  {
+   "neuron": "L24#1379",
+   "group": "B",
+   "fires": 1008,
+   "share_A": 0.078,
+   "share_B": 0.0952,
+   "balance": 0.82,
+   "loading_k1": 0.087,
+   "loading_k2": 0.913
+  },
+  {
+   "neuron": "L17#3769",
+   "group": "B",
+   "fires": 655,
+   "share_A": 0.0524,
+   "share_B": 0.0388,
+   "balance": 0.74,
+   "loading_k1": 0.012,
+   "loading_k2": 0.446
+  },
+  {
+   "neuron": "L27#6280",
+   "group": "shared",
+   "fires": 584,
+   "share_A": 0.2178,
+   "share_B": 0.128,
+   "balance": 0.588,
+   "loading_k1": 0.722,
+   "loading_k2": 0.278
+  },
+  {
+   "neuron": "L21#178",
+   "group": "A",
+   "fires": 666,
+   "share_A": 0.1873,
+   "share_B": 0.0968,
+   "balance": 0.517,
+   "loading_k1": 0.255,
+   "loading_k2": 0.088
+  },
+  {
+   "neuron": "L19#185",
+   "group": "B",
+   "fires": 378,
+   "share_A": 0.0488,
+   "share_B": 0.1075,
+   "balance": 0.454,
+   "loading_k1": 0.008,
+   "loading_k2": 0.94
+  },
+  {
+   "neuron": "L6#6127",
+   "group": "B",
+   "fires": 1377,
+   "share_A": 0.0451,
+   "share_B": 0.0996,
+   "balance": 0.453,
+   "loading_k1": 0.019,
+   "loading_k2": 0.936
+  },
+  {
+   "neuron": "L20#1226",
+   "group": "B",
+   "fires": 563,
+   "share_A": 0.0809,
+   "share_B": 0.1822,
+   "balance": 0.444,
+   "loading_k1": 0.04,
+   "loading_k2": 0.778
+  },
+  {
+   "neuron": "L18#8772",
+   "group": "B",
+   "fires": 1364,
+   "share_A": 0.0689,
+   "share_B": 0.1602,
+   "balance": 0.43,
+   "loading_k1": 0.009,
+   "loading_k2": 0.979
+  },
+  {
+   "neuron": "L25#9092",
+   "group": "B",
+   "fires": 1029,
+   "share_A": 0.0431,
+   "share_B": 0.1126,
+   "balance": 0.383,
+   "loading_k1": 0.0,
+   "loading_k2": 0.203
+  },
+  {
+   "neuron": "L22#13910",
+   "group": "A",
+   "fires": 458,
+   "share_A": 0.1414,
+   "share_B": 0.0513,
+   "balance": 0.363,
+   "loading_k1": 0.918,
+   "loading_k2": 0.081
+  },
+  {
+   "neuron": "L21#10792",
+   "group": "B",
+   "fires": 1022,
+   "share_A": 0.0438,
+   "share_B": 0.1427,
+   "balance": 0.307,
+   "loading_k1": 0.0,
+   "loading_k2": 0.572
+  },
+  {
+   "neuron": "L22#8494",
+   "group": "A",
+   "fires": 1359,
+   "share_A": 0.1317,
+   "share_B": 0.04,
+   "balance": 0.304,
+   "loading_k1": 0.549,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L23#7416",
+   "group": "B",
+   "fires": 907,
+   "share_A": 0.042,
+   "share_B": 0.139,
+   "balance": 0.302,
+   "loading_k1": 0.0,
+   "loading_k2": 0.526
+  },
+  {
+   "neuron": "L27#10096",
+   "group": "B",
+   "fires": 388,
+   "share_A": 0.0553,
+   "share_B": 0.1845,
+   "balance": 0.3,
+   "loading_k1": 0.0,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L19#3923",
+   "group": "B",
+   "fires": 448,
+   "share_A": 0.0536,
+   "share_B": 0.1901,
+   "balance": 0.282,
+   "loading_k1": 0.0,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L29#10454",
+   "group": "A",
+   "fires": 895,
+   "share_A": 0.2369,
+   "share_B": 0.0667,
+   "balance": 0.282,
+   "loading_k1": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L17#8409",
+   "group": "B",
+   "fires": 413,
+   "share_A": 0.0552,
+   "share_B": 0.207,
+   "balance": 0.266,
+   "loading_k1": 0.001,
+   "loading_k2": 0.914
+  },
+  {
+   "neuron": "L19#6482",
+   "group": "B",
+   "fires": 278,
+   "share_A": 0.028,
+   "share_B": 0.1088,
+   "balance": 0.257,
+   "loading_k1": 0.033,
+   "loading_k2": 0.913
+  },
+  {
+   "neuron": "L21#12743",
+   "group": "B",
+   "fires": 494,
+   "share_A": 0.0391,
+   "share_B": 0.153,
+   "balance": 0.256,
+   "loading_k1": 0.0,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L26#6248",
+   "group": "A",
+   "fires": 699,
+   "share_A": 0.2471,
+   "share_B": 0.0596,
+   "balance": 0.241,
+   "loading_k1": 1.0,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L29#2851",
+   "group": "B",
+   "fires": 603,
+   "share_A": 0.0197,
+   "share_B": 0.0844,
+   "balance": 0.234,
+   "loading_k1": 0.0,
+   "loading_k2": 0.949
+  },
+  {
+   "neuron": "L15#12473",
+   "group": "B",
+   "fires": 817,
+   "share_A": 0.0184,
+   "share_B": 0.0821,
+   "balance": 0.224,
+   "loading_k1": 0.0,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L9#5505",
+   "group": "B",
+   "fires": 429,
+   "share_A": 0.028,
+   "share_B": 0.1299,
+   "balance": 0.215,
+   "loading_k1": 0.001,
+   "loading_k2": 0.998
+  },
+  {
+   "neuron": "L20#7589",
+   "group": "B",
+   "fires": 801,
+   "share_A": 0.0196,
+   "share_B": 0.115,
+   "balance": 0.17,
+   "loading_k1": 0.0,
+   "loading_k2": 0.999
+  },
+  {
+   "neuron": "L25#839",
+   "group": "A",
+   "fires": 363,
+   "share_A": 0.26,
+   "share_B": 0.0415,
+   "balance": 0.16,
+   "loading_k1": 0.999,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L21#7723",
+   "group": "A",
+   "fires": 514,
+   "share_A": 0.232,
+   "share_B": 0.0349,
+   "balance": 0.15,
+   "loading_k1": 0.999,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L23#14148",
+   "group": "A",
+   "fires": 300,
+   "share_A": 0.3204,
+   "share_B": 0.0411,
+   "balance": 0.128,
+   "loading_k1": 0.954,
+   "loading_k2": 0.0
+  },
+  {
+   "neuron": "L25#5092",
+   "group": "A",
+   "fires": 555,
+   "share_A": 0.232,
+   "share_B": 0.029,
+   "balance": 0.125,
+   "loading_k1": 0.999,
+   "loading_k2": 0.0
+  }
+ ],
+ "balance_rank_candidate": 3,
+ "matched_A": {
+  "with": 1209,
+  "without": 1119,
+  "added_by_candidate": 90,
+  "share": 0.074
+ },
+ "matched_B": {
+  "with": 2515,
+  "without": 2378,
+  "added_by_candidate": 137,
+  "share": 0.054
+ }
+}

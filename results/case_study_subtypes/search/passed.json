@@ -1,0 +1,637 @@
+[
+ {
+  "world": "tier1",
+  "parent": 220,
+  "parent_size": 68,
+  "K": 5,
+  "parent_cert": 25,
+  "subs": [
+   {
+    "k": 1,
+    "cand": 15758,
+    "size": 11,
+    "cert": 6,
+    "cert_and_parent": 0
+   },
+   {
+    "k": 3,
+    "cand": 15760,
+    "size": 15,
+    "cert": 23,
+    "cert_and_parent": 1
+   },
+   {
+    "k": 4,
+    "cand": 15762,
+    "size": 6,
+    "cert": 39,
+    "cert_and_parent": 3
+   },
+   {
+    "k": 6,
+    "cand": 15764,
+    "size": 7,
+    "cert": 14,
+    "cert_and_parent": 3
+   },
+   {
+    "k": 7,
+    "cand": 15766,
+    "size": 13,
+    "cert": 4,
+    "cert_and_parent": 1
+   }
+  ],
+  "sibling_cotested": 4503,
+  "sibling_both": 2,
+  "passes": true
+ },
+ {
+  "world": "tier1",
+  "parent": 615,
+  "parent_size": 35,
+  "K": 2,
+  "parent_cert": 876,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 16318,
+    "size": 7,
+    "cert": 59,
+    "cert_and_parent": 21
+   },
+   {
+    "k": 1,
+    "cand": 16320,
+    "size": 24,
+    "cert": 1178,
+    "cert_and_parent": 438
+   }
+  ],
+  "sibling_cotested": 1021,
+  "sibling_both": 33,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 237,
+  "parent_size": 64,
+  "K": 3,
+  "parent_cert": 40,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 271,
+    "size": 15,
+    "cert": 4,
+    "cert_and_parent": 2
+   },
+   {
+    "k": 1,
+    "cand": 273,
+    "size": 32,
+    "cert": 16,
+    "cert_and_parent": 7
+   },
+   {
+    "k": 2,
+    "cand": 275,
+    "size": 13,
+    "cert": 18,
+    "cert_and_parent": 7
+   }
+  ],
+  "sibling_cotested": 1824,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 252,
+  "parent_size": 62,
+  "K": 2,
+  "parent_cert": 57,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 937,
+    "size": 38,
+    "cert": 57,
+    "cert_and_parent": 24
+   },
+   {
+    "k": 1,
+    "cand": 939,
+    "size": 30,
+    "cert": 19,
+    "cert_and_parent": 12
+   }
+  ],
+  "sibling_cotested": 749,
+  "sibling_both": 3,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 290,
+  "parent_size": 57,
+  "K": 3,
+  "parent_cert": 40,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 2613,
+    "size": 22,
+    "cert": 20,
+    "cert_and_parent": 5
+   },
+   {
+    "k": 1,
+    "cand": 2615,
+    "size": 20,
+    "cert": 1,
+    "cert_and_parent": 0
+   },
+   {
+    "k": 2,
+    "cand": 2617,
+    "size": 16,
+    "cert": 66,
+    "cert_and_parent": 23
+   }
+  ],
+  "sibling_cotested": 2038,
+  "sibling_both": 2,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 321,
+  "parent_size": 54,
+  "K": 2,
+  "parent_cert": 50,
+  "subs": [
+   {
+    "k": 2,
+    "cand": 3962,
+    "size": 19,
+    "cert": 24,
+    "cert_and_parent": 11
+   },
+   {
+    "k": 3,
+    "cand": 3964,
+    "size": 7,
+    "cert": 35,
+    "cert_and_parent": 13
+   }
+  ],
+  "sibling_cotested": 168,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 381,
+  "parent_size": 49,
+  "K": 2,
+  "parent_cert": 36,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 6420,
+    "size": 38,
+    "cert": 21,
+    "cert_and_parent": 11
+   },
+   {
+    "k": 1,
+    "cand": 6422,
+    "size": 15,
+    "cert": 12,
+    "cert_and_parent": 6
+   }
+  ],
+  "sibling_cotested": 584,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 459,
+  "parent_size": 43,
+  "K": 2,
+  "parent_cert": 85,
+  "subs": [
+   {
+    "k": 1,
+    "cand": 7504,
+    "size": 29,
+    "cert": 90,
+    "cert_and_parent": 18
+   },
+   {
+    "k": 2,
+    "cand": 7506,
+    "size": 5,
+    "cert": 35,
+    "cert_and_parent": 5
+   }
+  ],
+  "sibling_cotested": 682,
+  "sibling_both": 3,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 525,
+  "parent_size": 40,
+  "K": 2,
+  "parent_cert": 55,
+  "subs": [
+   {
+    "k": 1,
+    "cand": 7965,
+    "size": 10,
+    "cert": 18,
+    "cert_and_parent": 11
+   },
+   {
+    "k": 3,
+    "cand": 7967,
+    "size": 7,
+    "cert": 12,
+    "cert_and_parent": 6
+   }
+  ],
+  "sibling_cotested": 496,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 571,
+  "parent_size": 38,
+  "K": 2,
+  "parent_cert": 34,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 8244,
+    "size": 5,
+    "cert": 36,
+    "cert_and_parent": 16
+   },
+   {
+    "k": 1,
+    "cand": 8246,
+    "size": 15,
+    "cert": 10,
+    "cert_and_parent": 4
+   }
+  ],
+  "sibling_cotested": 322,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 606,
+  "parent_size": 36,
+  "K": 3,
+  "parent_cert": 26,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 8481,
+    "size": 10,
+    "cert": 13,
+    "cert_and_parent": 8
+   },
+   {
+    "k": 2,
+    "cand": 8483,
+    "size": 8,
+    "cert": 8,
+    "cert_and_parent": 5
+   },
+   {
+    "k": 3,
+    "cand": 8485,
+    "size": 4,
+    "cert": 1,
+    "cert_and_parent": 1
+   }
+  ],
+  "sibling_cotested": 611,
+  "sibling_both": 1,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 611,
+  "parent_size": 36,
+  "K": 3,
+  "parent_cert": 53,
+  "subs": [
+   {
+    "k": 1,
+    "cand": 8562,
+    "size": 7,
+    "cert": 12,
+    "cert_and_parent": 3
+   },
+   {
+    "k": 2,
+    "cand": 8564,
+    "size": 5,
+    "cert": 1,
+    "cert_and_parent": 1
+   },
+   {
+    "k": 3,
+    "cand": 8566,
+    "size": 10,
+    "cert": 36,
+    "cert_and_parent": 3
+   }
+  ],
+  "sibling_cotested": 717,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 625,
+  "parent_size": 35,
+  "K": 3,
+  "parent_cert": 78,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 8629,
+    "size": 17,
+    "cert": 18,
+    "cert_and_parent": 8
+   },
+   {
+    "k": 1,
+    "cand": 8631,
+    "size": 12,
+    "cert": 19,
+    "cert_and_parent": 12
+   },
+   {
+    "k": 2,
+    "cand": 8633,
+    "size": 4,
+    "cert": 4,
+    "cert_and_parent": 3
+   }
+  ],
+  "sibling_cotested": 898,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 661,
+  "parent_size": 34,
+  "K": 2,
+  "parent_cert": 27,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 8700,
+    "size": 15,
+    "cert": 8,
+    "cert_and_parent": 4
+   },
+   {
+    "k": 1,
+    "cand": 8702,
+    "size": 22,
+    "cert": 25,
+    "cert_and_parent": 19
+   }
+  ],
+  "sibling_cotested": 647,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 839,
+  "parent_size": 29,
+  "K": 2,
+  "parent_cert": 32,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 9369,
+    "size": 20,
+    "cert": 9,
+    "cert_and_parent": 5
+   },
+   {
+    "k": 1,
+    "cand": 9371,
+    "size": 13,
+    "cert": 15,
+    "cert_and_parent": 11
+   }
+  ],
+  "sibling_cotested": 445,
+  "sibling_both": 1,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 845,
+  "parent_size": 29,
+  "K": 2,
+  "parent_cert": 23,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 9411,
+    "size": 23,
+    "cert": 15,
+    "cert_and_parent": 13
+   },
+   {
+    "k": 1,
+    "cand": 9413,
+    "size": 9,
+    "cert": 10,
+    "cert_and_parent": 7
+   }
+  ],
+  "sibling_cotested": 328,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 886,
+  "parent_size": 28,
+  "K": 2,
+  "parent_cert": 42,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 9612,
+    "size": 7,
+    "cert": 14,
+    "cert_and_parent": 14
+   },
+   {
+    "k": 1,
+    "cand": 9614,
+    "size": 22,
+    "cert": 27,
+    "cert_and_parent": 26
+   }
+  ],
+  "sibling_cotested": 208,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 990,
+  "parent_size": 26,
+  "K": 2,
+  "parent_cert": 69,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 10046,
+    "size": 7,
+    "cert": 12,
+    "cert_and_parent": 5
+   },
+   {
+    "k": 1,
+    "cand": 10048,
+    "size": 20,
+    "cert": 45,
+    "cert_and_parent": 13
+   }
+  ],
+  "sibling_cotested": 330,
+  "sibling_both": 2,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 1127,
+  "parent_size": 23,
+  "K": 2,
+  "parent_cert": 30,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 10580,
+    "size": 10,
+    "cert": 12,
+    "cert_and_parent": 12
+   },
+   {
+    "k": 1,
+    "cand": 10582,
+    "size": 14,
+    "cert": 9,
+    "cert_and_parent": 7
+   }
+  ],
+  "sibling_cotested": 347,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 1201,
+  "parent_size": 22,
+  "K": 2,
+  "parent_cert": 44,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 10842,
+    "size": 15,
+    "cert": 8,
+    "cert_and_parent": 3
+   },
+   {
+    "k": 1,
+    "cand": 10844,
+    "size": 8,
+    "cert": 9,
+    "cert_and_parent": 4
+   }
+  ],
+  "sibling_cotested": 341,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "tier2",
+  "parent": 1956,
+  "parent_size": 15,
+  "K": 3,
+  "parent_cert": 34,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 13371,
+    "size": 2,
+    "cert": 10,
+    "cert_and_parent": 10
+   },
+   {
+    "k": 1,
+    "cand": 13373,
+    "size": 10,
+    "cert": 0,
+    "cert_and_parent": 0
+   },
+   {
+    "k": 2,
+    "cand": 13375,
+    "size": 4,
+    "cert": 27,
+    "cert_and_parent": 16
+   }
+  ],
+  "sibling_cotested": 157,
+  "sibling_both": 0,
+  "passes": true
+ },
+ {
+  "world": "pilotL24",
+  "parent": 615,
+  "parent_size": 35,
+  "K": 2,
+  "parent_cert": 903,
+  "subs": [
+   {
+    "k": 0,
+    "cand": 1700,
+    "size": 7,
+    "cert": 56,
+    "cert_and_parent": 27
+   },
+   {
+    "k": 1,
+    "cand": 1702,
+    "size": 24,
+    "cert": 1169,
+    "cert_and_parent": 456
+   }
+  ],
+  "sibling_cotested": 1006,
+  "sibling_both": 26,
+  "passes": true
+ }
+]

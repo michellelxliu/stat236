@@ -23,6 +23,7 @@ A toy model with planted overlap is a side track that gives exact ground truth (
 
 | What | Where |
 |---|---|
+| How to test whether a shared neuron has a special function vs unshared neurons (method for search threads; 2026-12-07) | [`docs/methods/shared-neuron-function-test.md`](methods/shared-neuron-function-test.md) |
 | Live status, one line per item | [`TODO.md`](../TODO.md) |
 | Plans with every decision and its reason | [`docs/plans/`](plans/): [graph build](plans/2026-11-26-full-v1-graph.md), [mixed membership](plans/2026-11-26-within-community-mixed-membership.md) |
 | Code | `neuron-communities/`, fork [michellelxliu/neuron-communities](https://github.com/michellelxliu/neuron-communities) of goodfire-ai's repo. Our additions are listed below; upstream stages are unchanged |

@@ -9,3 +9,6 @@
 sas*
 # Local copies of Blob data (the record is in Blob)
 /data/
+# Batch job dirs: bulk npz inputs, rebuilt by scripts/shared_neuron_batch_build.py; run outputs archived per-candidate in Azure Blob (blob_index/)
+laasya_and_michelle_simple_model/e1_gpu/shared_neuron/jobs/
+__pycache__/

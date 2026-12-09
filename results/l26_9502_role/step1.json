@@ -1,0 +1,590 @@
+{
+ "candidate": "L26#9502",
+ "pair": "1-3",
+ "private_A": [
+  "L16#8423",
+  "L17#37",
+  "L17#3753",
+  "L18#10899",
+  "L19#9704",
+  "L19#13024",
+  "L19#13298",
+  "L20#1227",
+  "L21#12930",
+  "L21#13772",
+  "L22#10006",
+  "L23#3324",
+  "L23#12044",
+  "L23#13234",
+  "L24#11248",
+  "L25#6610",
+  "L25#8406",
+  "L27#13779",
+  "L28#1175",
+  "L29#12178"
+ ],
+ "private_B": [
+  "L21#13730",
+  "L24#3944",
+  "L24#6449",
+  "L25#7313",
+  "L26#6357",
+  "L27#4729",
+  "L27#9229",
+  "L27#10621",
+  "L27#11848",
+  "L28#13222",
+  "L28#13949",
+  "L29#6368",
+  "L29#8257"
+ ],
+ "counts": {
+  "A": 317,
+  "B": 271,
+  "neither_both": 319
+ },
+ "next_candidate_fires": {
+  "A": {
+   "return": 0.246,
+   "returned": 0.066,
+   "returns": 0.044,
+   "went": 0.019,
+   "was": 0.019,
+   "to": 0.016,
+   "returning": 0.016,
+   "moved": 0.013,
+   "were": 0.009,
+   "re": 0.009,
+   "the": 0.009,
+   "exchange": 0.009,
+   "n": 317
+  },
+  "B": {
+   "back": 0.421,
+   "to": 0.059,
+   "at": 0.03,
+   "the": 0.026,
+   "ago": 0.022,
+   "backs": 0.018,
+   "from": 0.015,
+   "rear": 0.015,
+   "off": 0.015,
+   "as": 0.011,
+   "on": 0.011,
+   "them": 0.011,
+   "n": 271
+  },
+  "neither_both": {
+   "back": 0.226,
+   "to": 0.1,
+   "in": 0.028,
+   "the": 0.025,
+   "home": 0.022,
+   "a": 0.016,
+   "into": 0.016,
+   "and": 0.013,
+   "return": 0.009,
+   "with": 0.009,
+   "up": 0.009,
+   "from": 0.009,
+   "n": 319
+  }
+ },
+ "target_top": {
+  "A": [
+   [
+    " to",
+    22
+   ],
+   [
+    " and",
+    21
+   ],
+   [
+    " he",
+    13
+   ],
+   [
+    " a",
+    11
+   ],
+   [
+    "\n",
+    10
+   ],
+   [
+    " in",
+    7
+   ],
+   [
+    ",",
+    6
+   ],
+   [
+    " of",
+    6
+   ],
+   [
+    " she",
+    5
+   ],
+   [
+    " his",
+    5
+   ],
+   [
+    ".",
+    5
+   ],
+   [
+    " not",
+    5
+   ]
+  ],
+  "B": [
+   [
+    " the",
+    18
+   ],
+   [
+    " dates",
+    14
+   ],
+   [
+    " go",
+    10
+   ],
+   [
+    " years",
+    6
+   ],
+   [
+    " cut",
+    6
+   ],
+   [
+    " and",
+    5
+   ],
+   [
+    " look",
+    5
+   ],
+   [
+    " far",
+    4
+   ],
+   [
+    " date",
+    4
+   ],
+   [
+    " traced",
+    4
+   ],
+   [
+    " goes",
+    3
+   ],
+   [
+    " get",
+    3
+   ]
+  ]
+ },
+ "class_cover_A": {
+  "return_fam": 0.372,
+  "back": 0.003
+ },
+ "class_cover_B": {
+  "return_fam": 0.0,
+  "back": 0.421
+ },
+ "split_without_candidate": {
+  "A": {
+   "to": 0.111,
+   "": 0.038,
+   "return": 0.037,
+   "the": 0.022,
+   "was": 0.019,
+   "in": 0.018,
+   "home": 0.016,
+   "and": 0.016,
+   "returned": 0.015,
+   "returns": 0.014,
+   "``": 0.014,
+   "a": 0.011,
+   "n": 739
+  },
+  "B": {
+   "to": 0.1,
+   "back": 0.089,
+   "the": 0.047,
+   "ago": 0.037,
+   "out": 0.019,
+   "at": 0.019,
+   "a": 0.016,
+   "into": 0.014,
+   "backing": 0.013,
+   "of": 0.013,
+   "up": 0.011,
+   "from": 0.011,
+   "n": 621
+  }
+ },
+ "balance": [
+  {
+   "neuron": "L19#13298",
+   "group": "A",
+   "fires": 423,
+   "share_A": 0.1642,
+   "share_B": 0.1411,
+   "balance": 0.859,
+   "loading_k1": 0.5,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L26#9502",
+   "group": "shared",
+   "fires": 907,
+   "share_A": 0.1678,
+   "share_B": 0.2345,
+   "balance": 0.716,
+   "loading_k1": 0.389,
+   "loading_k3": 0.357
+  },
+  {
+   "neuron": "L21#12930",
+   "group": "A",
+   "fires": 282,
+   "share_A": 0.1598,
+   "share_B": 0.1113,
+   "balance": 0.697,
+   "loading_k1": 0.95,
+   "loading_k3": 0.021
+  },
+  {
+   "neuron": "L23#12044",
+   "group": "A",
+   "fires": 375,
+   "share_A": 0.2508,
+   "share_B": 0.1592,
+   "balance": 0.635,
+   "loading_k1": 0.817,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L23#3324",
+   "group": "A",
+   "fires": 751,
+   "share_A": 0.1957,
+   "share_B": 0.1049,
+   "balance": 0.536,
+   "loading_k1": 0.768,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L19#13024",
+   "group": "A",
+   "fires": 304,
+   "share_A": 0.1366,
+   "share_B": 0.0645,
+   "balance": 0.472,
+   "loading_k1": 0.567,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L16#8423",
+   "group": "A",
+   "fires": 257,
+   "share_A": 0.2251,
+   "share_B": 0.0991,
+   "balance": 0.44,
+   "loading_k1": 0.88,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L21#13772",
+   "group": "A",
+   "fires": 216,
+   "share_A": 0.1988,
+   "share_B": 0.0794,
+   "balance": 0.399,
+   "loading_k1": 0.997,
+   "loading_k3": 0.001
+  },
+  {
+   "neuron": "L22#10006",
+   "group": "A",
+   "fires": 586,
+   "share_A": 0.1662,
+   "share_B": 0.0627,
+   "balance": 0.377,
+   "loading_k1": 0.999,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L23#13234",
+   "group": "A",
+   "fires": 274,
+   "share_A": 0.1756,
+   "share_B": 0.0634,
+   "balance": 0.361,
+   "loading_k1": 0.669,
+   "loading_k3": 0.002
+  },
+  {
+   "neuron": "L27#10621",
+   "group": "B",
+   "fires": 750,
+   "share_A": 0.0813,
+   "share_B": 0.2341,
+   "balance": 0.347,
+   "loading_k1": 0.089,
+   "loading_k3": 0.474
+  },
+  {
+   "neuron": "L17#3753",
+   "group": "A",
+   "fires": 465,
+   "share_A": 0.054,
+   "share_B": 0.0177,
+   "balance": 0.328,
+   "loading_k1": 0.998,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L20#1227",
+   "group": "A",
+   "fires": 237,
+   "share_A": 0.2292,
+   "share_B": 0.0747,
+   "balance": 0.326,
+   "loading_k1": 0.998,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L28#1175",
+   "group": "A",
+   "fires": 749,
+   "share_A": 0.1845,
+   "share_B": 0.0549,
+   "balance": 0.298,
+   "loading_k1": 0.989,
+   "loading_k3": 0.011
+  },
+  {
+   "neuron": "L18#10899",
+   "group": "A",
+   "fires": 506,
+   "share_A": 0.2172,
+   "share_B": 0.0616,
+   "balance": 0.283,
+   "loading_k1": 0.887,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L27#11848",
+   "group": "B",
+   "fires": 801,
+   "share_A": 0.0635,
+   "share_B": 0.2756,
+   "balance": 0.23,
+   "loading_k1": 0.0,
+   "loading_k3": 0.332
+  },
+  {
+   "neuron": "L17#37",
+   "group": "A",
+   "fires": 217,
+   "share_A": 0.2241,
+   "share_B": 0.0464,
+   "balance": 0.207,
+   "loading_k1": 0.997,
+   "loading_k3": 0.001
+  },
+  {
+   "neuron": "L19#9704",
+   "group": "A",
+   "fires": 167,
+   "share_A": 0.1749,
+   "share_B": 0.0341,
+   "balance": 0.195,
+   "loading_k1": 0.794,
+   "loading_k3": 0.001
+  },
+  {
+   "neuron": "L28#13949",
+   "group": "B",
+   "fires": 874,
+   "share_A": 0.0547,
+   "share_B": 0.2915,
+   "balance": 0.188,
+   "loading_k1": 0.0,
+   "loading_k3": 0.554
+  },
+  {
+   "neuron": "L27#9229",
+   "group": "B",
+   "fires": 649,
+   "share_A": 0.0573,
+   "share_B": 0.3363,
+   "balance": 0.17,
+   "loading_k1": 0.008,
+   "loading_k3": 0.589
+  },
+  {
+   "neuron": "L26#6357",
+   "group": "B",
+   "fires": 383,
+   "share_A": 0.0595,
+   "share_B": 0.3882,
+   "balance": 0.153,
+   "loading_k1": 0.013,
+   "loading_k3": 0.576
+  },
+  {
+   "neuron": "L27#4729",
+   "group": "B",
+   "fires": 205,
+   "share_A": 0.0551,
+   "share_B": 0.3622,
+   "balance": 0.152,
+   "loading_k1": 0.0,
+   "loading_k3": 0.64
+  },
+  {
+   "neuron": "L25#7313",
+   "group": "B",
+   "fires": 784,
+   "share_A": 0.0364,
+   "share_B": 0.2823,
+   "balance": 0.129,
+   "loading_k1": 0.0,
+   "loading_k3": 1.0
+  },
+  {
+   "neuron": "L28#13222",
+   "group": "B",
+   "fires": 281,
+   "share_A": 0.0327,
+   "share_B": 0.266,
+   "balance": 0.123,
+   "loading_k1": 0.0,
+   "loading_k3": 0.807
+  },
+  {
+   "neuron": "L29#8257",
+   "group": "B",
+   "fires": 956,
+   "share_A": 0.0299,
+   "share_B": 0.2491,
+   "balance": 0.12,
+   "loading_k1": 0.0,
+   "loading_k3": 1.0
+  },
+  {
+   "neuron": "L25#8406",
+   "group": "A",
+   "fires": 173,
+   "share_A": 0.1834,
+   "share_B": 0.0218,
+   "balance": 0.119,
+   "loading_k1": 0.962,
+   "loading_k3": 0.001
+  },
+  {
+   "neuron": "L24#11248",
+   "group": "A",
+   "fires": 370,
+   "share_A": 0.2267,
+   "share_B": 0.0256,
+   "balance": 0.113,
+   "loading_k1": 0.999,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L25#6610",
+   "group": "A",
+   "fires": 604,
+   "share_A": 0.2037,
+   "share_B": 0.0229,
+   "balance": 0.113,
+   "loading_k1": 0.999,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L29#6368",
+   "group": "B",
+   "fires": 381,
+   "share_A": 0.0344,
+   "share_B": 0.376,
+   "balance": 0.091,
+   "loading_k1": 0.0,
+   "loading_k3": 0.649
+  },
+  {
+   "neuron": "L24#6449",
+   "group": "B",
+   "fires": 162,
+   "share_A": 0.0299,
+   "share_B": 0.339,
+   "balance": 0.088,
+   "loading_k1": 0.001,
+   "loading_k3": 0.998
+  },
+  {
+   "neuron": "L21#13730",
+   "group": "B",
+   "fires": 381,
+   "share_A": 0.0135,
+   "share_B": 0.1936,
+   "balance": 0.07,
+   "loading_k1": 0.0,
+   "loading_k3": 0.958
+  },
+  {
+   "neuron": "L27#13779",
+   "group": "A",
+   "fires": 341,
+   "share_A": 0.2635,
+   "share_B": 0.0133,
+   "balance": 0.051,
+   "loading_k1": 0.998,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L29#12178",
+   "group": "A",
+   "fires": 353,
+   "share_A": 0.2399,
+   "share_B": 0.0098,
+   "balance": 0.041,
+   "loading_k1": 0.999,
+   "loading_k3": 0.0
+  },
+  {
+   "neuron": "L24#3944",
+   "group": "B",
+   "fires": 366,
+   "share_A": 0.0038,
+   "share_B": 0.1778,
+   "balance": 0.022,
+   "loading_k1": 0.0,
+   "loading_k3": 0.999
+  }
+ ],
+ "balance_rank_candidate": 2,
+ "matched_A": {
+  "with": 1433,
+  "without": 1335,
+  "added_by_candidate": 98,
+  "share": 0.068
+ },
+ "matched_B": {
+  "with": 1307,
+  "without": 1176,
+  "added_by_candidate": 131,
+  "share": 0.1
+ }
+}

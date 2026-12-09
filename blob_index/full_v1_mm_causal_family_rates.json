@@ -1,0 +1,62 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/scripts/causal_family_rates.py",
+  "bytes": 10611,
+  "md5_b64": "sz9KHYPhNQtFcG0LFcnNmQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/README.md",
+  "bytes": 4559,
+  "md5_b64": "THpegKN75l9EZVlHmWIFFw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier2_bins/family_rates.md",
+  "bytes": 8853,
+  "md5_b64": "vUk3NQVLPLepcpU/3ZOzLg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier2_bins/family_rates.json",
+  "bytes": 31162,
+  "md5_b64": "UtcT2s4BziWll8Jw/SSIlA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier1/family_rates.md",
+  "bytes": 4085,
+  "md5_b64": "HQqVO7LmmaxqIrngGY9LVg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier1/family_rates.json",
+  "bytes": 14421,
+  "md5_b64": "VpMbPjaaB3J9U55nuqk62A==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier2/family_rates.md",
+  "bytes": 4087,
+  "md5_b64": "bxEik4f/hqjSVsHGSl8tsw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/tier2/family_rates.json",
+  "bytes": 14444,
+  "md5_b64": "mHkTpNkYezKwGMiAzNfsew==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/pilotL24/family_rates.md",
+  "bytes": 5096,
+  "md5_b64": "/WABgo0SuxGnJSpFzR3EhQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/causal_family_rates/pilotL24/family_rates.json",
+  "bytes": 20031,
+  "md5_b64": "mrzCS8XmW8cFAbiVjzdGTw==",
+  "verified": true
+ }
+]

@@ -1,0 +1,177 @@
+[
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/README.md",
+  "verified": true,
+  "status": "exists",
+  "note": "older README version (kept; first writer wins); current text is README.v2.md"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/README.v2.md",
+  "bytes": 13216,
+  "md5_b64": "c0DonjZbmLrc01lncnPktA==",
+  "verified": true,
+  "status": "uploaded"
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/inputs/cands.json",
+  "bytes": 20678,
+  "md5_b64": "gpmsZTfGFYoUt4kC7J7pXA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/inputs/pairs.csv",
+  "bytes": 3728406,
+  "md5_b64": "lo3gOOB7LcxBku52z1gx9Q==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/inputs/prompt_ids.json",
+  "bytes": 78747,
+  "md5_b64": "QjKe9GSXOPVQYltRBgvGtA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/inputs/prompts.jsonl",
+  "bytes": 3444930,
+  "md5_b64": "IRGH1WrEVo5Agm+Ak8DRNw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent321/case_study.json",
+  "bytes": 5443,
+  "md5_b64": "nraTG1Xf9mDqsw8E9R4Lrw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent321/case_study.md",
+  "bytes": 7179,
+  "md5_b64": "TZ6LB20pwUXGBMoQhWTo4A==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent321/pairs_labelled.csv",
+  "bytes": 3131295,
+  "md5_b64": "QAoeKofwMcFaAjk+Rd8Cow==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent606/case_study.json",
+  "bytes": 4859,
+  "md5_b64": "Q/DO5oJO1xBColAIsGgoRQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent606/case_study.md",
+  "bytes": 6980,
+  "md5_b64": "tXyb3dG0F/qC4W3KCr1lQg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent606/pairs_labelled.csv",
+  "bytes": 945947,
+  "md5_b64": "PkN5n5aRo6jqTUNc6xWL8A==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent625/case_study.json",
+  "bytes": 5120,
+  "md5_b64": "6GlQM7WIb5JRu7JaRSdG2A==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent625/case_study.md",
+  "bytes": 6875,
+  "md5_b64": "iKnl9pToejmiEeZF6UogMg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent625/pairs_labelled.csv",
+  "bytes": 1415751,
+  "md5_b64": "ZFXF6VG/LQAw95SbG5/XnQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/parent625/review_checks.txt",
+  "bytes": 3954,
+  "md5_b64": "TqdD2EDLZ0d8IhxAkHUgBA==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/reviews/2026-12-07-case-study-review-prompt.md",
+  "bytes": 4668,
+  "md5_b64": "0TJKhsEjrbNskp4wGQtz7w==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/reviews/2026-12-07-case-study-review.md",
+  "bytes": 16984,
+  "md5_b64": "N2uO0eO04r48OWv0E58IOQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/scripts/case_study_review_checks.py",
+  "bytes": 5707,
+  "md5_b64": "RGPzgHU2JtbYFPIe/FKhHg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/scripts/case_study_search.py",
+  "bytes": 7648,
+  "md5_b64": "e+Nv0i17XzYktPa1PWnagw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/scripts/case_study_subtypes.py",
+  "bytes": 15950,
+  "md5_b64": "uDJlatBvvwty5KksA9L/ow==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/scripts/heldout_prompt_text.py",
+  "bytes": 4936,
+  "md5_b64": "+qso1sPGWKPOGErjkmGnSw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/ids.json",
+  "bytes": 15878,
+  "md5_b64": "PrMpvyQezXN6AuaowPAZKw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/passed.json",
+  "bytes": 9112,
+  "md5_b64": "zp2NCbYsjKxmMluwVo5EvQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/prompts.jsonl",
+  "bytes": 676260,
+  "md5_b64": "CVZT7OfkwQPx22GZlyd0ww==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/purity.md",
+  "bytes": 1852,
+  "md5_b64": "Nqw3jI6F2XsNtCGRgkLXkw==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/screen.json",
+  "bytes": 299035,
+  "md5_b64": "Xc9F1fwQYr8MIy9gWGCnqQ==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/sets.json",
+  "bytes": 36426,
+  "md5_b64": "bfnWruou8cFu8BBJfvfaqg==",
+  "verified": true
+ },
+ {
+  "blob": "https://infinigenexploration.blob.core.windows.net/stat236/full_v1_mm/case_study_subtypes/search/summary.txt",
+  "bytes": 58874,
+  "md5_b64": "3T2QeCq72/UtAucPpvDYFQ==",
+  "verified": true
+ }
+]
