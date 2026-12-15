@@ -1,0 +1,130 @@
+[
+  {
+    "group": "arithmetic",
+    "focal_necessity": false,
+    "layer_necessity": false,
+    "focal_sufficiency": false,
+    "n_cases": 3,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": false,
+    "layer_necessity": false,
+    "focal_sufficiency": true,
+    "n_cases": 43,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": false,
+    "layer_necessity": true,
+    "focal_sufficiency": false,
+    "n_cases": 7,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": false,
+    "layer_necessity": true,
+    "focal_sufficiency": true,
+    "n_cases": 10,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": true,
+    "layer_necessity": false,
+    "focal_sufficiency": false,
+    "n_cases": 1,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": true,
+    "layer_necessity": false,
+    "focal_sufficiency": true,
+    "n_cases": 0,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": true,
+    "layer_necessity": true,
+    "focal_sufficiency": false,
+    "n_cases": 2,
+    "n_group_cases": 96
+  },
+  {
+    "group": "arithmetic",
+    "focal_necessity": true,
+    "layer_necessity": true,
+    "focal_sufficiency": true,
+    "n_cases": 30,
+    "n_group_cases": 96
+  },
+  {
+    "group": "learned",
+    "focal_necessity": false,
+    "layer_necessity": false,
+    "focal_sufficiency": false,
+    "n_cases": 28,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": false,
+    "layer_necessity": false,
+    "focal_sufficiency": true,
+    "n_cases": 31,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": false,
+    "layer_necessity": true,
+    "focal_sufficiency": false,
+    "n_cases": 54,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": false,
+    "layer_necessity": true,
+    "focal_sufficiency": true,
+    "n_cases": 0,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": true,
+    "layer_necessity": false,
+    "focal_sufficiency": false,
+    "n_cases": 0,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": true,
+    "layer_necessity": false,
+    "focal_sufficiency": true,
+    "n_cases": 0,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": true,
+    "layer_necessity": true,
+    "focal_sufficiency": false,
+    "n_cases": 7,
+    "n_group_cases": 120
+  },
+  {
+    "group": "learned",
+    "focal_necessity": true,
+    "layer_necessity": true,
+    "focal_sufficiency": true,
+    "n_cases": 0,
+    "n_group_cases": 120
+  }
+]
