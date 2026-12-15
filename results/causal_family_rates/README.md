@@ -48,8 +48,7 @@ parent 0.85% [0.58, 1.24]). The random covers are 0.15%; that table's "0.002" is
 | pilot L24 | 24 | 0.58% | 0.59% | 1.99% | 0.83% | −0.01 [−0.35, +0.34] | +0.36 [−0.75, +1.89] | −0.26 [−0.54, +0.06] |
 
 **Leiden pool:** Tier 1 and Tier 2 dropped the nested Leiden communities from their GPU stages (user, 12-04), so the
-pooled Leiden dictionary was tested causally only in the 24-parent pilot. There Method 1 is below the pool in 14 of
-20 parents (−0.26 points, CI includes 0). A Tier-scale comparison needs a GPU run on the dropped Leiden pairs
+pooled Leiden dictionary was tested causally only in the 24-parent pilot. For certification, 21 parents had observations in both families: Method 1 was below the pool in 14, above it in 6, and tied in 1 (paired difference −0.26 points, 95% interval [−0.54, +0.06]). The conditional-sufficiency contrast used 20 parents because it also required necessary pairs in both families. A Tier-scale comparison needs a GPU run on the dropped Leiden pairs
 (Tier 1: `world/assignments/pairs_with_leiden.npz` on Cannon; Tier 2: 3.15M pairs dropped, `leiden_dropped.json`).
 
 ## Tier 3 (added 2026-12-08)

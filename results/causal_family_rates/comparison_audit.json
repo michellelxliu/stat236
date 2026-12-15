@@ -1,0 +1,326 @@
+[
+  {
+    "run": "pilotL24",
+    "comparator": "leiden-pool",
+    "metric": "necessity",
+    "paired_parents": 21,
+    "difference_pp": -0.44314406272090556,
+    "ci_low_pp": -0.748479960745211,
+    "ci_high_pp": 0.03471747882681066
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden",
+    "metric": "necessity",
+    "paired_parents": 21,
+    "difference_pp": -0.19163146785871316,
+    "ci_low_pp": -0.36757148308255444,
+    "ci_high_pp": 0.36760727943166455
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "mm-hpf-random",
+    "metric": "necessity",
+    "paired_parents": 21,
+    "difference_pp": 0.07077469347452209,
+    "ci_low_pp": -0.23356722161356783,
+    "ci_high_pp": 0.746502620358983
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "parent",
+    "metric": "necessity",
+    "paired_parents": 15,
+    "difference_pp": 0.10921157239930923,
+    "ci_low_pp": -1.8665045055187397,
+    "ci_high_pp": 2.833703886499182
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden-pool",
+    "metric": "sufficiency",
+    "paired_parents": 20,
+    "difference_pp": 2.9875861547330462,
+    "ci_low_pp": -3.422955724739627,
+    "ci_high_pp": 13.65962469132793
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden",
+    "metric": "sufficiency",
+    "paired_parents": 20,
+    "difference_pp": 1.455422514306992,
+    "ci_low_pp": -7.4226296151828475,
+    "ci_high_pp": 4.622467311496996
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency",
+    "paired_parents": 19,
+    "difference_pp": -8.083884510584237,
+    "ci_low_pp": -10.394069808257694,
+    "ci_high_pp": 6.87135445208822
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "parent",
+    "metric": "sufficiency",
+    "paired_parents": 14,
+    "difference_pp": 8.661665127259043,
+    "ci_low_pp": -8.753255292660258,
+    "ci_high_pp": 41.9359054134008
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden-pool",
+    "metric": "certification",
+    "paired_parents": 21,
+    "difference_pp": -0.26164026961251674,
+    "ci_low_pp": -0.5406584463603322,
+    "ci_high_pp": 0.06318709859124592
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden",
+    "metric": "certification",
+    "paired_parents": 21,
+    "difference_pp": -0.11458243017324882,
+    "ci_low_pp": -0.23454238464814164,
+    "ci_high_pp": 0.29649644122758717
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "mm-hpf-random",
+    "metric": "certification",
+    "paired_parents": 21,
+    "difference_pp": -0.013872103094767548,
+    "ci_low_pp": -0.35055405042641835,
+    "ci_high_pp": 0.3414643231987818
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "parent",
+    "metric": "certification",
+    "paired_parents": 15,
+    "difference_pp": 0.36039450309779014,
+    "ci_low_pp": -0.7480400494527891,
+    "ci_high_pp": 1.8933456546731329
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden-pool",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 20,
+    "difference_pp": -2.1372550531208123,
+    "ci_low_pp": -10.53955834716645,
+    "ci_high_pp": 1.9692305352249508
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "leiden",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 20,
+    "difference_pp": 0.8077838892857403,
+    "ci_low_pp": -9.525314066960295,
+    "ci_high_pp": 3.6637490339445864
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 19,
+    "difference_pp": -8.083884510584237,
+    "ci_low_pp": -10.394069808257694,
+    "ci_high_pp": 6.87135445208822
+  },
+  {
+    "run": "pilotL24",
+    "comparator": "parent",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 8,
+    "difference_pp": -10.28977680499934,
+    "ci_low_pp": -19.956986437662707,
+    "ci_high_pp": 2.8625304242920144
+  },
+  {
+    "run": "tier1",
+    "comparator": "mm-hpf-random",
+    "metric": "necessity",
+    "paired_parents": 190,
+    "difference_pp": 0.681290651430093,
+    "ci_low_pp": 0.19096399374729625,
+    "ci_high_pp": 1.634808834789752
+  },
+  {
+    "run": "tier1",
+    "comparator": "parent",
+    "metric": "necessity",
+    "paired_parents": 132,
+    "difference_pp": -1.3234190094548355,
+    "ci_low_pp": -1.7635802915614012,
+    "ci_high_pp": -0.8827648905897231
+  },
+  {
+    "run": "tier1",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency",
+    "paired_parents": 160,
+    "difference_pp": 19.680237829448586,
+    "ci_low_pp": 0.8798044304274614,
+    "ci_high_pp": 33.93407569257551
+  },
+  {
+    "run": "tier1",
+    "comparator": "parent",
+    "metric": "sufficiency",
+    "paired_parents": 116,
+    "difference_pp": 27.447622707786284,
+    "ci_low_pp": 14.7684989872499,
+    "ci_high_pp": 39.15061220542265
+  },
+  {
+    "run": "tier1",
+    "comparator": "mm-hpf-random",
+    "metric": "certification",
+    "paired_parents": 190,
+    "difference_pp": 0.5555009455954045,
+    "ci_low_pp": 0.13642236403219496,
+    "ci_high_pp": 1.4151719869011945
+  },
+  {
+    "run": "tier1",
+    "comparator": "parent",
+    "metric": "certification",
+    "paired_parents": 132,
+    "difference_pp": -0.27667668378071225,
+    "ci_low_pp": -0.5596367419871828,
+    "ci_high_pp": 0.03207448434037493
+  },
+  {
+    "run": "tier1",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 160,
+    "difference_pp": 11.601968293397835,
+    "ci_low_pp": -3.060402144558762,
+    "ci_high_pp": 20.89022048659689
+  },
+  {
+    "run": "tier1",
+    "comparator": "parent",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 74,
+    "difference_pp": -2.0547308546125076,
+    "ci_low_pp": -7.38509848202306,
+    "ci_high_pp": 0.8591800624186031
+  },
+  {
+    "run": "tier2",
+    "comparator": "mm-hpf-random",
+    "metric": "necessity",
+    "paired_parents": 727,
+    "difference_pp": 0.274402898404057,
+    "ci_low_pp": 0.1919659820367436,
+    "ci_high_pp": 0.3761087635668494
+  },
+  {
+    "run": "tier2",
+    "comparator": "parent",
+    "metric": "necessity",
+    "paired_parents": 727,
+    "difference_pp": -0.8495046873846149,
+    "ci_low_pp": -1.4604565841491304,
+    "ci_high_pp": -0.4687479341450979
+  },
+  {
+    "run": "tier2",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency",
+    "paired_parents": 661,
+    "difference_pp": -0.7640306114113482,
+    "ci_low_pp": -2.956175070535229,
+    "ci_high_pp": 1.401389859881841
+  },
+  {
+    "run": "tier2",
+    "comparator": "parent",
+    "metric": "sufficiency",
+    "paired_parents": 669,
+    "difference_pp": -4.275571952097423,
+    "ci_low_pp": -14.553830216005625,
+    "ci_high_pp": 5.621021049961844
+  },
+  {
+    "run": "tier2",
+    "comparator": "mm-hpf-random",
+    "metric": "certification",
+    "paired_parents": 727,
+    "difference_pp": 0.13466850179942644,
+    "ci_low_pp": 0.08322688311566362,
+    "ci_high_pp": 0.20184584788893847
+  },
+  {
+    "run": "tier2",
+    "comparator": "parent",
+    "metric": "certification",
+    "paired_parents": 727,
+    "difference_pp": -0.5163483269557934,
+    "ci_low_pp": -1.0421088450332265,
+    "ci_high_pp": -0.20234434279750693
+  },
+  {
+    "run": "tier2",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 661,
+    "difference_pp": -0.7640306114113482,
+    "ci_low_pp": -2.956175070535229,
+    "ci_high_pp": 1.401389859881841
+  },
+  {
+    "run": "tier2",
+    "comparator": "parent",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 655,
+    "difference_pp": -9.608696219048396,
+    "ci_low_pp": -17.1938827157917,
+    "ci_high_pp": -3.18762148468031
+  },
+  {
+    "run": "tier3",
+    "comparator": "mm-hpf-random",
+    "metric": "necessity",
+    "paired_parents": 594,
+    "difference_pp": 0.3375068932999874,
+    "ci_low_pp": 0.04106338614538915,
+    "ci_high_pp": 0.5403523896991936
+  },
+  {
+    "run": "tier3",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency",
+    "paired_parents": 365,
+    "difference_pp": 3.7956560244460036,
+    "ci_low_pp": 0.6807906439894592,
+    "ci_high_pp": 6.906636862765124
+  },
+  {
+    "run": "tier3",
+    "comparator": "mm-hpf-random",
+    "metric": "certification",
+    "paired_parents": 594,
+    "difference_pp": 0.24014396195003296,
+    "ci_low_pp": 0.14852905031465005,
+    "ci_high_pp": 0.3275598151325722
+  },
+  {
+    "run": "tier3",
+    "comparator": "mm-hpf-random",
+    "metric": "sufficiency (sets <= 24 member layers)",
+    "paired_parents": 365,
+    "difference_pp": 3.7956560244460036,
+    "ci_low_pp": 0.6807906439894592,
+    "ci_high_pp": 6.906636862765124
+  }
+]
