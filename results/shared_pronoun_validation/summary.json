@@ -1,0 +1,84 @@
+{
+  "snapshot_revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "supports_both_choices": false,
+  "n_actions": 24,
+  "n_prompts": 144,
+  "n_result_rows": 3024,
+  "replay_seconds": 46.0,
+  "smoke_diagnostics": {
+    "noop_max_abs_logit_delta": 0.0,
+    "clean_margin_max_abs_delta": 0.0625,
+    "ablated_margin_max_abs_delta": 0.0625,
+    "effect_max_abs_delta": 0.0625,
+    "frozen_smoke_max_abs_delta": 0.0,
+    "margin_atol": 0.125,
+    "effect_atol": 0.25,
+    "noop_atol": 0.0,
+    "frozen_smoke_atol": 0.0,
+    "batch_seconds_by_prompt": [
+      0.1946756060000041,
+      0.19585106499999938
+    ],
+    "peak_cuda_allocated_bytes": 16171246592,
+    "peak_cuda_reserved_bytes": 16347299840,
+    "transformers_version": "4.57.6",
+    "torch_version": "2.11.0+cu128",
+    "max_prompt_tokens": 26,
+    "smoke_prompt_tokens": [
+      25,
+      25
+    ]
+  },
+  "candidate_and_comparator": [
+    {
+      "unit": 7511,
+      "side": "we",
+      "role": "private_comparator",
+      "mean_log_odds_loss": 0.06163194444444444,
+      "ci_low": 0.049479166666666664,
+      "ci_high": 0.07291666666666667,
+      "clean_accuracy": 0.9722222222222222,
+      "n_prompts": 72
+    },
+    {
+      "unit": 7511,
+      "side": "you",
+      "role": "private_comparator",
+      "mean_log_odds_loss": 0.00954861111111111,
+      "ci_low": -0.0008680555555555555,
+      "ci_high": 0.019965277777777776,
+      "clean_accuracy": 0.6527777777777778,
+      "n_prompts": 72
+    },
+    {
+      "unit": 9259,
+      "side": "we",
+      "role": "candidate",
+      "mean_log_odds_loss": 0.046875,
+      "ci_low": 0.03732638888888889,
+      "ci_high": 0.057291666666666664,
+      "clean_accuracy": 0.9722222222222222,
+      "n_prompts": 72
+    },
+    {
+      "unit": 9259,
+      "side": "you",
+      "role": "candidate",
+      "mean_log_odds_loss": -0.02517361111111111,
+      "ci_low": -0.03472222222222222,
+      "ci_high": -0.016493055555555552,
+      "clean_accuracy": 0.6527777777777778,
+      "n_prompts": 72
+    }
+  ],
+  "random_control_mean_loss_range": {
+    "we": [
+      -0.012152777777777776,
+      0.003472222222222222
+    ],
+    "you": [
+      -0.013888888888888888,
+      0.0034722222222222216
+    ]
+  }
+}
