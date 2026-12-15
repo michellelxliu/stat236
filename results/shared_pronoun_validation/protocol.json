@@ -1,0 +1,12 @@
+{
+  "question": "Does the same shared neuron support both speaker-included and speaker-excluded pronoun choices on stimulus pairs labeled without attribution?",
+  "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "candidate": "L25:9259",
+  "private_comparator": "L25:7511",
+  "controls": "19 uniformly selected distinct layer-25 neurons excluding the candidate and private comparator; descriptive reference, not matched on activation or pronoun sensitivity",
+  "split": "All matched stimuli are newly constructed. No post hoc prompt exclusions by attribution, clean log odds, or intervention effect. This is a controlled stimulus test, not a random corpus sample.",
+  "primary_effect": "Clean minus ablated next-token log odds of intended over alternative pronoun; positive values mean zeroing the neuron weakens the intended choice. Interpret relative preferences over the two tokens, not exact response accuracy.",
+  "gate": "The intact model must prefer the intended token over the alternative on at least 65% of prompts on each side, and each side's action-clustered two-sided 95% percentile interval for mean log-odds loss must exclude zero in the positive direction. Report all sides regardless of outcome.",
+  "inference": "Bootstrap actions jointly across template styles and sides; the intervals describe variation across actions in these prompt forms and do not generalize to unrelated natural-language behaviors.",
+  "interpretation": "Pass supports context-dependent reuse of a fixed neuron for opposing choices on these templates, not uniqueness, two unrelated computations, community necessity or sufficiency, or a prevalence estimate. The private comparator may match or exceed the candidate. The development corpus was used to select the neuron, not these stimuli."
+}

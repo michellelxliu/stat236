@@ -1,0 +1,1010 @@
+[
+  {
+    "pair": "00:0",
+    "action": 0,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will check the locks. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "00:0",
+    "action": 0,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will check the locks without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "00:1",
+    "action": 0,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will check the locks together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "00:1",
+    "action": 0,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will check the locks without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "00:2",
+    "action": 0,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will check the locks together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "00:2",
+    "action": 0,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers check the locks. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "01:0",
+    "action": 1,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will pack the boxes. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "01:0",
+    "action": 1,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will pack the boxes without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "01:1",
+    "action": 1,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will pack the boxes together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "01:1",
+    "action": 1,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will pack the boxes without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "01:2",
+    "action": 1,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will pack the boxes together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "01:2",
+    "action": 1,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers pack the boxes. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "02:0",
+    "action": 2,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will count the chairs. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "02:0",
+    "action": 2,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will count the chairs without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "02:1",
+    "action": 2,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will count the chairs together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "02:1",
+    "action": 2,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will count the chairs without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "02:2",
+    "action": 2,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will count the chairs together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "02:2",
+    "action": 2,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers count the chairs. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "03:0",
+    "action": 3,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will print the labels. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "03:0",
+    "action": 3,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will print the labels without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "03:1",
+    "action": 3,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will print the labels together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "03:1",
+    "action": 3,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will print the labels without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "03:2",
+    "action": 3,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will print the labels together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "03:2",
+    "action": 3,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers print the labels. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "04:0",
+    "action": 4,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will water the plants. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "04:0",
+    "action": 4,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will water the plants without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "04:1",
+    "action": 4,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will water the plants together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "04:1",
+    "action": 4,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will water the plants without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "04:2",
+    "action": 4,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will water the plants together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "04:2",
+    "action": 4,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers water the plants. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "05:0",
+    "action": 5,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will open the gate. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "05:0",
+    "action": 5,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will open the gate without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "05:1",
+    "action": 5,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will open the gate together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "05:1",
+    "action": 5,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will open the gate without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "05:2",
+    "action": 5,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will open the gate together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "05:2",
+    "action": 5,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers open the gate. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "06:0",
+    "action": 6,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will carry the bags. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "06:0",
+    "action": 6,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will carry the bags without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "06:1",
+    "action": 6,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will carry the bags together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "06:1",
+    "action": 6,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will carry the bags without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "06:2",
+    "action": 6,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will carry the bags together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "06:2",
+    "action": 6,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers carry the bags. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "07:0",
+    "action": 7,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will paint the shelves. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "07:0",
+    "action": 7,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will paint the shelves without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "07:1",
+    "action": 7,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will paint the shelves together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "07:1",
+    "action": 7,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will paint the shelves without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "07:2",
+    "action": 7,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will paint the shelves together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "07:2",
+    "action": 7,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers paint the shelves. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "08:0",
+    "action": 8,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will wash the cups. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "08:0",
+    "action": 8,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will wash the cups without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "08:1",
+    "action": 8,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will wash the cups together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "08:1",
+    "action": 8,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will wash the cups without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "08:2",
+    "action": 8,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will wash the cups together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "08:2",
+    "action": 8,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers wash the cups. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "09:0",
+    "action": 9,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will sort the letters. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "09:0",
+    "action": 9,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will sort the letters without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "09:1",
+    "action": 9,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will sort the letters together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "09:1",
+    "action": 9,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will sort the letters without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "09:2",
+    "action": 9,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will sort the letters together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "09:2",
+    "action": 9,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers sort the letters. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "10:0",
+    "action": 10,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will move the tables. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "10:0",
+    "action": 10,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will move the tables without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "10:1",
+    "action": 10,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will move the tables together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "10:1",
+    "action": 10,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will move the tables without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "10:2",
+    "action": 10,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will move the tables together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "10:2",
+    "action": 10,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers move the tables. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "11:0",
+    "action": 11,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will fold the blankets. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "11:0",
+    "action": 11,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will fold the blankets without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "11:1",
+    "action": 11,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will fold the blankets together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "11:1",
+    "action": 11,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will fold the blankets without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "11:2",
+    "action": 11,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will fold the blankets together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "11:2",
+    "action": 11,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers fold the blankets. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "12:0",
+    "action": 12,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will call the office. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "12:0",
+    "action": 12,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will call the office without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "12:1",
+    "action": 12,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will call the office together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "12:1",
+    "action": 12,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will call the office without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "12:2",
+    "action": 12,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will call the office together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "12:2",
+    "action": 12,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers call the office. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "13:0",
+    "action": 13,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will feed the dogs. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "13:0",
+    "action": 13,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will feed the dogs without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "13:1",
+    "action": 13,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will feed the dogs together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "13:1",
+    "action": 13,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will feed the dogs without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "13:2",
+    "action": 13,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will feed the dogs together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "13:2",
+    "action": 13,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers feed the dogs. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "14:0",
+    "action": 14,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will clean the windows. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "14:0",
+    "action": 14,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will clean the windows without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "14:1",
+    "action": 14,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will clean the windows together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "14:1",
+    "action": 14,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will clean the windows without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "14:2",
+    "action": 14,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will clean the windows together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "14:2",
+    "action": 14,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers clean the windows. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "15:0",
+    "action": 15,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will bring the keys. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "15:0",
+    "action": 15,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will bring the keys without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "15:1",
+    "action": 15,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will bring the keys together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "15:1",
+    "action": 15,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will bring the keys without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "15:2",
+    "action": 15,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will bring the keys together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "15:2",
+    "action": 15,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers bring the keys. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "16:0",
+    "action": 16,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will book the tickets. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "16:0",
+    "action": 16,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will book the tickets without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "16:1",
+    "action": 16,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will book the tickets together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "16:1",
+    "action": 16,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will book the tickets without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "16:2",
+    "action": 16,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will book the tickets together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "16:2",
+    "action": 16,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers book the tickets. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "17:0",
+    "action": 17,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will write the notes. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "17:0",
+    "action": 17,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will write the notes without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "17:1",
+    "action": 17,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will write the notes together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "17:1",
+    "action": 17,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will write the notes without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "17:2",
+    "action": 17,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will write the notes together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "17:2",
+    "action": 17,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers write the notes. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "18:0",
+    "action": 18,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will test the lights. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "18:0",
+    "action": 18,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will test the lights without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "18:1",
+    "action": 18,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will test the lights together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "18:1",
+    "action": 18,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will test the lights without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "18:2",
+    "action": 18,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will test the lights together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "18:2",
+    "action": 18,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers test the lights. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "19:0",
+    "action": 19,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will fill the bottles. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "19:0",
+    "action": 19,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will fill the bottles without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "19:1",
+    "action": 19,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will fill the bottles together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "19:1",
+    "action": 19,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will fill the bottles without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "19:2",
+    "action": 19,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will fill the bottles together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "19:2",
+    "action": 19,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers fill the bottles. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "20:0",
+    "action": 20,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will read the instructions. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "20:0",
+    "action": 20,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will read the instructions without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "20:1",
+    "action": 20,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will read the instructions together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "20:1",
+    "action": 20,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will read the instructions without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "20:2",
+    "action": 20,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will read the instructions together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "20:2",
+    "action": 20,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers read the instructions. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "21:0",
+    "action": 21,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will stack the plates. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "21:0",
+    "action": 21,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will stack the plates without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "21:1",
+    "action": 21,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will stack the plates together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "21:1",
+    "action": 21,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will stack the plates without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "21:2",
+    "action": 21,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will stack the plates together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "21:2",
+    "action": 21,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers stack the plates. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "22:0",
+    "action": 22,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will tie the ribbons. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "22:0",
+    "action": 22,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will tie the ribbons without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "22:1",
+    "action": 22,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will tie the ribbons together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "22:1",
+    "action": 22,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will tie the ribbons without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "22:2",
+    "action": 22,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will tie the ribbons together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "22:2",
+    "action": 22,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers tie the ribbons. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "23:0",
+    "action": 23,
+    "style": 0,
+    "side": "we",
+    "text": "I am speaking to a team. That team and I will mark the folders. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "23:0",
+    "action": 23,
+    "style": 0,
+    "side": "you",
+    "text": "I am speaking to a team. That team will mark the folders without me. I said to them, \"Tomorrow,"
+  },
+  {
+    "pair": "23:1",
+    "action": 23,
+    "style": 1,
+    "side": "we",
+    "text": "The guide and the guests will mark the folders together. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "23:1",
+    "action": 23,
+    "style": 1,
+    "side": "you",
+    "text": "The guests will mark the folders without the guide. The guide tells the guests, \"After lunch,"
+  },
+  {
+    "pair": "23:2",
+    "action": 23,
+    "style": 2,
+    "side": "we",
+    "text": "Maya and her coworkers will mark the folders together. Maya reminds her coworkers, \"As agreed,"
+  },
+  {
+    "pair": "23:2",
+    "action": 23,
+    "style": 2,
+    "side": "you",
+    "text": "Maya will be away when her coworkers mark the folders. Maya reminds her coworkers, \"As agreed,"
+  }
+]
