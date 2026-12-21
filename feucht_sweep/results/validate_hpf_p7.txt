@@ -1,0 +1,5 @@
+parent 7: chosen K 16 (saved 12); at saved K: 4 stable components (saved 3), sizes [10, 20, 48, 56] (saved [14, 50, 55])
+held-out scores: K=1 -26.752±0.040, K=2 -25.650±0.022, K=3 -25.110±0.027, K=4 -24.814±0.175, K=5 -24.439±0.089, K=6 -24.254±0.171, K=8 -24.045±0.171, K=10 -24.084±0.167, K=12 -23.978±0.114, K=16 -23.856±0.044
+  saved component size 14: best reimplemented Jaccard 0.70
+  saved component size 50: best reimplemented Jaccard 0.12
+  saved component size 55: best reimplemented Jaccard 0.81

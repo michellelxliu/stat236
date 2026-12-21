@@ -1,0 +1,6 @@
+saved parent -> best local community (Jaccard, sizes, targets)
+parent 1 (size 302, 8 targets): local size 311, Jaccard 0.928, targets 8
+parent 7 (size 236, 10 targets): local size 223, Jaccard 0.843, targets 11
+parent 507 (size 41, 4 targets): local size 32, Jaccard 0.659, targets 1
+parent 638 (size 34, 1 targets): local size 18, Jaccard 0.130, targets 1
+orphans (in no saved parent): L18:251 -> none, L18:1768 -> local size 13, L18:6721 -> none, L18:11096 -> local size 13, L18:11545 -> none
