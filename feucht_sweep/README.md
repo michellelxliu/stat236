@@ -1,0 +1,65 @@
+# Recovering the Feucht et al. addition neurons with our methods
+
+Target: the 28 layer-18 MLP neurons of Llama-3.1-8B that Feucht et al. 2026 (arXiv 2605.01148) find write to the
+addition output subspace, their task subsets (hours 26, months 16, weekdays 15) and their six Fourier-period clusters
+(T = 2, 5, 10, 20, 50, 100 with 2, 6, 8, 3, 7, 2 neurons). `ground_truth.json` is from github.com/goodfire-ai/arithmetic-wild
+@ d03024a. Only parameters of our pipeline change; the data are our census z-scores (979,047 discovery prompts) and
+per-parent attribution matrices.
+
+## What was swept
+
+| stage | parameters | settings |
+|---|---|---|
+| parents (Leiden CPM, gamma = 32) | edge z cutoff {6, 8, 10, 12, 16, 24, 32, 48} x min count {5, 10, 20, 40, 80} | 40 |
+| threshold hierarchy | the 40 parent settings x level t in {6, ..., 512} (t >= edge cutoff), plus the pooled tree | 625 |
+| Mixed-SCORE | the 40 parent settings x K {2..6} x co-count top-k {5, 10, 20, 50} x membership cutoff {0.2, 0.5, 0.9} | 2400 |
+| HPF | parent settings (8, 5), (6, 40), (48, 5) x K {chosen, 2, 4, 8, 16} x share {0.1..0.5} x weight {0.01..0.2} x stability {0, 0.5, 0.8} | 384 per parent setting |
+
+Scores (`targets.py`): for each target, the Jaccard of the best-matching cluster; and over the 378 pairs of addition
+neurons, how often same-period and cross-period pairs share a cluster. `period_null.py` keeps every cluster fixed,
+permutes the period labels among the 28 neurons (2,000 times) and recomputes the best-over-settings statistics, so the
+p-values account for picking the best setting.
+
+## Results (`results/report.md`, `results/period_null.md`)
+
+- No setting of any method recovers the 28 neurons as one group: the best Jaccard is 0.18 (Mixed-SCORE) to 0.21 (HPF).
+- All four stages separate the addition neurons by period far beyond chance after selection: same-period minus
+  cross-period pairs together is 0.53 (parents, threshold hierarchy), 0.49 (Mixed-SCORE), 0.24 (HPF), p <= 0.004.
+  At edge z >= 48, threshold level 128 gives four clusters holding 3/3 period-20 neurons; 2/2 period-2 with 5/6
+  period-5; 6/7 period-50 (16 neurons); 5/8 period-10 (8 neurons). No cluster mixes periods 10, 20 or 50.
+- Period 10 is the cleanest: at edge z >= 6, count >= 40, all three graph-based stages isolate the same five
+  period-10 neurons (L18:3644, 8409, 10099, 11029, 12154). Mixed-SCORE (K = 6, top-50 co-counts) returns exactly
+  those five (Jaccard 0.62, p = 0.001); the threshold hierarchy an 8-neuron cluster at level 128 (0.45, p = 0.001).
+- Period 50 is recovered by the threshold hierarchy (6 of 7 in 16 neurons, Jaccard 0.35, p = 0.009). Periods 5 and 20
+  appear as pure groups inside larger clusters (best Jaccard 0.33 and 0.27) but not beyond the selection null
+  (p = 0.04 to 0.26). Periods 2 and 100 are not recovered; the two period-100 neurons and two period-10 neurons
+  (L18:251, 11545) are in no community of any setting with targets.
+- HPF is the weakest: its best clusters mix periods 5 and 10 and need the stability requirement dropped.
+
+## Caveats
+
+- Leiden runs on the census subgraph around the targets (`build_subgraph.py`: the 28, their z >= 6 neighbours and the
+  saved parents holding them; 13,587 neurons, 7.4M edges), with igraph's built-in Leiden (leidenalg's DLL is blocked by
+  this machine's application control). The default reproduces saved parents 1 and 7 (Jaccard 0.93, 0.84) but not the
+  small parents 507 and 638 (0.66, 0.13) (`results/validate_subgraph.txt`).
+- HPF is reimplemented from the paper and `fit_all_v2/run.json`; on saved parent 7 it picks K = 16 (saved 12) and at
+  K = 12 matches two of the three saved stable components (Jaccard 0.70, 0.81; the third 0.12) (`results/validate_hpf_p7.txt`).
+- Mixed-SCORE and HPF on a new parent use the saved per-parent matrices of its members' gamma=32 parents
+  (`xdata.py`); prompts where members of different saved parents co-fire are partly missing, and neurons in no saved
+  parent have no entries.
+- The saved matrices store 0-based ranks, so `rank <= 5` in `laasya_and_michelle_simple_model/code/publish.py` and
+  `check_each_parent.py` keeps the top 6, not the top 5. The sweep uses `rank < k`.
+
+## Reproduce
+
+Data go outside the repo (`--data`): `scripts/blob_fetch.py` with `blob_index/full_v1_graph_paper_index.json --prefix
+full_v1_graph_paper/world/census/` and `blob_index/full_v1_mm_x_v1_index.json --include full_v1_mm/x_v1/parents.json.gz`
+(per-parent matrices are fetched on demand).
+
+```
+python feucht_sweep/build_subgraph.py --data <data>
+python feucht_sweep/sweep_graph.py --data <data> [--validate]
+python feucht_sweep/sweep_within.py --data <data>                                   # threshold hierarchy, Mixed-SCORE
+python feucht_sweep/sweep_within.py --data <data> --skip-cheap --hpf "8,5;6,40;48,5"
+python feucht_sweep/period_null.py && python feucht_sweep/report.py
+```

@@ -100,3 +100,22 @@ Best period separation (same-period minus cross-period pairs together): same 0.5
 
 Best period separation (same-period minus cross-period pairs together): same 0.49, cross 0.00 at edge_z=48, c_min=5, topk=50, K=2, m=0.5
 
+## HPF
+
+384 settings. Best Jaccard per target, the setting that reaches it (ties: first in sweep order) and the matched cluster: its size and the periods of the addition neurons in it.
+
+| target | n | best J | setting | matched cluster |
+|---|---|---|---|---|
+| N_add | 28 | 0.205 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.2, stable_frac=0.0 | size 25; 9 addition neurons (T2:1, T5:4, T10:4) |
+| task:hours | 26 | 0.214 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.2, stable_frac=0.0 | size 25; 9 addition neurons (T2:1, T5:4, T10:4) |
+| task:months | 16 | 0.281 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.2, stable_frac=0.0 | size 25; 9 addition neurons (T2:1, T5:4, T10:4) |
+| task:weekdays | 15 | 0.290 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.2, stable_frac=0.0 | size 25; 9 addition neurons (T2:1, T5:4, T10:4) |
+| T=2 | 2 | 0.182 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.2, stable_frac=0.0 | size 11; 2 addition neurons (T2:2) |
+| T=5 | 6 | 0.167 | edge_z=8, c_min=5, K=16, share=0.2, weight=0.2, stable_frac=0.0 | size 22; 8 addition neurons (T5:4, T10:4) |
+| T=10 | 8 | 0.190 | edge_z=8, c_min=5, K=16, share=0.5, weight=0.2, stable_frac=0.0 | size 17; 7 addition neurons (T5:3, T10:4) |
+| T=20 | 3 | 0.097 | edge_z=8, c_min=5, K=16, share=0.5, weight=0.2, stable_frac=0.0 | size 31; 7 addition neurons (T20:3, T50:4) |
+| T=50 | 7 | 0.125 | edge_z=8, c_min=5, K=16, share=0.1, weight=0.01, stable_frac=0.0 | size 2; 1 addition neurons (T50:1) |
+| T=100 | 2 | 0.111 | edge_z=8, c_min=5, K=8, share=0.1, weight=0.01, stable_frac=0.0 | size 8; 2 addition neurons (T50:1, T100:1) |
+
+Best period separation (same-period minus cross-period pairs together): same 0.38, cross 0.14 at edge_z=8, c_min=5, K=16, share=0.2, weight=0.01, stable_frac=0.0
+
