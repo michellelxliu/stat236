@@ -1,0 +1,243 @@
+{
+ "leiden_gamma32_parents": {
+  "targets": {
+   "N_add": {
+    "jaccard": 0.06153846153846154,
+    "precision": 0.0975609756097561,
+    "recall": 0.14285714285714285,
+    "size": 41,
+    "idx": 507
+   },
+   "task:hours": {
+    "jaccard": 0.06349206349206349,
+    "precision": 0.0975609756097561,
+    "recall": 0.15384615384615385,
+    "size": 41,
+    "idx": 507
+   },
+   "task:months": {
+    "jaccard": 0.05555555555555555,
+    "precision": 0.07317073170731707,
+    "recall": 0.1875,
+    "size": 41,
+    "idx": 507
+   },
+   "task:weekdays": {
+    "jaccard": 0.05660377358490566,
+    "precision": 0.07317073170731707,
+    "recall": 0.2,
+    "size": 41,
+    "idx": 507
+   },
+   "T=2": {
+    "jaccard": 0.00847457627118644,
+    "precision": 0.00847457627118644,
+    "recall": 1.0,
+    "size": 236,
+    "idx": 7
+   },
+   "T=5": {
+    "jaccard": 0.021739130434782608,
+    "precision": 0.024390243902439025,
+    "recall": 0.16666666666666666,
+    "size": 41,
+    "idx": 507
+   },
+   "T=10": {
+    "jaccard": 0.0425531914893617,
+    "precision": 0.04878048780487805,
+    "recall": 0.25,
+    "size": 41,
+    "idx": 507
+   },
+   "T=20": {
+    "jaccard": 0.009933774834437087,
+    "precision": 0.009933774834437087,
+    "recall": 1.0,
+    "size": 302,
+    "idx": 1
+   },
+   "T=50": {
+    "jaccard": 0.025,
+    "precision": 0.029411764705882353,
+    "recall": 0.14285714285714285,
+    "size": 34,
+    "idx": 638
+   },
+   "T=100": {
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "size": 0,
+    "idx": null
+   }
+  },
+  "pairs": {
+   "same_period_together": 0.34782608695652173,
+   "cross_period_together": 0.1779935275080906,
+   "n_same": 69,
+   "n_cross": 309
+  }
+ },
+ "hpf_stable_components": {
+  "targets": {
+   "N_add": {
+    "jaccard": 0.04,
+    "precision": 0.06,
+    "recall": 0.10714285714285714,
+    "size": 50,
+    "idx": 26
+   },
+   "task:hours": {
+    "jaccard": 0.0410958904109589,
+    "precision": 0.06,
+    "recall": 0.11538461538461539,
+    "size": 50,
+    "idx": 26
+   },
+   "task:months": {
+    "jaccard": 0.047619047619047616,
+    "precision": 0.06,
+    "recall": 0.1875,
+    "size": 50,
+    "idx": 26
+   },
+   "task:weekdays": {
+    "jaccard": 0.04838709677419355,
+    "precision": 0.06,
+    "recall": 0.2,
+    "size": 50,
+    "idx": 26
+   },
+   "T=2": {
+    "jaccard": 0.0196078431372549,
+    "precision": 0.02,
+    "recall": 0.5,
+    "size": 50,
+    "idx": 26
+   },
+   "T=5": {
+    "jaccard": 0.037037037037037035,
+    "precision": 0.04,
+    "recall": 0.3333333333333333,
+    "size": 50,
+    "idx": 26
+   },
+   "T=10": {
+    "jaccard": 0.03278688524590164,
+    "precision": 0.03636363636363636,
+    "recall": 0.25,
+    "size": 55,
+    "idx": 27
+   },
+   "T=20": {
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "size": 0,
+    "idx": null
+   },
+   "T=50": {
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "size": 0,
+    "idx": null
+   },
+   "T=100": {
+    "jaccard": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "size": 0,
+    "idx": null
+   }
+  },
+  "pairs": {
+   "same_period_together": 0.028985507246376812,
+   "cross_period_together": 0.006472491909385114,
+   "n_same": 69,
+   "n_cross": 309
+  }
+ },
+ "placement": {
+  "L18:61": [
+   "parent 1"
+  ],
+  "L18:251": [],
+  "L18:1448": [
+   "parent 1"
+  ],
+  "L18:1712": [
+   "parent 7"
+  ],
+  "L18:1768": [],
+  "L18:2372": [
+   "parent 1"
+  ],
+  "L18:2404": [
+   "parent 7"
+  ],
+  "L18:2955": [
+   "parent 507"
+  ],
+  "L18:3644": [
+   "parent 1"
+  ],
+  "L18:3650": [
+   "parent 1"
+  ],
+  "L18:3896": [
+   "parent 507"
+  ],
+  "L18:5700": [
+   "parent 1"
+  ],
+  "L18:6339": [
+   "parent 507"
+  ],
+  "L18:6721": [],
+  "L18:8343": [
+   "parent 638"
+  ],
+  "L18:8409": [
+   "parent 7",
+   "p7/k6 (size 55)"
+  ],
+  "L18:8859": [
+   "parent 7",
+   "p7/k3 (size 50)"
+  ],
+  "L18:8887": [
+   "parent 7",
+   "p7/k3 (size 50)"
+  ],
+  "L18:10099": [
+   "parent 7",
+   "p7/k6 (size 55)"
+  ],
+  "L18:10297": [
+   "parent 7",
+   "p7/k3 (size 50)"
+  ],
+  "L18:11029": [
+   "parent 507"
+  ],
+  "L18:11096": [],
+  "L18:11545": [],
+  "L18:12154": [
+   "parent 7"
+  ],
+  "L18:12728": [
+   "parent 7"
+  ],
+  "L18:12778": [
+   "parent 1"
+  ],
+  "L18:13003": [
+   "parent 1"
+  ],
+  "L18:13492": [
+   "parent 7"
+  ]
+ }
+}
