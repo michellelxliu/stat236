@@ -79,6 +79,25 @@ union of those parents per setting, and the coarser-gamma parents of `core_leave
 - Core neurons are bridges at chance (9 vs 12.2 expected); hours leaves 4x chance, but all 19 cases are one neuron,
   L18:1448 (period 50).
 
+## Models close to ours (`other_models.py`, `results/other_models.md`)
+
+On the pooled parents of every edge setting: the threshold hierarchy with another join rule (average, weighted,
+complete linkage on 1 / (1 + z)), Paris hierarchical graph clustering, nested Leiden (gamma 48-256 inside the pooled
+graph), spectral clustering (k = 2-32), and our Method 2, BKN (`wmmsb.py` from `patches/overlap-estimators.patch`,
+K = 2-16, two weight transforms, pi >= 0.2/0.3/0.5) at 8 settings. sklearn's compiled code is blocked here, so spectral
+clustering is written with scipy.
+- A tree node now splits the core from the leaves, which single linkage cannot. Paris at edge z >= 24, count >= 5:
+  one node of 555 neurons whose children hold 13 core neurons and no leaves (236 neurons) and 11 leaves (all 10 hours
+  leaves and L18:8343) and no core (319). Average linkage gives the same split (13 / 10). BKN (K = 4) and spectral
+  (k = 2) give 13 core / 12 leaves with nothing misplaced.
+- This split is near the top of the tree and largely redraws the boundary between the two big Leiden parents
+  (Jaccard 0.74-0.87 with each side), but cleanly: L18:3644 moves to the core side and addition-only neurons join
+  the leaves. L18:11545 and L18:10099 or L18:2955 stay off the core side; L18:251 is never placed.
+- Best single clusters with all 12,604 candidates in `roles.py`: a 16-neuron Paris cluster with the core role holding
+  8 core neurons (Jaccard 0.35), a 20-neuron average-linkage cluster with the hours-leaf role holding 7 hours leaves
+  (0.30), and a 6-neuron BKN cluster with the addition-leaf role holding 2 addition-only neurons (0.29). Still no
+  months leaf.
+
 ## Caveats
 
 - Leiden runs on the census subgraph around the targets (`build_subgraph.py`: the 28, their z >= 6 neighbours and the
@@ -107,6 +126,7 @@ python feucht_sweep/sweep_within.py --data <data> --skip-cheap --hpf "8,5;6,40;4
 python feucht_sweep/period_null.py && python feucht_sweep/report.py
 python feucht_sweep/attr_table.py --data <data> && python feucht_sweep/roles_reference.py --data <data>
 python feucht_sweep/hpf_members.py --data <data> --settings "8,5;6,40;48,5;16,10"   # HPF with memberships (~2 h)
+python feucht_sweep/other_models.py --data <data>                                  # related models (~45 min)
 python feucht_sweep/roles.py --data <data> && python feucht_sweep/roles_union.py
 python feucht_sweep/bridges.py --data <data>
 ```
