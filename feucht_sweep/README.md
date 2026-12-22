@@ -34,7 +34,10 @@ p-values account for picking the best setting.
   appear as pure groups inside larger clusters (best Jaccard 0.33 and 0.27) but not beyond the selection null
   (p = 0.04 to 0.26). Periods 2 and 100 are not recovered; the two period-100 neurons and two period-10 neurons
   (L18:251, 11545) are in no community of any setting with targets.
-- HPF is the weakest: its best clusters mix periods 5 and 10 and need the stability requirement dropped.
+- HPF at the default edge cutoffs mixes periods 5 and 10; with stricter cutoffs it isolates 4 period-10 neurons in a
+  5-neuron component (Jaccard 0.44, p = 0.003; edge z >= 6, count >= 40, K = 2) and 5 period-50 neurons in 11
+  (0.38, p = 0.003; edge z >= 48, K = 2), separation 0.46 (p < 0.001). Its best clusters all need the stability
+  requirement dropped (stable fraction 0).
 
 ## Core and leaves by task necessity (`results/roles*.md`)
 
