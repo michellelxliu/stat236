@@ -1,0 +1,112 @@
+{
+ "core (weekdays, 15)": {
+  "weekdays": {
+   "effect": 0.16800077191808008,
+   "random_median": 0.009192983535203068,
+   "percentile": 100.0
+  },
+  "months": {
+   "effect": 0.20317666221629171,
+   "random_median": 0.01167105434133726,
+   "percentile": 100.0
+  },
+  "hours": {
+   "effect": 0.16490778688719307,
+   "random_median": 0.018000069276794144,
+   "percentile": 99.8
+  },
+  "addition": {
+   "effect": 0.14374986270070075,
+   "random_median": 0.015867679096758368,
+   "percentile": 100.0
+  }
+ },
+ "months leaf (1)": {
+  "weekdays": {
+   "effect": 0.005605944855646653,
+   "random_median": 0.00036229599605907094,
+   "percentile": 95.39999999999999
+  },
+  "months": {
+   "effect": 0.005078135606120615,
+   "random_median": 0.000319060157327091,
+   "percentile": 94.19999999999999
+  },
+  "hours": {
+   "effect": 0.005486604258202125,
+   "random_median": 0.0005138214083685391,
+   "percentile": 89.2
+  },
+  "addition": {
+   "effect": 0.0048590549677610395,
+   "random_median": 0.0005348748117685318,
+   "percentile": 87.2
+  }
+ },
+ "hours leaves (10)": {
+  "weekdays": {
+   "effect": 0.01668604463338852,
+   "random_median": 0.006251193752343004,
+   "percentile": 81.2
+  },
+  "months": {
+   "effect": 0.02383609685827704,
+   "random_median": 0.008143506998963216,
+   "percentile": 86.0
+  },
+  "hours": {
+   "effect": 0.1653254217994602,
+   "random_median": 0.012642558103940193,
+   "percentile": 100.0
+  },
+  "addition": {
+   "effect": 0.07610615539550782,
+   "random_median": 0.011969271719455719,
+   "percentile": 96.6
+  }
+ },
+ "addition leaves (3)": {
+  "weekdays": {
+   "effect": 0.00726806101473895,
+   "random_median": 0.0016894567419182172,
+   "percentile": 85.0
+  },
+  "months": {
+   "effect": 0.01244466905208195,
+   "random_median": 0.002160272834932103,
+   "percentile": 92.0
+  },
+  "hours": {
+   "effect": 0.026276965234158695,
+   "random_median": 0.0034226063922371554,
+   "percentile": 94.8
+  },
+  "addition": {
+   "effect": 0.028096975833177565,
+   "random_median": 0.003425471380352974,
+   "percentile": 92.2
+  }
+ },
+ "all 28": {
+  "weekdays": {
+   "effect": 0.16702291911298578,
+   "random_median": 0.01633994010361758,
+   "percentile": 100.0
+  },
+  "months": {
+   "effect": 0.20903600588002624,
+   "random_median": 0.018953800256199697,
+   "percentile": 100.0
+  },
+  "hours": {
+   "effect": 0.26591680116573535,
+   "random_median": 0.03159540497522423,
+   "percentile": 100.0
+  },
+  "addition": {
+   "effect": 0.1935381476432085,
+   "random_median": 0.030491089574992657,
+   "percentile": 100.0
+  }
+ }
+}

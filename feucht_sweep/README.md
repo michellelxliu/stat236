@@ -36,6 +36,28 @@ p-values account for picking the best setting.
   (L18:251, 11545) are in no community of any setting with targets.
 - HPF is the weakest: its best clusters mix periods 5 and 10 and need the stability requirement dropped.
 
+## Core and leaves by task necessity (`results/roles*.md`)
+
+Core = a set needed for every task (weekdays, months, hours, addition); a leaf = a set needed only for a subcategory
+and the tasks containing it (months leaf: months/hours/addition; hours leaf: hours/addition; addition leaf: addition).
+No GPU here, so necessity is the first-order proxy from the arith_v1 held-out attribution harvest (`attr_table.py`,
+`attr_sets.py`): ablating a set changes log p(answer) by about -sum of its neurons' s, and a task counts when the set's
+mean |effect| beats layer-matched random sets. Sufficiency is not tested.
+
+- The paper's groups pass (`roles_reference.md`): the 15 core neurons are at the 100th percentile on all four tasks;
+  the 10 hours leaves at the 100th on hours and 97th on addition but 81st/86th on weekdays/months. The single months
+  neuron and the 3 addition-only neurons are too few to stand out.
+- Our clusters take the same roles (`roles.md`): of 6,126 clusters with >= 2 addition neurons, 1,875 are core-like and
+  1,068 hours-leaf-like. Best matches: core, 8 neurons with 5 core period-10 neurons (Jaccard 0.28, Mixed-SCORE);
+  hours leaf, 14 neurons with 5 period-50 neurons, significant on hours and addition only (0.26, Mixed-SCORE);
+  addition leaf, a 10-neuron threshold cluster with a period-100 and a period-50 neuron (0.08). No months leaf.
+- One setting gives both (`roles_settings.md`): Mixed-SCORE with our paper's K = 2 and top-5 co-counts on parents at
+  edge z >= 32, count >= 40 returns an 8-neuron core cluster (4 core period-10 neurons) and a separate 12-neuron
+  hours leaf (4 period-50 neurons).
+- Role counts are descriptive (6,126 clusters, each tested at p < 0.02 against 50 random sets, no multiplicity
+  correction), and the matches stay below Jaccard 0.3 because our clusters carry extra neurons, some of which carry
+  attribution themselves.
+
 ## Caveats
 
 - Leiden runs on the census subgraph around the targets (`build_subgraph.py`: the 28, their z >= 6 neighbours and the

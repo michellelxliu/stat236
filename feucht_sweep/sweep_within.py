@@ -32,12 +32,19 @@ HPF_WEIGHT = (0.01, 0.05, 0.1, 0.2)
 HPF_FRAC = (0.0, 0.5, 0.8)
 
 
+CANDS: dict[frozenset, int] = {}
+MAX_CAND = 300
+
+
 def brief(s, clusters):
-    """Best Jaccard per target, pair rates, and the clusters touching N_add as [size, [targets]] (for period_null.py)."""
+    """Best Jaccard per target, pair rates, the clusters touching N_add as [size, [targets]] (for period_null.py), and
+    ids of clusters with >= 2 addition neurons and <= MAX_CAND members (members in candidates.json.gz, for roles.py)."""
     t = s["targets"]
+    cid = sorted({CANDS.setdefault(frozenset(x), len(CANDS)) for x in clusters
+                  if len(x & N_ADD) >= 2 and len(x) <= MAX_CAND})
     return {"N_add": t["N_add"]["jaccard"], **{k: v["jaccard"] for k, v in t.items() if k != "N_add"},
             "same": s["pairs"]["same_period_together"], "cross": s["pairs"]["cross_period_together"],
-            "cl": [[len(x), sorted(x & N_ADD)] for x in clusters if x & N_ADD]}
+            "cl": [[len(x), sorted(x & N_ADD)] for x in clusters if x & N_ADD], "cid": cid}
 
 
 def main() -> None:
@@ -83,6 +90,8 @@ def main() -> None:
             print(f"E={e} c={c} done ({time.monotonic() - t0:.0f}s)", flush=True)
         (a.out / "sweep_threshold.json").write_text(json.dumps(thr_rows))
         (a.out / "sweep_score.json").write_text(json.dumps(score_rows))
+        with gzip.open(a.out / "candidates.json.gz", "wt") as f:
+            json.dump([sorted(c) for c, _ in sorted(CANDS.items(), key=lambda x: x[1])], f)
 
     if a.hpf:
         hpf_rows = []
