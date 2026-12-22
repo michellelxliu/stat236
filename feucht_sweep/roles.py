@@ -2,7 +2,8 @@
 """Core and leaf roles of our clusters, defined by first-order necessity per task (attr_sets.py).
 
 Candidates: every cluster with >= 2 addition neurons and <= 300 members from the Leiden, threshold-hierarchy and
-Mixed-SCORE sweeps (results/candidates.json.gz, sweep_graph.json.gz). For each candidate and task, the mean
+Mixed-SCORE sweeps (results/candidates.json.gz, sweep_graph.json.gz) and, when present, the HPF sweep
+(results/hpf_candidates.json.gz from hpf_members.py). Members of every candidate go to results/role_candidates.json.gz. For each candidate and task, the mean
 |first-order effect| of ablating it, against 100 random sets with the same number of neurons per layer (from the
 census subgraph, excluding the 28). A task is significant when the cluster beats all 50 random sets (p < 0.02). Roles by the pattern over
 (weekdays, months, hours, addition): core = all four; months leaf = all but weekdays; hours leaf = hours and addition;
@@ -54,6 +55,17 @@ def main() -> None:
                 if k == len(cands):
                     cands.append(p)
                 where[k].append(("Leiden parents", (r["edge_z"], r["c_min"])))
+    if (R / "hpf_candidates.json.gz").exists():
+        hpf = json.load(gzip.open(R / "hpf_candidates.json.gz"))
+        ids = []
+        for c in map(frozenset, hpf["cands"]):
+            k = pos.setdefault(c, len(cands))
+            if k == len(cands):
+                cands.append(c)
+            ids.append(k)
+        for r in hpf["rows"]:
+            for c in r["cid"]:
+                where[ids[c]].append(("HPF", (r["edge_z"], r["c_min"], r["K"], r["share"], r["weight"], r["stable_frac"])))
     print(f"{len(cands)} candidates", flush=True)
 
     nodes = np.load(a.data / "feucht_sweep/subgraph.npz")["nodes"]
@@ -77,8 +89,8 @@ def main() -> None:
                      "addition_neurons": sorted(label(g) for g in c & N_ADD),
                      "jaccard": {r: len(c & s) / len(c | s) for r, s in ref.items()}, "where": where[j]})
     lines = ["# Core and leaf roles of our clusters (first-order ablation proxy)", "",
-             f"{nC} clusters with >= 2 addition neurons and <= 300 members, from all Leiden, threshold-hierarchy and "
-             f"Mixed-SCORE settings. A task is significant when the cluster's mean |first-order effect| beats all "
+             f"{nC} clusters with >= 2 addition neurons and <= 300 members, from all Leiden, threshold-hierarchy, "
+             f"Mixed-SCORE and saved HPF settings. A task is significant when the cluster's mean |first-order effect| beats all "
              f"{N_RAND} layer-matched random sets (p < 0.02).", "",
              "| role (significant tasks) | clusters | best match to its Feucht group | that cluster | found by |",
              "|---|---|---|---|---|"]
@@ -103,6 +115,8 @@ def main() -> None:
     (R / "roles.md").write_text("\n".join(lines) + "\n")
     with gzip.open(R / "roles.json.gz", "wt") as f:
         json.dump(rows, f)
+    with gzip.open(R / "role_candidates.json.gz", "wt") as f:
+        json.dump([sorted(c) for c in cands], f)
     print("\n".join(lines))
 
 

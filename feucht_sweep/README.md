@@ -50,16 +50,34 @@ mean |effect| beats layer-matched random sets. Sufficiency is not tested.
 - The paper's groups pass (`roles_reference.md`): the 15 core neurons are at the 100th percentile on all four tasks;
   the 10 hours leaves at the 100th on hours and 97th on addition but 81st/86th on weekdays/months. The single months
   neuron and the 3 addition-only neurons are too few to stand out.
-- Our clusters take the same roles (`roles.md`): of 6,126 clusters with >= 2 addition neurons, 1,875 are core-like and
-  1,068 hours-leaf-like. Best matches: core, 8 neurons with 5 core period-10 neurons (Jaccard 0.28, Mixed-SCORE);
-  hours leaf, 14 neurons with 5 period-50 neurons, significant on hours and addition only (0.26, Mixed-SCORE);
-  addition leaf, a 10-neuron threshold cluster with a period-100 and a period-50 neuron (0.08). No months leaf.
-- One setting gives both (`roles_settings.md`): Mixed-SCORE with our paper's K = 2 and top-5 co-counts on parents at
-  edge z >= 32, count >= 40 returns an 8-neuron core cluster (4 core period-10 neurons) and a separate 12-neuron
-  hours leaf (4 period-50 neurons).
-- Role counts are descriptive (6,126 clusters, each tested at p < 0.02 against 50 random sets, no multiplicity
+- Our clusters take the same roles (`roles.md`): of 6,743 clusters with >= 2 addition neurons (Leiden, threshold,
+  Mixed-SCORE, and HPF at four parent settings via `hpf_members.py`), 2,099 are core-like and 1,161 hours-leaf-like.
+  Best matches: core, an HPF component of 25 neurons with 9 of the 15 core neurons (Jaccard 0.29; K = 16, not stable
+  across seeds); hours leaf, 14 neurons with 5 period-50 neurons, significant on hours and addition only (0.26,
+  Mixed-SCORE); addition leaf, 8 neurons with a period-100 and a period-50 neuron (0.10, HPF). No months leaf.
+- One setting gives both, cleanly (`roles_union.md` and below): HPF on parents at edge z >= 8, count >= 5, K = 16,
+  membership share >= 0.5 and weight >= 0.2 returns exactly two role clusters: a 17-neuron core cluster with 7 core
+  neurons (periods 5 and 10) and no leaves, and a 31-neuron hours-leaf cluster with 8 of the 10 hours leaves and no
+  core neurons. These components do not recur across seeds; with the 80% stability rule the best is a 27-neuron core
+  cluster with 8 core neurons (K = 8) and, at another setting, a 47-neuron hours leaf with 6 hours leaves.
+- Unions per setting (`roles_union.md`): at edge z >= 16, count >= 10 the Leiden parents (and the threshold clusters
+  in them) with the core role hold 13 of the 15 core neurons in 253 neurons, and those with the hours-leaf role all
+  10 hours leaves in 321, with one core neuron (L18:3644) on the leaf side. HPF's best union holds 13 core neurons in
+  103. L18:11545 (core), L18:251 (months) and the 3 addition-only neurons are never in a role cluster.
+- Role counts are descriptive (6,743 clusters, each tested at p < 0.02 against 50 random sets, no multiplicity
   correction), and the matches stay below Jaccard 0.3 because our clusters carry extra neurons, some of which carry
   attribution themselves.
+
+## The simple model's merges and bridges (`results/bridges.md`)
+
+The threshold hierarchy (laasya_and_michelle_simple_model §3.2) on every gamma = 32 parent holding a Feucht neuron, the
+union of those parents per setting, and the coarser-gamma parents of `core_leaves.py`: 640 distinct merges.
+- No merge has core neurons on one child and leaves on the other. The Feucht neurons rarely form clusters of their
+  own: in the pooled tree at edge z >= 16, count >= 10, nearly all are singletons at z >= 256, a 357-neuron
+  component already holds 5 core and 5 hours-leaf neurons at z = 192, and the rest join it one by one (grows, not
+  merges). The core and the hours leaves are separated by Leiden, not by the hierarchy.
+- Core neurons are bridges at chance (9 vs 12.2 expected); hours leaves 4x chance, but all 19 cases are one neuron,
+  L18:1448 (period 50).
 
 ## Caveats
 
@@ -87,4 +105,8 @@ python feucht_sweep/sweep_graph.py --data <data> [--validate]
 python feucht_sweep/sweep_within.py --data <data>                                   # threshold hierarchy, Mixed-SCORE
 python feucht_sweep/sweep_within.py --data <data> --skip-cheap --hpf "8,5;6,40;48,5"
 python feucht_sweep/period_null.py && python feucht_sweep/report.py
+python feucht_sweep/attr_table.py --data <data> && python feucht_sweep/roles_reference.py --data <data>
+python feucht_sweep/hpf_members.py --data <data> --settings "8,5;6,40;48,5;16,10"   # HPF with memberships (~2 h)
+python feucht_sweep/roles.py --data <data> && python feucht_sweep/roles_union.py
+python feucht_sweep/bridges.py --data <data>
 ```
